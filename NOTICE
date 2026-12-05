@@ -1,0 +1,40 @@
+ITAsset & FinOps DX-OS
+Copyright 2026 Olympic-OpenSource
+
+Sản phẩm và kho tài liệu này được phát hành theo Giấy phép Apache License, Version 2.0 ("License");
+bạn chỉ được phép sử dụng sản phẩm tuân theo các điều khoản của Giấy phép.
+Xem toàn văn giấy phép tại tệp LICENSE hoặc tại: https://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+THÔNG BÁO THÀNH PHẦN MÃ NGUỒN MỞ & DỮ LIỆU MỞ BÊN THỨ BA
+--------------------------------------------------------------------------------
+
+Hệ sinh thái ITAsset & FinOps DX-OS sử dụng hoặc giao tiếp với các thành phần nguồn mở
+và dữ liệu mở sau theo đúng điều khoản giấy phép gốc (không nhúng hay phát hành lại trái phép):
+
+1. Hạ tầng Lớp 1 (itasset-dxos-core)
+   - PostgreSQL 16 + pgcrypto (PostgreSQL License)
+   - Keycloak 25 (Apache License 2.0)
+   - Apache APISIX 3.9 (Apache License 2.0)
+   - MinIO & MinIO Client cộng đồng pgsty/minio, pgsty/mc (GNU AGPLv3 — chạy container độc lập qua S3 API)
+   - n8n Workflow Engine (Sustainable Use License — điều phối webhook độc lập bên ngoài)
+
+2. Dịch vụ Backend, RAG & AI Cục bộ (itasset-dxos-backend)
+   - FastAPI, Uvicorn, Pydantic, HTTPX (MIT / BSD)
+   - Psycopg 3 (LGPL-3.0)
+   - Qdrant Vector Database & qdrant-client (Apache License 2.0)
+   - FastEmbed (Apache License 2.0)
+   - Ollama (MIT) & mô hình trọng số mở Qwen2.5-1.5B (Apache License 2.0)
+   - Docker SDK for Python (Apache License 2.0)
+
+3. Giao diện Người dùng, BI & Tài liệu (itasset-dxos-frontend, itasset-document)
+   - React, React DOM, React Router, Lucide React, Tailwind CSS, Vite, Vitest (MIT / ISC)
+   - Axios (MIT) & keycloak-js (Apache License 2.0)
+   - Metabase Open Source Edition (GNU AGPLv3 — chạy container BI độc lập qua JDBC read-only)
+   - Material for MkDocs & PyMdown Extensions (MIT)
+
+4. Dữ liệu Mở Tham chiếu (trong itasset-dxos-backend/data/)
+   - Microsoft Azure Public Dataset v1 (CC-BY 4.0)
+   - Vantage Cloud Pricing / ec2instances.info (MIT)
+   - FinOps Foundation Framework (CC-BY 4.0)
+   - NIST SP 800-53 Rev. 5 AC-2 (Public Domain)
