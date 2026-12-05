@@ -13,7 +13,7 @@ Dự án **ITAsset & FinOps DX-OS** áp dụng kiến trúc phòng thủ đa t�
 
 **Tuyệt đối không mở Public GitHub Issue** cho các lỗ hổng bảo mật đang có khả năng khai thác (rò rỉ JWT, vượt qua PostgreSQL RLS, chèn lệnh Docker socket ở `plugin-infra-provisioner`, lộ bí mật cấu hình).
 
-Vui lòng gửi báo cáo bảo mật qua tính năng **GitHub Security Advisories** ("Report a vulnerability") tại kho lưu trữ tương ứng thuộc tổ chức `Olympic-OpenSource`, hoặc gửi trực tiếp cho nhóm duy trì qua email quản trị kỹ thuật (`buithuan112006@gmail.com`) kèm thông tin:
+Vui lòng gửi báo cáo bảo mật qua tính năng **GitHub Security Advisories** ("Report a vulnerability") tại kho lưu trữ tương ứng thuộc tổ chức `Olympic-OpenSource`, kèm theo các thông tin sau:
 - Mô tả ngắn gọn loại lỗ hổng và repo/tệp bị ảnh hưởng.
 - Các bước tái hiện tối thiểu (Proof of Concept an toàn trên môi trường cục bộ).
 - Mức độ tác động dự kiến và hướng khắc phục đề xuất (nếu có).

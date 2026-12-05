@@ -32,8 +32,8 @@ Trang này tổng hợp hệ thống kiểm định tự động (**GitHub Actio
 
 | Bước | Thao tác / Câu lệnh | Kết quả kỳ vọng |
 | :---: | :--- | :--- |
-| **1** | Kết nối trực tiếp PostgreSQL bằng tài khoản ứng dụng `app_user` **không nạp biến GUC**:<br>`docker compose exec postgres psql -U app_user -d itasset_dxos -c "SELECT COUNT(*) FROM assets;"` | Trả về **`count = 0`** (chế độ **fail-closed** của `FORCE ROW LEVEL SECURITY`, chặn rò rỉ dữ liệu dù không qua API). |
-| **2** | Chạy truy vấn có nạp GUC của `Lead` phòng `ENG` và đối chiếu với `IT_Admin`:<br>`docker compose exec postgres psql -U app_user -d itasset_dxos -c "BEGIN; SELECT set_config('app.current_role','Lead',true); SELECT set_config('app.current_department_id', (SELECT id::text FROM departments WHERE code='ENG'), true); SELECT COUNT(*) FROM assets; COMMIT;"` | Tài khoản `Lead` chỉ thấy số tài sản thuộc phòng `ENG`, nhỏ hơn tổng `120` tài sản toàn hệ thống khi chạy với `app.current_role = 'IT_Admin'`. |
+| **1** | Kết nối trực tiếp PostgreSQL bằng tài khoản ứng dụng `app_user` **không nạp biến GUC**:<br>`docker exec itasset-postgres psql -U app_user -d itasset_dxos -c "SELECT COUNT(*) FROM assets;"` | Trả về **`count = 0`** (chế độ **fail-closed** của `FORCE ROW LEVEL SECURITY`, chặn rò rỉ dữ liệu dù không qua API). |
+| **2** | Chạy truy vấn có nạp GUC của `Lead` phòng `ENG` và đối chiếu với `IT_Admin`:<br>`docker exec itasset-postgres psql -U app_user -d itasset_dxos -c "BEGIN; SELECT set_config('app.current_role','Lead',true); SELECT set_config('app.current_department_id', (SELECT id::text FROM departments WHERE code='ENG'), true); SELECT COUNT(*) FROM assets; COMMIT;"` | Tài khoản `Lead` chỉ thấy số tài sản thuộc phòng `ENG`, nhỏ hơn tổng `120` tài sản toàn hệ thống khi chạy với `app.current_role = 'IT_Admin'`. |
 
 ### TC-03: Kiểm chứng Poka-yoke, Cấp phát Container Docker thật & Offboarding Kill-Switch
 
@@ -47,7 +47,7 @@ Trang này tổng hợp hệ thống kiểm định tự động (**GitHub Actio
 
 | Bước | Thao tác / Câu lệnh | Kết quả kỳ vọng |
 | :---: | :--- | :--- |
-| **1** | Thử chạy lệnh xóa nhật ký trong PostgreSQL:<br>`docker compose exec postgres psql -U itasset_admin -d itasset_dxos -c "DELETE FROM asset_audit_trail;"` | Bị từ chối ngay bởi trigger `trg_audit_trail_immutable` với thông báo **`asset_audit_trail is append-only and immutable: DELETE operations are forbidden`**. |
+| **1** | Thử chạy lệnh xóa nhật ký trong PostgreSQL:<br>`docker exec itasset-postgres psql -U itasset_admin -d itasset_dxos -c "DELETE FROM asset_audit_trail;"` | Bị từ chối ngay bởi trigger `trg_audit_trail_immutable` với thông báo **`asset_audit_trail is append-only and immutable: DELETE operations are forbidden`**. |
 | **2** | Trên giao diện `[P]` → tab *Sổ cái Kiểm toán SHA-256*, bấm **Xác minh chuỗi băm** (hoặc gọi `GET /api/v1/audit/verify` kèm JWT) | Trả về `"valid": true`, `"broken_ids": []`, xác nhận chuỗi nối từ `'GENESIS'` tới `last_hash` hoàn toàn khớp `ENCODE(DIGEST(..., 'sha256'), 'hex')`. |
 
 ### TC-05: Kiểm chứng FinOps AI Cục bộ Offline RAG & Cắm/Rút nóng
