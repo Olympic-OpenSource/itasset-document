@@ -1,0 +1,106 @@
+# Copyright 2026 Olympic-OpenSource
+# SPDX-License-Identifier: Apache-2.0
+
+site_name: ITAsset & FinOps DX-OS
+site_description: Tài liệu kỹ thuật hệ sinh thái quản trị tài sản CNTT, bảo mật đa tầng và tối ưu chi phí FinOps AI cục bộ (OLP PMNM 2026).
+site_author: Olympic-OpenSource
+site_url: https://olympic-opensource.github.io/itasset-document/
+repo_url: https://github.com/Olympic-OpenSource/itasset-document
+repo_name: Olympic-OpenSource
+edit_uri: edit/dev/docs/
+copyright: Copyright &copy; 2026 Olympic-OpenSource &mdash; Phát hành theo giấy phép Apache License 2.0
+
+theme:
+  name: material
+  language: vi
+  icon:
+    theme:
+  name: material
+  language: vi
+  logo: assets/images/logo.png
+  favicon: assets/images/logo.png
+  icon:
+    repo: fontawesome/brands/github
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Chuyển sang giao diện tối
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Chuyển sang giao diện sáng
+  features:
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+    - content.tooltips
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/landing.js
+
+not_in_nav: |
+  assets/images/README.md
+
+nav:
+  - Tổng quan:
+      - index.md
+  - Bắt đầu nhanh:
+      - Cài đặt & Khởi chạy cục bộ: getting-started/local-setup.md
+      - Tài khoản mẫu & Chính sách IAM: getting-started/accounts-iam.md
+  - Kiến trúc & Bảo mật:
+      - Kiến trúc tổng thể 3 Repo: architecture/overview.md
+      - Bảo mật OIDC, RLS & Sổ cái SHA-256: architecture/security-rls-audit.md
+      - Hạ tầng lõi (itasset-dxos-core): core/dxos-core.md
+  - Các Phân hệ ITAsset:
+      - Backend API & Provisioning Plugins: modules/backend-api.md
+      - FinOps AI cục bộ (Offline RAG): modules/finops-ai.md
+      - Giao diện Web H-P-D-I & Metabase BI: modules/frontend-web.md
+  - Vận hành & Cộng đồng:
+      - Kiểm thử, CI/CD & Kịch bản Giám khảo: operations/testing-cicd.md
+      - Đóng góp, Chuẩn PoF & Nhóm phát triển: operations/community.md
