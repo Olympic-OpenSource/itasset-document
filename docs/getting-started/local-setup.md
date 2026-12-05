@@ -82,7 +82,7 @@ Sau khi các container Docker Core và Backend đạt trạng thái `healthy`, t
     python scripts\seed_data.py
 
     # 2. (Khi bật -WithFinOps) Tải model Ollama & nạp quy chế RAG vào MinIO/Qdrant
-    docker compose exec ollama ollama pull qwen2.5:1.5b
+    docker exec itasset-ollama ollama pull qwen2.5:1.5b
     python scripts\ingest_policies.py
 
     # 3. Khởi động Frontend Vite (:5173) và Metabase BI (:3002)
@@ -103,7 +103,7 @@ Sau khi các container Docker Core và Backend đạt trạng thái `healthy`, t
     python scripts/seed_data.py
 
     # 2. (Khi bật --with-finops) Tải model Ollama & nạp quy chế RAG vào MinIO/Qdrant
-    docker compose exec ollama ollama pull qwen2.5:1.5b
+    docker exec itasset-ollama ollama pull qwen2.5:1.5b
     python scripts/ingest_policies.py
 
     # 3. Khởi động Frontend Vite (:5173) và Metabase BI (:3002)
@@ -177,6 +177,6 @@ Sau khi các container Docker Core và Backend đạt trạng thái `healthy`, t
 | **`Bind for 0.0.0.0:5432 failed: port is already allocated`** (hoặc cổng `8080`, `9080`, `9000`) | Máy host đã có PostgreSQL/dịch vụ cục bộ chạy trùng cổng | Mở `itasset-dxos-core/.env` và đổi biến `POSTGRES_PORT` (hoặc `KEYCLOAK_PORT`, `APISIX_PORT`), hoặc tắt service PostgreSQL trên Windows/Linux trước khi `docker compose up -d`. |
 | **Keycloak báo lỗi kết nối DB / PostgreSQL bỏ qua `01_schema.sql`** | Named Volume `itasset_dxos_pg_data` đã tồn tại từ lần chạy với mật khẩu `.env` khác | Reset sạch volume khởi tạo lại InitDB: `cd itasset-dxos-core && docker compose down -v && docker compose up -d`. |
 | **Lỗi kéo image `minio/minio` bị từ chối trên Docker Hub** | Kho công khai chính thức `minio/minio` đã ngừng phân phối | Đảm bảo đang ở nhánh `dev` mới nhất của `itasset-dxos-core` — dự án đã chuẩn hóa sang image cộng đồng `pgsty/minio:RELEASE.2026-08-04T00-00-00Z` và `pgsty/mc:RELEASE.2026-11-12T00-00-00Z`. |
-| **`plugin-finops-ai` quét chậm / timeout khi chưa tải model Ollama** | Lần đầu bật `--with-finops` chưa kéo trọng số `qwen2.5:1.5b` hoặc thiếu RAM (`< 8 GB`) | Chạy `docker compose exec ollama ollama pull qwen2.5:1.5b` trước khi bấm **Scan Now**; nâng RAM cấp cho Docker Desktop lên tối thiểu `8 GB`. |
+| **`plugin-finops-ai` quét chậm / timeout khi chưa tải model Ollama** | Lần đầu bật `--with-finops` chưa kéo trọng số `qwen2.5:1.5b` hoặc thiếu RAM (`< 8 GB`) | Chạy `docker exec itasset-ollama ollama pull qwen2.5:1.5b` trước khi bấm **Scan Now**; nâng RAM cấp cho Docker Desktop lên tối thiểu `8 GB`. |
 | **Metabase báo `UnknownHostException` khi thêm Database** | Điền `localhost` thay vì tên service Docker, hoặc copy dư khoảng trắng ở ô Host | Trong form Metabase UI, điền đúng Host là `postgres` (không dấu cách), Port `5432`, DB `itasset_dxos`, Username `readonly_user`. |
 | **Keycloak báo `Invalid redirect_uri` hoặc APISIX lỗi CORS** | Chạy Vite dev server ở cổng khác `5173` / `3000` | Luôn chạy Frontend trên cổng mặc định `5173` (`strictPort: true` trong `frontend/vite.config.ts`) khớp với `redirectUris` trong `realm-export.json` và CORS trong `apisix.yaml`. |

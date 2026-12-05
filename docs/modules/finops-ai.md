@@ -12,7 +12,7 @@ Thay vì đẩy danh sách máy chủ, cấu hình tài sản và hóa đơn Clo
 flowchart LR
     BE["itasset-backend (:8000)\nPOST /api/v1/finops/scan"] -->|POST /analyze| FIN["plugin-finops-ai (:8003)"]
     PG[("PostgreSQL 16 (:5432)\nassets, telemetry_metrics, users")] -->|app_user| FIN
-    FIN -->|1. Tính toán tất định bằng SQL/Python| CALC["Tier-1 Findings\n(Zombie VM / Orphaned / SaaS)"]
+    FIN -->|1. Tính toán trực tiếp theo công thức SQL/Python| CALC["Tier-1 Findings\n(Zombie VM / Orphaned / SaaS)"]
     CALC -->|2. Embed truy vấn FastEmbed\nBAAI/bge-small-en-v1.5| QD[("Qdrant Vector DB (:6333)\nCollection: itasset_policies")]
     QD -->|Top-2 điều khoản trích dẫn| FIN
     FIN -->|3. Sinh giải trình ngắn <= 35 từ| OL["Ollama (:11434)\nModel: qwen2.5:1.5b"]
@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 ### Nguyên tắc "Python/SQL tính số — AI giải trình có căn cứ"
-1. **Không để LLM tự bịa con số tiết kiệm:** Toàn bộ logic phát hiện và phép tính tiền tệ (`estimated_monthly_savings`, `confidence_score`) được thực hiện bằng truy vấn SQL và Python tất định trong `_collect_tier1_findings()` của `plugins/finops-ai/main.py`:
+1. **Không để LLM tự bịa con số tiết kiệm:** Toàn bộ logic phát hiện và phép tính tiền tệ (`estimated_monthly_savings`, `confidence_score`) được **tính toán trực tiếp theo công thức SQL/Python (không để AI tự đoán số)** trong `_collect_tier1_findings()` của `plugins/finops-ai/main.py`:
    - **Máy chủ nhàn rỗi (Zombie VM — `TERMINATE_IDLE`):** Trung bình `cpu_utilization_percent < 5.0%` trên `telemetry_metrics`.
    - **Tài sản vô chủ / Nhân sự nghỉ việc (`RECLAIM_ORPHANED`):** `assets.status = 'ORPHANED'` hoặc thuộc nhân sự `users.is_active = FALSE`.
    - **Bản quyền SaaS bỏ không (`REVOKE_UNUSED_SAAS`):** `asset_type = 'SAAS_LICENSE'` không đăng nhập `> 30 ngày`.
@@ -50,7 +50,7 @@ Các dịch vụ nặng về AI (`qdrant`, `ollama`, `plugin-finops-ai`) đượ
 
     # Nạp model & vector chính sách (chạy 1 lần đầu)
     cd ..\itasset-dxos-backend
-    docker compose exec ollama ollama pull qwen2.5:1.5b
+    docker exec itasset-ollama ollama pull qwen2.5:1.5b
     python scripts\ingest_policies.py
     ```
 
@@ -62,7 +62,7 @@ Các dịch vụ nặng về AI (`qdrant`, `ollama`, `plugin-finops-ai`) đượ
 
     # Nạp model & vector chính sách (chạy 1 lần đầu)
     cd ../itasset-dxos-backend
-    docker compose exec ollama ollama pull qwen2.5:1.5b
+    docker exec itasset-ollama ollama pull qwen2.5:1.5b
     python scripts/ingest_policies.py
     ```
 

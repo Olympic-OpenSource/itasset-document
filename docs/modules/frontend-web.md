@@ -46,6 +46,6 @@ Lớp 2 của hệ sinh thái gồm **Cổng web React 19 + TypeScript + Vite** 
     4. **Chart 4 & 4B:** Đối chiếu tiết kiệm dự kiến (`OPEN`) và thực tế đã xác nhận (`EXECUTED`).
 
 ### `[I]` Trung tâm FinOps AI — FinOps Intelligence (`/finops-ai`)
-- **Đối tượng:** `FinOps` *(và `IT_Admin` sau bản vá RBAC hợp nhất Backend/Frontend)*.
+- **Đối tượng:** `FinOps`, `IT_Admin`.
 - **Giám sát & Thu hồi (`FinOpsDashboard.tsx`, `RecommendationDetailPanel.tsx`):** Polling mỗi `3s` trạng thái plugin (`ONLINE` / `OFFLINE`), nút **Quét ngay (Scan Now)** với `timeout: 180_000ms`, bộ lọc theo trạng thái/mức ưu tiên/loại đề xuất, khung chi tiết 4 phần (`Summary`, `Impact`, `Evidence + Policy RAG`, `Suggested Action`) và hộp thoại xác nhận trước khi **Thực thi thu hồi 1 chạm** (`POST /api/v1/finops/execute/{rec_id}`).
 - **Trợ lý Hội thoại (`FinOpsChatbot.tsx`):** Giao diện hỏi đáp hỗ trợ Markdown bảng biểu, 6 câu hỏi gợi ý nhanh, giữ ngữ cảnh đề xuất đang chọn, sao chép/đánh giá câu trả lời và hiển thị `Nguồn` + `Công cụ` trả về từ Backend.
