@@ -14,7 +14,13 @@ theme:
   name: material
   language: vi
   icon:
-    logo: material/shield-check-outline
+    theme:
+  name: material
+  language: vi
+  logo: assets/images/logo.png
+  favicon: assets/images/logo.png
+  icon:
+    repo: fontawesome/brands/github
     repo: fontawesome/brands/github
   palette:
     - media: "(prefers-color-scheme: light)"
