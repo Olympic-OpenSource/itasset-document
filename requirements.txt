@@ -1,0 +1,5 @@
+# Copyright 2026 Olympic-OpenSource
+# SPDX-License-Identifier: Apache-2.0
+
+mkdocs-material>=9.5.0
+pymdown-extensions>=10.7

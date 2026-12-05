@@ -1,0 +1,9 @@
+# Copyright 2026 Olympic-OpenSource
+# SPDX-License-Identifier: Apache-2.0
+
+site/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
