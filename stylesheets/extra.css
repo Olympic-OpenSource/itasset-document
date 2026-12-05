@@ -1,0 +1,650 @@
+/* Copyright 2026 Olympic-OpenSource */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Chống tràn thanh cuộn ngang khi Hero dùng 100vw nhưng vẫn giữ sticky header */
+html,
+body,
+.md-container {
+  overflow-x: clip;
+}
+
+/* Mở rộng vùng nội dung và bỏ khoảng trống đỉnh khi trang chủ ẩn 2 sidebar */
+.md-grid:has(.dxos-hero) {
+  max-width: 1220px;
+}
+
+.md-main__inner:has(.dxos-hero) {
+  margin-top: 0;
+}
+
+.md-content__inner:has(.dxos-hero) {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Tinh chỉnh bảng và ảnh ở các trang tài liệu con */
+.md-typeset__table {
+  width: 100%;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.82rem;
+  border-radius: 0.45rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--md-default-fg-color--lightest);
+  font-weight: 600;
+}
+
+.md-typeset img {
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.md-typeset .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.75rem;
+  background-color: var(--md-code-bg-color);
+}
+
+/* =========================================================
+   Biến màu hỗ trợ Sáng (default) & Tối (slate)
+   ========================================================= */
+[data-md-color-scheme="default"] {
+  --dxos-card-bg: #ffffff;
+  --dxos-card-border: rgba(15, 23, 42, 0.09);
+  --dxos-card-hover-border: rgba(79, 70, 229, 0.42);
+  --dxos-card-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --dxos-card-hover-shadow: 0 10px 28px rgba(79, 70, 229, 0.10);
+  --dxos-text-strong: #0f172a;
+  --dxos-text-muted: #475569;
+  --dxos-chip-bg: #f1f5f9;
+  --dxos-chip-text: #334155;
+  --dxos-icon-bg: rgba(79, 70, 229, 0.10);
+  --dxos-icon-color: #4f46e5;
+  --dxos-pill-bg: rgba(13, 148, 136, 0.10);
+  --dxos-pill-text: #0f766e;
+  --dxos-kicker: #0d9488;
+}
+
+[data-md-color-scheme="slate"] {
+  --dxos-card-bg: #161b26;
+  --dxos-card-border: rgba(255, 255, 255, 0.08);
+  --dxos-card-hover-border: rgba(45, 212, 191, 0.45);
+  --dxos-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+  --dxos-card-hover-shadow: 0 10px 30px rgba(20, 184, 166, 0.14);
+  --dxos-text-strong: #f8fafc;
+  --dxos-text-muted: #94a3b8;
+  --dxos-chip-bg: rgba(255, 255, 255, 0.06);
+  --dxos-chip-text: #cbd5e1;
+  --dxos-icon-bg: rgba(45, 212, 191, 0.12);
+  --dxos-icon-color: #2dd4bf;
+  --dxos-pill-bg: rgba(99, 102, 241, 0.18);
+  --dxos-pill-text: #a5b4fc;
+  --dxos-kicker: #2dd4bf;
+}
+
+/* =========================================================
+   1. Hero Banner tràn viền có ảnh minh họa (.dxos-hero)
+   ========================================================= */
+.dxos-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 2.75rem;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  padding: 5.5rem 1.5rem 3.75rem;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  background-color: #242b33;
+  background-image:
+    linear-gradient(90deg,
+      rgba(17, 22, 29, 0.90) 0%,
+      rgba(17, 22, 29, 0.68) 44%,
+      rgba(17, 22, 29, 0.22) 76%,
+      rgba(17, 22, 29, 0.10) 100%),
+    linear-gradient(180deg,
+      rgba(17, 22, 29, 0.30) 0%,
+      rgba(17, 22, 29, 0.05) 55%,
+      rgba(17, 22, 29, 0.55) 100%),
+    url("../assets/images/hero-bg.png");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.dxos-hero__grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: block;
+}
+
+.dxos-hero__inner {
+  max-width: 650px;
+}
+
+/* Ẩn thẻ thống kê bên phải để lộ trọn phần đồ họa server/FinOps của hero-bg.png */
+.dxos-hero-card {
+  display: none;
+}
+
+.dxos-hero__badge {
+  display: inline-block;
+  margin-bottom: 0.95rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  color: #5eead4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dxos-hero h1 {
+  margin: 0 0 0.85rem !important;
+  color: #ffffff !important;
+  font-size: clamp(2rem, 3.6vw, 2.75rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.dxos-hero__desc {
+  margin: 0 0 1.65rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.dxos-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.dxos-btn-primary,
+.dxos-btn-primary:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.45rem;
+  border-radius: 9999px;
+  background: #2563eb;
+  color: #ffffff !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.dxos-btn-primary:hover {
+  transform: translateY(-1px);
+  background: #1d4ed8;
+}
+
+.dxos-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.68rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(6px);
+  color: #f1f5f9 !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dxos-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Tiêu đề phân khu landing page */
+.dxos-section-title {
+  margin: 2.5rem 0 0.4rem !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  color: var(--dxos-text-strong);
+}
+
+.dxos-section-sub {
+  margin: 0 0 1.25rem;
+  color: var(--dxos-text-muted);
+  font-size: 0.92rem;
+}
+
+/* =========================================================
+   2. Bento Grid 4 Trụ cột (.dxos-bento)
+   ========================================================= */
+.dxos-bento {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.25rem 0 2.25rem;
+}
+
+.dxos-bento__row--top {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.1rem;
+}
+
+.dxos-bento__row--bottom {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1.1rem;
+}
+
+.dxos-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem 1.5rem;
+  border-radius: 0.95rem;
+  background: var(--dxos-card-bg);
+  border: 1px solid var(--dxos-card-border);
+  box-shadow: var(--dxos-card-shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dxos-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dxos-card-hover-border);
+  box-shadow: var(--dxos-card-hover-shadow);
+}
+
+.dxos-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.dxos-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 0.65rem;
+  background: var(--dxos-icon-bg);
+  color: var(--dxos-icon-color);
+}
+
+.dxos-card__icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.dxos-card__pill {
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  background: var(--dxos-pill-bg);
+  color: var(--dxos-pill-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dxos-card__title {
+  margin: 0 0 0.5rem;
+  color: var(--dxos-text-strong);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.dxos-card__desc {
+  margin: 0 0 1rem;
+  color: var(--dxos-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.dxos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.dxos-chip {
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.4rem;
+  background: var(--dxos-chip-bg);
+  color: var(--dxos-chip-text);
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.dxos-card__link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+/* =========================================================
+   3. Kiến trúc 4 Kho Lưu trữ (.dxos-repos)
+   ========================================================= */
+.dxos-repos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.dxos-repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem 1.25rem;
+  border-radius: 0.9rem;
+  background: var(--dxos-card-bg);
+  border: 1px solid var(--dxos-card-border);
+  box-shadow: var(--dxos-card-shadow);
+  text-decoration: none !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dxos-repo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dxos-card-hover-border);
+  box-shadow: var(--dxos-card-hover-shadow);
+}
+
+.dxos-repo-card__kicker {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--dxos-kicker);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dxos-repo-card__name {
+  margin: 0 0 0.45rem;
+  color: var(--dxos-text-strong);
+  font-family: var(--md-code-font-family);
+  font-size: 0.88rem;
+  font-weight: 700;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.dxos-repo-card__desc {
+  margin: 0 0 0.85rem;
+  color: var(--dxos-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.dxos-repo-card__cta {
+  color: var(--dxos-icon-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   4. 4 Chặng Demo Walkthrough (.dxos-steps)
+   ========================================================= */
+.dxos-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0 2.5rem;
+}
+
+.dxos-step-card {
+  padding: 1.15rem 1.2rem;
+  border-radius: 0.85rem;
+  background: var(--dxos-card-bg);
+  border: 1px solid var(--dxos-card-border);
+  box-shadow: var(--dxos-card-shadow);
+}
+
+.dxos-step-card__badge {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  background: var(--dxos-pill-bg);
+  color: var(--dxos-pill-text);
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dxos-step-card__title {
+  margin: 0 0 0.4rem;
+  color: var(--dxos-text-strong);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.dxos-step-card__desc {
+  margin: 0;
+  color: var(--dxos-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.52;
+}
+
+/* =========================================================
+   5. Đội ngũ Phát triển (.dxos-team)
+   ========================================================= */
+.dxos-team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.2rem 0 2rem;
+}
+
+.dxos-member {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: var(--dxos-card-bg);
+  border: 1px solid var(--dxos-card-border);
+  box-shadow: var(--dxos-card-shadow);
+  text-decoration: none !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dxos-member:hover {
+  transform: translateY(-2px);
+  border-color: var(--dxos-card-hover-border);
+  box-shadow: var(--dxos-card-hover-shadow);
+}
+
+.dxos-member__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px !important;
+  object-fit: cover;
+  border: 2px solid var(--dxos-card-hover-border);
+  flex-shrink: 0;
+}
+
+.dxos-member__name {
+  margin: 0 0 0.15rem;
+  color: var(--dxos-text-strong);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.dxos-member__role {
+  margin: 0 0 0.2rem;
+  color: var(--dxos-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.dxos-member__handle {
+  color: var(--dxos-kicker);
+  font-family: var(--md-code-font-family);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 1024px) {
+  .dxos-repos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .dxos-hero {
+    min-height: 390px;
+    padding: 4rem 1.25rem 3rem;
+    background-position: 75% center;
+  }
+
+  .dxos-bento__row--top,
+  .dxos-bento__row--bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .dxos-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dxos-team {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dxos-hero {
+    min-height: 350px;
+    padding: 3rem 1.15rem 2.5rem;
+  }
+
+  .dxos-repos,
+  .dxos-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Full-screen 100vh Hero + Transparent Header + Scroll Reveal
+   ========================================================= */
+
+/* Bỏ khoảng hở mặc định phía trên nội dung trang chủ */
+.md-content__inner:has(.dxos-hero)::before {
+  display: none;
+}
+
+/* Header & Tabs trong suốt phủ lên ảnh Hero khi ở đỉnh trang */
+body:has(.dxos-hero) .md-header {
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+body:has(.dxos-hero):not(.dxos-scrolled) .md-header {
+  background-color: rgba(15, 20, 28, 0.22);
+  backdrop-filter: blur(4px);
+  box-shadow: none;
+}
+
+body:has(.dxos-hero) .md-tabs {
+  position: relative;
+  z-index: 3;
+  background-color: transparent;
+  transition: background-color 0.28s ease;
+}
+
+body.dxos-scrolled:has(.dxos-hero) .md-header {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Kéo khối Hero tràn kín 100% màn hình đầu (cả phần sau Header + Tabs) */
+.dxos-hero {
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: -4.8rem;
+  padding: 9rem 1.5rem 5rem;
+  background-position: right calc(50% + var(--dxos-parallax, 0px));
+  will-change: background-position;
+}
+
+@media screen and (max-width: 76.24em) {
+  .dxos-hero {
+    margin-top: -2.4rem;
+    padding: 6.5rem 1.25rem 3.5rem;
+  }
+}
+
+/* Mũi tên gợi ý cuộn nhẹ ở đáy màn hình đầu */
+.dxos-hero::after {
+  content: "↓";
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  color: rgba(226, 232, 240, 0.65);
+  font-size: 1.15rem;
+  pointer-events: none;
+  animation: dxos-bounce 2s infinite ease-in-out;
+}
+
+@keyframes dxos-bounce {
+
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translate(-50%, 6px);
+    opacity: 1;
+  }
+}
+
+/* Hiệu ứng trượt hiện dần khi kéo trang xuống */
+.dxos-js-ready .dxos-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dxos-js-ready .dxos-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
