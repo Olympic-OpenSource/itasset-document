@@ -234,27 +234,27 @@ flowchart TB
 
 <div class="dxos-team">
   <a class="dxos-member" href="https://github.com/Matthew-dz" target="_blank" rel="noopener">
-    <img class="dxos-member__avatar" src="https://github.com/Matthew-dz.png?size=120" alt="Matthew-dz" />
+    <img class="dxos-member__avatar" src="https://github.com/Matthew-dz.png?size=120" alt="Bùi Minh Thuận" />
     <div>
-      <h3 class="dxos-member__name">Bùi Thuận</h3>
+      <h3 class="dxos-member__name">Bùi Minh Thuận</h3>
       <p class="dxos-member__role">Kiến trúc Lõi, Backend FastAPI, Plugins &amp; CI/CD</p>
       <span class="dxos-member__handle">@Matthew-dz</span>
     </div>
   </a>
 
   <a class="dxos-member" href="https://github.com/khoacuoiia" target="_blank" rel="noopener">
-    <img class="dxos-member__avatar" src="https://github.com/khoacuoiia.png?size=120" alt="khoacuoiia" />
+    <img class="dxos-member__avatar" src="https://github.com/khoacuoiia.png?size=120" alt="Nguyễn Hải Khoa" />
     <div>
-      <h3 class="dxos-member__name">Khoa</h3>
+      <h3 class="dxos-member__name">Nguyễn Hải Khoa</h3>
       <p class="dxos-member__role">Frontend React H-P-D-I, FinOps AI UI &amp; Metabase BI</p>
       <span class="dxos-member__handle">@khoacuoiia</span>
     </div>
   </a>
 
   <a class="dxos-member" href="https://github.com/Palaleatac" target="_blank" rel="noopener">
-    <img class="dxos-member__avatar" src="https://github.com/Palaleatac.png?size=120" alt="Palaleatac" />
+    <img class="dxos-member__avatar" src="https://github.com/Palaleatac.png?size=120" alt="Vũ Quốc Trung" />
     <div>
-      <h3 class="dxos-member__name">Trung</h3>
+      <h3 class="dxos-member__name">Vũ Quốc Trung</h3>
       <p class="dxos-member__role">Backend, Dữ liệu Mở, Chatbot RBAC, Kho RAG &amp; QA</p>
       <span class="dxos-member__handle">@Palaleatac</span>
     </div>
