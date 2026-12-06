@@ -1242,7 +1242,7 @@
 </li>
 <li><strong>Kiểm thử &amp; Gửi Pull Request:</strong><ul>
 <li>Đối với <strong>Core / Backend / Frontend:</strong> chạy pass <code>bash scripts/check_spdx.sh</code>, test tự động (<code>pytest -v</code> hoặc <code>npm test -- --run</code>) và <code>docker compose config -q</code>.</li>
-<li>Đối với <strong>Tài liệu (<code>itasset-document</code>):</strong> chạy <code>mkdocs build --strict</code> đảm bảo 0 lỗi, 0 cảnh báo.</li>
+<li>Đối với <strong>Tài liệu (<code>itasset-document</code>):</strong> chạy <code>bash scripts/check_spdx.sh</code> và <code>mkdocs build --strict</code> đảm bảo 0 lỗi, 0 cảnh báo.</li>
 <li>Viết commit theo chuẩn <strong>Conventional Commits</strong> và gửi Pull Request về nhánh <code>dev</code>.</li>
 </ul>
 </li>

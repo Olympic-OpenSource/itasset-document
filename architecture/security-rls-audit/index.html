@@ -1315,7 +1315,7 @@
     participant BE as FastAPI Backend (:8000)
     participant PG as PostgreSQL 16 (:5432)
 
-    User-&gt;&gt;FE: Truy cập cổng Web (http://localhost:5173)
+    User-&gt;&gt;FE: Truy cập cổng Web (http://localhost:5173 hoặc :3000)
     FE-&gt;&gt;KC: Redirect Authorization Code + PKCE (S256)
     User-&gt;&gt;KC: Đăng nhập (staff01 / lead01 / admin01 / finops01)
     KC--&gt;&gt;FE: Cấp Access Token JWT (realm_access.roles)

@@ -605,10 +605,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-clone-3-kho-luu-tru-dung-stack-1-cham" class="md-nav__link">
+  <a href="#2-clone-3-kho-ma-nguon-khoi-chay-stack" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Clone 3 Kho Lưu trữ &amp; Dựng Stack 1 Chạm
+        2. Clone 3 Kho Mã nguồn &amp; Khởi chạy Stack
       
     </span>
   </a>
@@ -616,10 +616,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-nap-du-lieu-mau-chinh-sach-rag-chay-giao-dien-web" class="md-nav__link">
+  <a href="#3-nap-du-lieu-mo-chinh-sach-rag-khoi-chay-metabase-bi-vite-dev" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Nạp Dữ liệu Mẫu, Chính sách RAG &amp; Chạy Giao diện Web
+        3. Nạp Dữ liệu Mở, Chính sách RAG &amp; Khởi chạy Metabase BI / Vite Dev
       
     </span>
   </a>
@@ -1187,10 +1187,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-clone-3-kho-luu-tru-dung-stack-1-cham" class="md-nav__link">
+  <a href="#2-clone-3-kho-ma-nguon-khoi-chay-stack" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Clone 3 Kho Lưu trữ &amp; Dựng Stack 1 Chạm
+        2. Clone 3 Kho Mã nguồn &amp; Khởi chạy Stack
       
     </span>
   </a>
@@ -1198,10 +1198,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-nap-du-lieu-mau-chinh-sach-rag-chay-giao-dien-web" class="md-nav__link">
+  <a href="#3-nap-du-lieu-mo-chinh-sach-rag-khoi-chay-metabase-bi-vite-dev" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Nạp Dữ liệu Mẫu, Chính sách RAG &amp; Chạy Giao diện Web
+        3. Nạp Dữ liệu Mở, Chính sách RAG &amp; Khởi chạy Metabase BI / Vite Dev
       
     </span>
   </a>
@@ -1268,7 +1268,7 @@
 
 
 <h1 id="cai-at-khoi-chay-cuc-bo-local-setup">Cài đặt &amp; Khởi chạy Cục bộ (Local Setup)<a class="headerlink" href="#cai-at-khoi-chay-cuc-bo-local-setup" title="Permanent link">&para;</a></h1>
-<p>Hướng dẫn này giúp bạn dựng toàn bộ hệ sinh thái <strong>ITAsset &amp; FinOps DX-OS</strong> trên máy cá nhân chỉ với <strong>1 câu lệnh điều phối</strong>, sử dụng dữ liệu mẫu chuẩn hóa và mạng Docker nội bộ <code>dxos-net</code>.</p>
+<p>Hướng dẫn dựng toàn bộ hệ sinh thái <strong>ITAsset &amp; FinOps DX-OS</strong> từ nhánh phát hành ổn định <strong><code>main</code></strong> trên máy cá nhân bằng kịch bản điều phối <code>start-all</code>, sử dụng dữ liệu mẫu chuẩn hóa và mạng Docker bridge <code>dxos-net</code>.</p>
 <hr />
 <h2 id="1-yeu-cau-phan-cung-phan-mem">1. Yêu cầu Phần cứng &amp; Phần mềm<a class="headerlink" href="#1-yeu-cau-phan-cung-phan-mem" title="Permanent link">&para;</a></h2>
 <table>
@@ -1287,43 +1287,43 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>RAM khả dụng</strong></td>
-<td style="text-align: left;"><strong>4 GB</strong> (tổng giới hạn Lớp 1 khoảng ~2.3 GB)</td>
-<td style="text-align: left;"><strong>8 GB – 16 GB</strong> (riêng <code>ollama</code> giới hạn <code>2560M</code>, <code>plugin-finops-ai</code> <code>1024M</code>, <code>metabase</code> <code>768M</code>)</td>
+<td style="text-align: left;"><strong>4 GB</strong> (tổng giới hạn Lớp 1 khoảng <code>2.4 GB</code>)</td>
+<td style="text-align: left;"><strong>8 GB – 16 GB</strong> (<code>ollama</code> giới hạn <code>2560M</code>, <code>plugin-finops-ai</code> <code>1024M</code>, <code>metabase</code> <code>768M</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Dung lượng ổ đĩa</strong></td>
 <td style="text-align: left;">8 GB trống</td>
-<td style="text-align: left;">15 GB trống (chứa image Docker &amp; mô hình <code>qwen2.5:1.5b</code> / <code>FastEmbed</code>)</td>
+<td style="text-align: left;">15 GB trống (chứa image Docker &amp; trọng số <code>qwen2.5:1.5b</code> / FastEmbed)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Công cụ bắt buộc</strong></td>
 <td style="text-align: left;">Docker Engine <code>&gt;= 24.0</code>, Docker Compose v2, Git</td>
-<td style="text-align: left;">Kèm Node.js <code>&gt;= 22</code> (chạy Frontend dev / Vitest 5) và Python <code>&gt;= 3.12</code> (nạp dữ liệu &amp; Metabase)</td>
+<td style="text-align: left;">Kèm Node.js <code>&gt;= 20</code> (chạy Vite dev / Vitest) và Python <code>3.12</code> (chạy script nạp dữ liệu)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="danh-sach-cong-mang-ports-can-trong">Danh sách Cổng mạng (Ports) cần trống<a class="headerlink" href="#danh-sach-cong-mang-ports-can-trong" title="Permanent link">&para;</a></h3>
-<p>Trước khi khởi chạy, hãy bảo đảm các cổng sau chưa bị tiến trình khác chiếm dụng trên máy host:</p>
+<p>Trước khi khởi chạy, bảo đảm các cổng sau chưa bị tiến trình khác chiếm dụng trên máy host:</p>
 <ul>
 <li><strong>Lớp 1 Core:</strong> <code>5432</code> (PostgreSQL), <code>8080</code> (Keycloak), <code>9080</code> (Apache APISIX), <code>9000</code> &amp; <code>9001</code> (MinIO API/Console), <code>5678</code> (n8n)</li>
 <li><strong>Lớp 3 Backend &amp; FinOps:</strong> <code>8000</code> (FastAPI Core), <code>8001</code> (<code>plugin-iam-lifecycle</code>), <code>8002</code> (<code>plugin-infra-provisioner</code>), <code>8003</code> (<code>plugin-finops-ai</code>), <code>6333</code> (Qdrant), <code>11434</code> (Ollama)</li>
-<li><strong>Lớp 2 Frontend &amp; BI:</strong> <code>5173</code> (Vite dev server), <code>3002</code> (Metabase BI container)</li>
+<li><strong>Lớp 2 Frontend &amp; BI:</strong> <code>3000</code> (Nginx container <code>itasset-frontend</code>), <code>5173</code> (Vite dev server khi chạy phát triển), <code>3002</code> (Metabase BI container)</li>
 </ul>
 <hr />
-<h2 id="2-clone-3-kho-luu-tru-dung-stack-1-cham">2. Clone 3 Kho Lưu trữ &amp; Dựng Stack 1 Chạm<a class="headerlink" href="#2-clone-3-kho-luu-tru-dung-stack-1-cham" title="Permanent link">&para;</a></h2>
-<p>Toàn bộ kịch bản điều phối <code>scripts/start-all.*</code> trong <code>itasset-dxos-core</code> mặc định tìm <code>itasset-dxos-backend</code> và <code>itasset-dxos-frontend</code> ở <strong>cùng một thư mục cha</strong>. Hãy giữ đúng bố cục thư mục này khi clone:</p>
+<h2 id="2-clone-3-kho-ma-nguon-khoi-chay-stack">2. Clone 3 Kho Mã nguồn &amp; Khởi chạy Stack<a class="headerlink" href="#2-clone-3-kho-ma-nguon-khoi-chay-stack" title="Permanent link">&para;</a></h2>
+<p>Kịch bản <code>scripts/start-all.*</code> trong <code>itasset-dxos-core</code> tìm <code>itasset-dxos-backend</code> và <code>itasset-dxos-frontend</code> ở <strong>cùng một thư mục cha</strong>. Giữ đúng bố cục này khi clone:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (PowerShell)</label><label for="__tabbed_1_2">Linux / macOS (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># 1. Tạo thư mục gốc và clone cả 3 kho ở nhánh dev</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># 1. Tạo thư mục gốc và clone 3 kho từ nhánh main</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">mkdir</span> <span class="n">itasset-dxos-workspace</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">cd </span><span class="n">itasset-dxos-workspace</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">-b</span> <span class="n">dev</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Olympic-OpenSource</span><span class="p">/</span><span class="n">itasset-dxos-core</span><span class="p">.</span><span class="n">git</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">-b</span> <span class="n">dev</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Olympic-OpenSource</span><span class="p">/</span><span class="n">itasset-dxos-backend</span><span class="p">.</span><span class="n">git</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">-b</span> <span class="n">dev</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Olympic-OpenSource</span><span class="p">/</span><span class="n">itasset-dxos-frontend</span><span class="p">.</span><span class="n">git</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Olympic-OpenSource</span><span class="p">/</span><span class="n">itasset-dxos-core</span><span class="p">.</span><span class="n">git</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Olympic-OpenSource</span><span class="p">/</span><span class="n">itasset-dxos-backend</span><span class="p">.</span><span class="n">git</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Olympic-OpenSource</span><span class="p">/</span><span class="n">itasset-dxos-frontend</span><span class="p">.</span><span class="n">git</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c"># 2. Khởi chạy Lớp 1 + Lớp 3 bằng kịch bản 1 chạm</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c"># 2. Khởi chạy Lớp 1 (Core) + Lớp 3 (Backend) + Lớp 2 (Frontend Nginx :3000)</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">cd </span><span class="n">itasset-dxos-core</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-all</span><span class="p">.</span><span class="n">ps1</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
@@ -1332,14 +1332,14 @@
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Tạo thư mục gốc và clone cả 3 kho ở nhánh dev</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Tạo thư mục gốc và clone 3 kho từ nhánh main</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>itasset-dxos-workspace<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>itasset-dxos-workspace
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>dev<span class="w"> </span>https://github.com/Olympic-OpenSource/itasset-dxos-core.git
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>dev<span class="w"> </span>https://github.com/Olympic-OpenSource/itasset-dxos-backend.git
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>dev<span class="w"> </span>https://github.com/Olympic-OpenSource/itasset-dxos-frontend.git
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Olympic-OpenSource/itasset-dxos-core.git
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Olympic-OpenSource/itasset-dxos-backend.git
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Olympic-OpenSource/itasset-dxos-frontend.git
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># 2. Khởi chạy Lớp 1 + Lớp 3 bằng kịch bản 1 chạm</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># 2. Khởi chạy Lớp 1 (Core) + Lớp 3 (Backend) + Lớp 2 (Frontend Nginx :3000)</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">cd</span><span class="w"> </span>itasset-dxos-core
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>bash<span class="w"> </span>scripts/start-all.sh
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
@@ -1351,49 +1351,65 @@
 </div>
 <div class="admonition info">
 <p class="admonition-title">Tự động tạo <code>.env</code> từ <code>.env.example</code></p>
-<p>Các script <code>start-all.ps1</code> và <code>start-all.sh</code> tự động kiểm tra nếu chưa có <code>.env</code> sẽ sao chép từ <code>.env.example</code> ở từng repo trước khi gọi <code>docker compose up -d</code>. Toàn bộ các container gắn chung mạng bridge <code>dxos-net</code>.</p>
+<p>Các script <code>start-all.ps1</code> và <code>start-all.sh</code> tự động kiểm tra nếu chưa có <code>.env</code> sẽ sao chép từ <code>.env.example</code> ở từng repo trước khi gọi <code>docker compose up -d</code>. Toàn bộ container gắn chung mạng bridge <code>dxos-net</code>.</p>
 </div>
 <hr />
-<h2 id="3-nap-du-lieu-mau-chinh-sach-rag-chay-giao-dien-web">3. Nạp Dữ liệu Mẫu, Chính sách RAG &amp; Chạy Giao diện Web<a class="headerlink" href="#3-nap-du-lieu-mau-chinh-sach-rag-chay-giao-dien-web" title="Permanent link">&para;</a></h2>
-<p>Sau khi các container Docker Core và Backend đạt trạng thái <code>healthy</code>, thực hiện tiếp 3 bước dưới đây để có dữ liệu đầy đủ (5 phòng ban, 50 nhân sự, 120 tài sản Cloud/SaaS và kho tri thức RAG):</p>
+<h2 id="3-nap-du-lieu-mo-chinh-sach-rag-khoi-chay-metabase-bi-vite-dev">3. Nạp Dữ liệu Mở, Chính sách RAG &amp; Khởi chạy Metabase BI / Vite Dev<a class="headerlink" href="#3-nap-du-lieu-mo-chinh-sach-rag-khoi-chay-metabase-bi-vite-dev" title="Permanent link">&para;</a></h2>
+<p>Sau khi các container Docker Core và Backend đạt trạng thái <code>healthy</code>, chạy các script nạp dữ liệu (5 phòng ban, 50 nhân sự, <strong>110 tài sản</strong> gồm 100 VM + 10 SaaS, 5.892 dòng telemetry, 2.797 dòng <code>cloud_pricing</code> và 6 tài liệu quy chế RAG):</p>
+<div class="admonition warning">
+<p class="admonition-title">Biến kết nối khi chạy script từ máy host</p>
+<p>Tệp <code>itasset-dxos-backend/.env.example</code> đặt mặc định <code>POSTGRES_HOST=postgres</code> và <code>KEYCLOAK_URL=http://keycloak:8080</code> (tên DNS nội bộ trong Docker). Khi chạy <code>seed_data.py</code> hoặc <code>ingest_policies.py</code> trực tiếp từ máy host, cần đặt <code>POSTGRES_HOST=localhost</code>, <code>KEYCLOAK_URL=http://localhost:8080</code>, <code>MINIO_ENDPOINT=localhost:9000</code>, <code>QDRANT_URL=http://localhost:6333</code>.</p>
+</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows (PowerShell)</label><label for="__tabbed_2_2">Linux / macOS (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c"># 1. Nạp dữ liệu mẫu vào PostgreSQL &amp; đồng bộ tài khoản vào Keycloak</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c"># 1. Nạp dữ liệu mẫu vào PostgreSQL &amp; đồng bộ 50 tài khoản vào Keycloak</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">itasset-dxos-backend</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">scripts</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_data</span><span class="p">.</span><span class="n">py</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c"># 2. (Khi bật -WithFinOps) Tải model Ollama &amp; nạp quy chế RAG vào MinIO/Qdrant</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">docker</span> <span class="n">exec</span> <span class="n">itasset-ollama</span> <span class="n">ollama</span> <span class="n">pull</span> <span class="n">qwen2</span><span class="p">.</span><span class="n">5</span><span class="p">:</span><span class="n">1</span><span class="p">.</span><span class="n">5b</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">ingest_policies</span><span class="p">.</span><span class="n">py</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">scripts</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nv">$env:POSTGRES_HOST</span> <span class="p">=</span> <span class="s2">"localhost"</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nv">$env:KEYCLOAK_URL</span> <span class="p">=</span> <span class="s2">"http://localhost:8080"</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_data</span><span class="p">.</span><span class="n">py</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c"># 3. Khởi động Frontend Vite (:5173) và Metabase BI (:3002)</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">itasset-dxos-frontend</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">docker</span> <span class="n">compose</span> <span class="o">-f</span> <span class="n">bi</span><span class="p">\</span><span class="n">metabase</span><span class="p">\</span><span class="n">docker-compose</span><span class="p">.</span><span class="n">metabase</span><span class="p">.</span><span class="n">yml</span> <span class="n">up</span> <span class="n">-d</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">cd </span><span class="n">frontend</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">copy </span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">npm</span> <span class="n">ci</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c"># 2. (Khi bật -WithFinOps) Tải model Ollama &amp; nạp 6 quy chế RAG vào MinIO/Qdrant</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">docker</span> <span class="n">exec</span> <span class="n">itasset-ollama</span> <span class="n">ollama</span> <span class="n">pull</span> <span class="n">qwen2</span><span class="p">.</span><span class="n">5</span><span class="p">:</span><span class="n">1</span><span class="p">.</span><span class="n">5b</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nv">$env:MINIO_ENDPOINT</span> <span class="p">=</span> <span class="s2">"localhost:9000"</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nv">$env:QDRANT_URL</span> <span class="p">=</span> <span class="s2">"http://localhost:6333"</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">ingest_policies</span><span class="p">.</span><span class="n">py</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="c"># 3. Khởi chạy Metabase BI (:3002) — tùy chọn</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">itasset-dxos-frontend</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">docker</span> <span class="n">compose</span> <span class="o">-f</span> <span class="n">bi</span><span class="p">\</span><span class="n">metabase</span><span class="p">\</span><span class="n">docker-compose</span><span class="p">.</span><span class="n">metabase</span><span class="p">.</span><span class="n">yml</span> <span class="n">up</span> <span class="n">-d</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c"># 4. (Tùy chọn) Chạy Frontend chế độ Vite dev (:5173) thay cho container Nginx (:3000)</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">cd </span><span class="n">frontend</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="nb">copy </span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">npm</span> <span class="n">ci</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 1. Nạp dữ liệu mẫu vào PostgreSQL &amp; đồng bộ tài khoản vào Keycloak</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 1. Nạp dữ liệu mẫu vào PostgreSQL &amp; đồng bộ 50 tài khoản vào Keycloak</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>../itasset-dxos-backend
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>scripts/requirements.txt
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python<span class="w"> </span>scripts/seed_data.py
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># 2. (Khi bật --with-finops) Tải model Ollama &amp; nạp quy chế RAG vào MinIO/Qdrant</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>itasset-ollama<span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5:1.5b
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>python<span class="w"> </span>scripts/ingest_policies.py
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># 3. Khởi động Frontend Vite (:5173) và Metabase BI (:3002)</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nb">cd</span><span class="w"> </span>../itasset-dxos-frontend
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>bi/metabase/docker-compose.metabase.yml<span class="w"> </span>up<span class="w"> </span>-d
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nb">cd</span><span class="w"> </span>frontend
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>npm<span class="w"> </span>ci
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>npm<span class="w"> </span>run<span class="w"> </span>dev
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>scripts/requirements.txt
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nv">POSTGRES_HOST</span><span class="o">=</span>localhost<span class="w"> </span><span class="nv">KEYCLOAK_URL</span><span class="o">=</span>http://localhost:8080<span class="w"> </span>python<span class="w"> </span>scripts/seed_data.py
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># 2. (Khi bật --with-finops) Tải model Ollama &amp; nạp 6 quy chế RAG vào MinIO/Qdrant</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>itasset-ollama<span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5:1.5b
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nv">MINIO_ENDPOINT</span><span class="o">=</span>localhost:9000<span class="w"> </span><span class="nv">QDRANT_URL</span><span class="o">=</span>http://localhost:6333<span class="w"> </span>python<span class="w"> </span>scripts/ingest_policies.py
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># 3. Khởi chạy Metabase BI (:3002) — tùy chọn</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nb">cd</span><span class="w"> </span>../itasset-dxos-frontend
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>bi/metabase/docker-compose.metabase.yml<span class="w"> </span>up<span class="w"> </span>-d
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># 4. (Tùy chọn) Chạy Frontend chế độ Vite dev (:5173) thay cho container Nginx (:3000)</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="nb">cd</span><span class="w"> </span>frontend
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>npm<span class="w"> </span>ci
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>npm<span class="w"> </span>run<span class="w"> </span>dev
 </span></code></pre></div>
 </div>
 </div>
@@ -1410,9 +1426,10 @@
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">itasset-dxos-core</span>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">verify_core</span><span class="p">.</span><span class="n">ps1</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c"># Kiểm tra nhanh các điểm đầu cuối HTTP 200</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c"># Kiểm tra các điểm đầu cuối HTTP 200</span>
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">Invoke-RestMethod</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">9080</span><span class="p">/</span><span class="n">health</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nb">Invoke-RestMethod</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8000</span><span class="p">/</span><span class="n">health</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">Invoke-WebRequest</span> <span class="n">-UseBasicParsing</span> <span class="n">-Method</span> <span class="n">Head</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">3000</span><span class="p">/</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">StatusCode</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1427,13 +1444,15 @@
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># Xác nhận APISIX chặn mọi truy cập /api/v1/internal/* từ bên ngoài (HTTP 403)</span>
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:9080/api/v1/internal/requests/00000000-0000-0000-0000-000000000000/decision
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="c1"># Kiểm tra Frontend container Nginx (:3000)</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>curl<span class="w"> </span>-fsS<span class="w"> </span>-I<span class="w"> </span>http://localhost:3000/
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <hr />
 <h2 id="5-dung-stack-xu-ly-su-co-thuong-gap-troubleshooting">5. Dừng Stack &amp; Xử lý Sự cố Thường gặp (Troubleshooting)<a class="headerlink" href="#5-dung-stack-xu-ly-su-co-thuong-gap-troubleshooting" title="Permanent link">&para;</a></h2>
-<p>Để dừng sạch toàn bộ dịch vụ ở cả 3 lớp, dùng cờ dừng đi kèm script điều phối:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Windows (PowerShell)</label><label for="__tabbed_4_2">Linux / macOS (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1454,39 +1473,44 @@
 <tr>
 <th style="text-align: left;">Triệu chứng gặp phải</th>
 <th style="text-align: left;">Nguyên nhân gốc rễ</th>
-<th style="text-align: left;">Cách khắc phục triệt để</th>
+<th style="text-align: left;">Cách khắc phục</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong><code>Bind for 0.0.0.0:5432 failed: port is already allocated</code></strong> (hoặc cổng <code>8080</code>, <code>9080</code>, <code>9000</code>)</td>
-<td style="text-align: left;">Máy host đã có PostgreSQL/dịch vụ cục bộ chạy trùng cổng</td>
-<td style="text-align: left;">Mở <code>itasset-dxos-core/.env</code> và đổi biến <code>POSTGRES_PORT</code> (hoặc <code>KEYCLOAK_PORT</code>, <code>APISIX_PORT</code>), hoặc tắt service PostgreSQL trên Windows/Linux trước khi <code>docker compose up -d</code>.</td>
+<td style="text-align: left;"><strong><code>Bind for 0.0.0.0:5432 failed: port is already allocated</code></strong> (hoặc cổng <code>8080</code>, <code>9080</code>, <code>9000</code>, <code>3000</code>)</td>
+<td style="text-align: left;">Máy host đã có dịch vụ cục bộ chiếm cổng (ví dụ PostgreSQL cài sẵn trên Windows)</td>
+<td style="text-align: left;">Đổi biến cổng tương ứng trong <code>.env</code> (<code>POSTGRES_PORT</code>, <code>KEYCLOAK_PORT</code>, <code>APISIX_PORT</code>, <code>FRONTEND_PORT</code>) hoặc tắt dịch vụ cục bộ trùng cổng trước khi khởi chạy.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Keycloak báo lỗi kết nối DB / PostgreSQL bỏ qua <code>01_schema.sql</code></strong></td>
 <td style="text-align: left;">Named Volume <code>itasset_dxos_pg_data</code> đã tồn tại từ lần chạy với mật khẩu <code>.env</code> khác</td>
-<td style="text-align: left;">Reset sạch volume khởi tạo lại InitDB: <code>cd itasset-dxos-core &amp;&amp; docker compose down -v &amp;&amp; docker compose up -d</code>.</td>
+<td style="text-align: left;">Reset volume để <code>initdb</code> chạy lại: <code>cd itasset-dxos-core &amp;&amp; docker compose down -v &amp;&amp; docker compose up -d</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Lỗi kéo image <code>minio/minio</code> bị từ chối trên Docker Hub</strong></td>
-<td style="text-align: left;">Kho công khai chính thức <code>minio/minio</code> đã ngừng phân phối</td>
-<td style="text-align: left;">Đảm bảo đang ở nhánh <code>dev</code> mới nhất của <code>itasset-dxos-core</code> — dự án đã chuẩn hóa sang image cộng đồng <code>pgsty/minio:RELEASE.2026-08-04T00-00-00Z</code> và <code>pgsty/mc:RELEASE.2026-11-12T00-00-00Z</code>.</td>
+<td style="text-align: left;"><strong>APISIX trả <code>502 Bad Gateway</code> sau khi tạo lại container <code>itasset-backend</code></strong></td>
+<td style="text-align: left;">APISIX lưu cache địa chỉ IP cũ của container <code>itasset-backend</code> trên <code>dxos-net</code></td>
+<td style="text-align: left;">Chạy <code>docker restart itasset-apisix</code> để làm mới DNS upstream.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lỗi kéo image <code>minio/minio</code> trên Docker Hub</strong></td>
+<td style="text-align: left;">Kho công khai <code>minio/minio</code> đã ngừng phân phối</td>
+<td style="text-align: left;">Đảm bảo đang ở nhánh <code>main</code> mới nhất của <code>itasset-dxos-core</code> — sử dụng <code>pgsty/minio:RELEASE.2026-08-04T00-00-00Z</code> và <code>pgsty/mc:RELEASE.2026-11-12T00-00-00Z</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>plugin-finops-ai</code> quét chậm / timeout khi chưa tải model Ollama</strong></td>
 <td style="text-align: left;">Lần đầu bật <code>--with-finops</code> chưa kéo trọng số <code>qwen2.5:1.5b</code> hoặc thiếu RAM (<code>&lt; 8 GB</code>)</td>
-<td style="text-align: left;">Chạy <code>docker exec itasset-ollama ollama pull qwen2.5:1.5b</code> trước khi bấm <strong>Scan Now</strong>; nâng RAM cấp cho Docker Desktop lên tối thiểu <code>8 GB</code>.</td>
+<td style="text-align: left;">Chạy <code>docker exec itasset-ollama ollama pull qwen2.5:1.5b</code> trước khi quét; cấp tối thiểu <code>8 GB</code> RAM cho Docker Desktop.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Metabase báo <code>UnknownHostException</code> khi thêm Database</strong></td>
-<td style="text-align: left;">Điền <code>localhost</code> thay vì tên service Docker, hoặc copy dư khoảng trắng ở ô Host</td>
-<td style="text-align: left;">Trong form Metabase UI, điền đúng Host là <code>postgres</code> (không dấu cách), Port <code>5432</code>, DB <code>itasset_dxos</code>, Username <code>readonly_user</code>.</td>
+<td style="text-align: left;">Điền <code>localhost</code> thay vì tên service Docker</td>
+<td style="text-align: left;">Trong Metabase UI, điền Host <code>postgres</code>, Port <code>5432</code>, DB <code>itasset_dxos</code>, Username <code>readonly_user</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Keycloak báo <code>Invalid redirect_uri</code> hoặc APISIX lỗi CORS</strong></td>
-<td style="text-align: left;">Chạy Vite dev server ở cổng khác <code>5173</code> / <code>3000</code></td>
-<td style="text-align: left;">Luôn chạy Frontend trên cổng mặc định <code>5173</code> (<code>strictPort: true</code> trong <code>frontend/vite.config.ts</code>) khớp với <code>redirectUris</code> trong <code>realm-export.json</code> và CORS trong <code>apisix.yaml</code>.</td>
+<td style="text-align: left;">Chạy Frontend ở cổng ngoài danh sách cho phép (<code>5173</code> hoặc <code>3000</code>)</td>
+<td style="text-align: left;">Chạy Frontend ở cổng <code>5173</code> (Vite dev) hoặc <code>3000</code> (Docker), hoặc cập nhật <code>redirectUris</code>/<code>webOrigins</code> trong Keycloak và <code>allow_origins</code> trong <code>apisix/apisix.yaml</code>.</td>
 </tr>
 </tbody>
 </table>

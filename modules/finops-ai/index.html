@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#finops-ai-cuc-bo-plugin-finops-ai-100-offline-rag" class="md-skip">
+        <a href="#finops-ai-cuc-bo-plugin-finops-ai-offline-rag-chatbot-rbac" class="md-skip">
           Bỏ qua
         </a>
       
@@ -879,22 +879,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-kien-truc-offline-rag-an-toan-chu-quyen-du-lieu" class="md-nav__link">
+  <a href="#1-kien-truc-offline-rag-trong-mang-dxos-net" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Kiến trúc Offline RAG: An toàn Chủ quyền Dữ liệu
+        1. Kiến trúc Offline RAG trong Mạng dxos-net
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Kiến trúc Offline RAG: An toàn Chủ quyền Dữ liệu">
+    <nav class="md-nav" aria-label="1. Kiến trúc Offline RAG trong Mạng dxos-net">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#nguyen-tac-pythonsql-tinh-so-ai-giai-trinh-co-can-cu" class="md-nav__link">
+  <a href="#nguyen-tac-sqlpython-tinh-so-ai-giai-trinh-theo-quy-che" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Nguyên tắc "Python/SQL tính số — AI giải trình có căn cứ"
+        Nguyên tắc "SQL/Python tính số — AI giải trình theo quy chế"
       
     </span>
   </a>
@@ -918,10 +918,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-thu-hoi-1-cham-bo-loc-pii-chatbot-appchatbotpy" class="md-nav__link">
+  <a href="#3-thu-hoi-1-cham-xuat-csv-chatbot-rbac-appchatbotpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Thu hồi 1 chạm &amp; Bộ lọc PII Chatbot (app/chatbot.py)
+        3. Thu hồi 1 chạm, Xuất CSV &amp; Chatbot RBAC (app/chatbot.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inh-huong-phat-trien-roadmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Định hướng phát triển (Roadmap)
       
     </span>
   </a>
@@ -1120,22 +1131,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-kien-truc-offline-rag-an-toan-chu-quyen-du-lieu" class="md-nav__link">
+  <a href="#1-kien-truc-offline-rag-trong-mang-dxos-net" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Kiến trúc Offline RAG: An toàn Chủ quyền Dữ liệu
+        1. Kiến trúc Offline RAG trong Mạng dxos-net
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Kiến trúc Offline RAG: An toàn Chủ quyền Dữ liệu">
+    <nav class="md-nav" aria-label="1. Kiến trúc Offline RAG trong Mạng dxos-net">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#nguyen-tac-pythonsql-tinh-so-ai-giai-trinh-co-can-cu" class="md-nav__link">
+  <a href="#nguyen-tac-sqlpython-tinh-so-ai-giai-trinh-theo-quy-che" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Nguyên tắc "Python/SQL tính số — AI giải trình có căn cứ"
+        Nguyên tắc "SQL/Python tính số — AI giải trình theo quy chế"
       
     </span>
   </a>
@@ -1159,10 +1170,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-thu-hoi-1-cham-bo-loc-pii-chatbot-appchatbotpy" class="md-nav__link">
+  <a href="#3-thu-hoi-1-cham-xuat-csv-chatbot-rbac-appchatbotpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Thu hồi 1 chạm &amp; Bộ lọc PII Chatbot (app/chatbot.py)
+        3. Thu hồi 1 chạm, Xuất CSV &amp; Chatbot RBAC (app/chatbot.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inh-huong-phat-trien-roadmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Định hướng phát triển (Roadmap)
       
     </span>
   </a>
@@ -1189,69 +1211,76 @@
   
 
 
-<h1 id="finops-ai-cuc-bo-plugin-finops-ai-100-offline-rag">FinOps AI Cục bộ (<code>plugin-finops-ai</code> — 100% Offline RAG)<a class="headerlink" href="#finops-ai-cuc-bo-plugin-finops-ai-100-offline-rag" title="Permanent link">&para;</a></h1>
-<p>Phân hệ FinOps Intelligence (<code>[I]</code>) giúp doanh nghiệp phát hiện tài nguyên Cloud/SaaS lãng phí, đối chiếu chính sách nội bộ bằng công nghệ <strong>RAG (Retrieval-Augmented Generation)</strong> và giải trình bằng ngôn ngữ tự nhiên <strong>hoàn toàn ngoại tuyến trên hạ tầng nội bộ</strong>.</p>
+<h1 id="finops-ai-cuc-bo-plugin-finops-ai-offline-rag-chatbot-rbac">FinOps AI Cục bộ (<code>plugin-finops-ai</code> — Offline RAG) &amp; Chatbot RBAC<a class="headerlink" href="#finops-ai-cuc-bo-plugin-finops-ai-offline-rag-chatbot-rbac" title="Permanent link">&para;</a></h1>
+<p>Phân hệ FinOps Intelligence (<code>[I]</code>) hỗ trợ phát hiện tài nguyên Cloud/SaaS lãng phí, đối chiếu điều khoản quy chế nội bộ bằng <strong>RAG (Retrieval-Augmented Generation)</strong> cục bộ và thực thi thu hồi có kiểm soát (<strong>Human-in-the-Loop</strong>).</p>
 <hr />
-<h2 id="1-kien-truc-offline-rag-an-toan-chu-quyen-du-lieu">1. Kiến trúc Offline RAG: An toàn Chủ quyền Dữ liệu<a class="headerlink" href="#1-kien-truc-offline-rag-an-toan-chu-quyen-du-lieu" title="Permanent link">&para;</a></h2>
-<p>Thay vì đẩy danh sách máy chủ, cấu hình tài sản và hóa đơn Cloud/SaaS lên các API LLM đám mây bên ngoài, <strong>ITAsset &amp; FinOps DX-OS</strong> vận hành trọn vẹn chuỗi phân tích AI trong mạng nội bộ <code>dxos-net</code>:</p>
+<h2 id="1-kien-truc-offline-rag-trong-mang-dxos-net">1. Kiến trúc Offline RAG trong Mạng <code>dxos-net</code><a class="headerlink" href="#1-kien-truc-offline-rag-trong-mang-dxos-net" title="Permanent link">&para;</a></h2>
+<p>Chu trình quét và phát hiện lãng phí (<code>plugin-finops-ai</code>) vận hành hoàn toàn trong mạng nội bộ <code>dxos-net</code>, không gửi dữ liệu cấu hình máy chủ hay hóa đơn Cloud/SaaS ra dịch vụ LLM bên ngoài:</p>
 <pre class="mermaid"><code>flowchart LR
-    BE["itasset-backend (:8000)\nPOST /api/v1/finops/scan"] --&gt;|POST /analyze| FIN["plugin-finops-ai (:8003)"]
-    PG[("PostgreSQL 16 (:5432)\nassets, telemetry_metrics, users")] --&gt;|app_user| FIN
-    FIN --&gt;|1. Tính toán trực tiếp theo công thức SQL/Python| CALC["Tier-1 Findings\n(Zombie VM / Orphaned / SaaS)"]
-    CALC --&gt;|2. Embed truy vấn FastEmbed\nBAAI/bge-small-en-v1.5| QD[("Qdrant Vector DB (:6333)\nCollection: itasset_policies")]
-    QD --&gt;|Top-2 điều khoản trích dẫn| FIN
-    FIN --&gt;|3. Sinh giải trình ngắn &lt;= 35 từ| OL["Ollama (:11434)\nModel: qwen2.5:1.5b"]
-    OL --&gt;|Rationale kèm Policy Citation| FIN
-    FIN --&gt;|4. Ghi chống trùng OPEN| REC[("finops_recommendations")]</code></pre>
-<h3 id="nguyen-tac-pythonsql-tinh-so-ai-giai-trinh-co-can-cu">Nguyên tắc "Python/SQL tính số — AI giải trình có căn cứ"<a class="headerlink" href="#nguyen-tac-pythonsql-tinh-so-ai-giai-trinh-co-can-cu" title="Permanent link">&para;</a></h3>
+    BE["itasset-backend (:8000)\nPOST /api/v1/finops/scan"] --&gt;|"POST /analyze"| FIN["plugin-finops-ai (:8003)"]
+    PG[("PostgreSQL 16 (:5432)\nassets, telemetry_metrics, users")] --&gt;|"app_user"| FIN
+    FIN --&gt;|"1. Tính toán theo SQL/Python"| CALC["Tier-1 Findings\n(Zombie VM / Orphaned / SaaS)"]
+    CALC --&gt;|"2. FastEmbed\nBAAI/bge-small-en-v1.5"| QD[("Qdrant Vector DB (:6333)\nCollection: itasset_policies")]
+    QD --&gt;|"Top-2 điều khoản trích dẫn"| FIN
+    FIN --&gt;|"3. Sinh giải trình ngắn"| OL["Ollama (:11434)\nModel: qwen2.5:1.5b"]
+    OL --&gt;|"Rationale + Policy Citation"| FIN
+    FIN --&gt;|"4. Ghi chống trùng OPEN"| REC[("finops_recommendations")]</code></pre>
+<h3 id="nguyen-tac-sqlpython-tinh-so-ai-giai-trinh-theo-quy-che">Nguyên tắc "SQL/Python tính số — AI giải trình theo quy chế"<a class="headerlink" href="#nguyen-tac-sqlpython-tinh-so-ai-giai-trinh-theo-quy-che" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Không để LLM tự bịa con số tiết kiệm:</strong> Toàn bộ logic phát hiện và phép tính tiền tệ (<code>estimated_monthly_savings</code>, <code>confidence_score</code>) được <strong>tính toán trực tiếp theo công thức SQL/Python (không để AI tự đoán số)</strong> trong <code>_collect_tier1_findings()</code> của <code>plugins/finops-ai/main.py</code>:</li>
-<li><strong>Máy chủ nhàn rỗi (Zombie VM — <code>TERMINATE_IDLE</code>):</strong> Trung bình <code>cpu_utilization_percent &lt; 5.0%</code> trên <code>telemetry_metrics</code>.</li>
-<li><strong>Tài sản vô chủ / Nhân sự nghỉ việc (<code>RECLAIM_ORPHANED</code>):</strong> <code>assets.status = 'ORPHANED'</code> hoặc thuộc nhân sự <code>users.is_active = FALSE</code>.</li>
-<li><strong>Bản quyền SaaS bỏ không (<code>REVOKE_UNUSED_SAAS</code>):</strong> <code>asset_type = 'SAAS_LICENSE'</code> không đăng nhập <code>&gt; 30 ngày</code>.</li>
-<li><strong>Truy xuất dẫn chứng từ Qdrant + FastEmbed:</strong> <code>plugin-finops-ai</code> khởi tạo singleton <code>TextEmbedding("BAAI/bge-small-en-v1.5")</code> truy vấn Top-2 đoạn quy chế từ collection <code>itasset_policies</code> trên Qdrant (được nạp từ <code>data/policies/*.md</code> qua <code>scripts/ingest_policies.py</code>).</li>
-<li><strong>Diễn giải cục bộ với Ollama (<code>qwen2.5:1.5b</code>):</strong> Tạo câu giải trình cô đọng kèm mã điều khoản chính sách (ví dụ <code>FINOPS-IDLE-RESOURCES</code>, <code>NIST-SP800-53-AC2</code>, <code>SAAS-LICENSE-GOVERNANCE</code>), và có cơ chế fallback an toàn về chuỗi mẫu chuẩn xác nếu Ollama đang bận tải mô hình.</li>
-<li><strong>Không phụ thuộc kết nối Internet:</strong> Sau khi kéo image và <code>ollama pull qwen2.5:1.5b</code> lần đầu, toàn bộ chu trình quét RAG, đối chiếu quy chế và hỏi đáp Chatbot vận hành 100% offline.</li>
+<li><strong>Tính toán xác định bằng SQL/Python:</strong> Toàn bộ ngưỡng phát hiện và ước tính tiết kiệm (<code>estimated_monthly_savings</code>, <code>confidence_score</code>) được tính trực tiếp bằng truy vấn SQL và logic Python trong <code>plugins/finops-ai/main.py</code>:</li>
+<li><strong>Máy ảo nhàn rỗi (Zombie VM — <code>TERMINATE_IDLE</code>):</strong> <code>AVG(metric_value) &lt; 5.0%</code> trên <code>metric_name = 'cpu_utilization_percent'</code> trong tối thiểu <strong><code>&gt;= 14</code> ngày</strong> đo khác nhau (<code>COUNT(DISTINCT DATE(...)) &gt;= 14</code>).</li>
+<li><strong>Tài sản vô chủ / Nhân sự nghỉ việc (<code>RECLAIM_ORPHANED</code>):</strong> <code>assets.status = 'ORPHANED'</code> hoặc gắn với nhân sự có <code>users.is_active = FALSE</code>.</li>
+<li><strong>Bản quyền SaaS không sử dụng (<code>REVOKE_UNUSED_SAAS</code>):</strong> <code>asset_type = 'SAAS_LICENSE'</code> có <code>specs-&gt;&gt;'last_login_at'</code> quá <strong><code>30 ngày</code></strong>.</li>
+<li><strong>Truy xuất quy chế từ Qdrant + FastEmbed:</strong> <code>plugin-finops-ai</code> khởi tạo singleton <code>TextEmbedding("BAAI/bge-small-en-v1.5")</code> truy vấn Top-2 đoạn quy chế từ collection <code>itasset_policies</code> trên Qdrant (nạp từ 6 tệp <code>data/policies/*.md</code> qua <code>scripts/ingest_policies.py</code>).</li>
+<li><strong>Diễn giải cục bộ với Ollama (<code>qwen2.5:1.5b</code>):</strong> Tạo câu giải trình cô đọng kèm trích dẫn quy chế; có cơ chế fallback về chuỗi chuẩn hóa khi Ollama chưa sẵn sàng hoặc đang tải mô hình.</li>
+<li><strong>Hoạt động ngoại tuyến sau khi tải trọng số:</strong> Sau khi kéo image và chạy <code>ollama pull qwen2.5:1.5b</code> lần đầu, toàn bộ chu trình quét FinOps AI (<code>plugin-finops-ai</code> + Qdrant + Ollama) chạy 100% offline.</li>
 </ol>
 <hr />
 <h2 id="2-co-che-cam-rut-nong-profile-plugin-finops">2. Cơ chế Cắm / Rút nóng (<code>profile: plugin-finops</code>)<a class="headerlink" href="#2-co-che-cam-rut-nong-profile-plugin-finops" title="Permanent link">&para;</a></h2>
-<p>Các dịch vụ nặng về AI (<code>qdrant</code>, <code>ollama</code>, <code>plugin-finops-ai</code>) được gán nhãn <strong><code>profiles: ["plugin-finops"]</code></strong> trong <code>itasset-dxos-backend/docker-compose.yml</code>:</p>
+<p>Các dịch vụ AI (<code>qdrant</code>, <code>ollama</code>, <code>plugin-finops-ai</code>) được khai báo với <code>profiles: ["plugin-finops"]</code> trong <code>itasset-dxos-backend/docker-compose.yml</code>:</p>
 <ul>
-<li><strong>Chế độ Core tiêu chuẩn (không bật FinOps):</strong> Hệ thống tiêu thụ ít RAM (~3 GB). Backend <code>GET /api/v1/finops/status</code> chủ động thăm dò <code>PLUGIN_FINOPS_URL/health</code> trong <code>2.0s</code>; nếu plugin không chạy sẽ trả JSON an toàn:
-  <div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"online"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"total_savings_usd"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-  Giao diện Web vẫn hoạt động bình thường cho <code>[H]</code>, <code>[P]</code>, <code>[D]</code> và hiển thị banner thân thiện <code>OFFLINE • Chưa gắn Plugin</code>.</li>
-<li><strong>Cách bật nóng FinOps AI (<code>--with-finops</code>):</strong></li>
+<li><strong>Chế độ mặc định (tắt FinOps AI):</strong> Giảm tiêu thụ RAM cho máy cá nhân. Backend <code>GET /api/v1/finops/status</code> thăm dò <code>PLUGIN_FINOPS_URL/health</code>; nếu plugin không chạy sẽ trả JSON an toàn <code>{ "online": false, ... }</code>. Các không gian <code>[H]</code>, <code>[P]</code>, <code>[D]</code> vẫn hoạt động bình thường; giao diện <code>[I]</code> hiển thị <code>OFFLINE • Chưa gắn Plugin</code> và khóa nút quét.</li>
+<li><strong>Kích hoạt FinOps AI (<code>--with-finops</code>):</strong></li>
 </ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (PowerShell)</label><label for="__tabbed_1_2">Linux / macOS (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd </span><span class="n">itasset-dxos-core</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-all</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-WithFinOps</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c"># Nạp model &amp; vector chính sách (chạy 1 lần đầu)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">itasset-dxos-backend</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">docker</span> <span class="n">exec</span> <span class="n">itasset-ollama</span> <span class="n">ollama</span> <span class="n">pull</span> <span class="n">qwen2</span><span class="p">.</span><span class="n">5</span><span class="p">:</span><span class="n">1</span><span class="p">.</span><span class="n">5b</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">ingest_policies</span><span class="p">.</span><span class="n">py</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd </span><span class="n">itasset-dxos-core</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-all</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-WithFinOps</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c"># Tải model &amp; nạp 6 quy chế vào MinIO/Qdrant (chạy lần đầu)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">itasset-dxos-backend</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">docker</span> <span class="n">exec</span> <span class="n">itasset-ollama</span> <span class="n">ollama</span> <span class="n">pull</span> <span class="n">qwen2</span><span class="p">.</span><span class="n">5</span><span class="p">:</span><span class="n">1</span><span class="p">.</span><span class="n">5b</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">$env:MINIO_ENDPOINT</span> <span class="p">=</span> <span class="s2">"localhost:9000"</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">$env:QDRANT_URL</span> <span class="p">=</span> <span class="s2">"http://localhost:6333"</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">ingest_policies</span><span class="p">.</span><span class="n">py</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>itasset-dxos-core
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>bash<span class="w"> </span>scripts/start-all.sh<span class="w"> </span>--with-finops
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Nạp model &amp; vector chính sách (chạy 1 lần đầu)</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">cd</span><span class="w"> </span>../itasset-dxos-backend
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>itasset-ollama<span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5:1.5b
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>python<span class="w"> </span>scripts/ingest_policies.py
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>itasset-dxos-core
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bash<span class="w"> </span>scripts/start-all.sh<span class="w"> </span>--with-finops
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Tải model &amp; nạp 6 quy chế vào MinIO/Qdrant (chạy lần đầu)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">cd</span><span class="w"> </span>../itasset-dxos-backend
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>itasset-ollama<span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5:1.5b
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">MINIO_ENDPOINT</span><span class="o">=</span>localhost:9000<span class="w"> </span><span class="nv">QDRANT_URL</span><span class="o">=</span>http://localhost:6333<span class="w"> </span>python<span class="w"> </span>scripts/ingest_policies.py
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <hr />
-<h2 id="3-thu-hoi-1-cham-bo-loc-pii-chatbot-appchatbotpy">3. Thu hồi 1 chạm &amp; Bộ lọc PII Chatbot (<code>app/chatbot.py</code>)<a class="headerlink" href="#3-thu-hoi-1-cham-bo-loc-pii-chatbot-appchatbotpy" title="Permanent link">&para;</a></h2>
+<h2 id="3-thu-hoi-1-cham-xuat-csv-chatbot-rbac-appchatbotpy">3. Thu hồi 1 chạm, Xuất CSV &amp; Chatbot RBAC (<code>app/chatbot.py</code>)<a class="headerlink" href="#3-thu-hoi-1-cham-xuat-csv-chatbot-rbac-appchatbotpy" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Thu hồi 1 chạm (<code>POST /api/v1/finops/execute/{rec_id}</code>):</strong> Khi <code>FinOps</code> hoặc <code>IT_Admin</code> xác nhận thu hồi trên UI, Backend dùng giao dịch <code>FOR UPDATE</code> để chuyển khuyến nghị sang <code>EXECUTED</code> (chống bấm lặp trả <code>409 Conflict</code>), chuyển tài sản sang <code>REVOKED</code> và ghi bản ghi <code>FINOPS_RECOMMENDATION_EXECUTED</code> vào sổ cái <strong>SHA-256</strong>.</li>
-<li><strong>Chatbot nội bộ an toàn (<code>POST /api/v1/chatbot/ask</code>):</strong> Kiểm tra phân quyền RBAC trước khi truy vấn DB tổng hợp và áp dụng bộ lọc <code>sanitize_output()</code> loại bỏ email, số điện thoại, CCCD và đường dẫn kho mã nguồn trước khi trả lời người dùng.</li>
+<li><strong>Xuất CSV khuyến nghị (<code>GET /api/v1/finops/recommendations/export</code>):</strong> Cho phép <code>FinOps</code> và <code>IT_Admin</code> tải danh sách toàn bộ đề xuất đang ở trạng thái <code>OPEN</code> phục vụ đối soát.</li>
+<li><strong>Thu hồi 1 chạm có kiểm soát (<code>POST /api/v1/finops/execute/{rec_id}</code>):</strong> Backend khóa bản ghi bằng <code>FOR UPDATE</code> để chuyển khuyến nghị sang <code>EXECUTED</code> (chống bấm lặp bằng <code>HTTP 409</code>), chuyển tài sản sang <code>REVOKED</code> và ghi bản ghi vào sổ cái <strong>SHA-256</strong>.</li>
+<li><strong>Trợ lý hội thoại RBAC (<code>POST /api/v1/chatbot/ask</code>, <code>POST /api/v1/finops/chat</code>):</strong> Kiểm tra quyền truy cập theo vai trò trước khi truy vấn CSDL tổng hợp, áp dụng bộ lọc <code>sanitize_output()</code> loại bỏ PII (email, số điện thoại, định danh cá nhân) và đường dẫn kho mã nguồn. Chế độ sinh câu trả lời hỗ trợ <strong>Groq API</strong> (tùy chọn khi cấu hình <code>GROQ_API_KEY</code>, mặc định <code>openai/gpt-oss-120b</code>), <strong>Ollama cục bộ</strong> (khi bật), và tự động chuyển sang <strong>fallback xác định cục bộ</strong> khi không có kết nối LLM.</li>
+</ul>
+<hr />
+<h2 id="4-inh-huong-phat-trien-roadmap">4. Định hướng phát triển (Roadmap)<a class="headerlink" href="#4-inh-huong-phat-trien-roadmap" title="Permanent link">&para;</a></h2>
+<p>Các hạng mục sau <strong>chưa có trên nhánh <code>main</code></strong>:</p>
+<ul>
+<li>Tự động thực thi thu hồi không cần bước xác nhận thủ công (hiện bắt buộc <em>Human-in-the-Loop</em>).</li>
+<li>Phân trang và lọc phía máy chủ cho danh sách khuyến nghị FinOps quy mô lớn.</li>
 </ul>
 
 

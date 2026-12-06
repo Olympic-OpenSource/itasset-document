@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#kien-truc-tong-the-3-kho-luu-tru-open-core" class="md-skip">
+        <a href="#kien-truc-tong-the-he-sinh-thai-open-core-3-tang" class="md-skip">
           Bỏ qua
         </a>
       
@@ -700,10 +700,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-phan-tach-3-lop-3-layer-modular-architecture" class="md-nav__link">
+  <a href="#1-phan-tach-3-tang-4-kho-luu-tru" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Phân tách 3 Lớp (3-Layer Modular Architecture)
+        1. Phân tách 3 Tầng &amp; 4 Kho lưu trữ
       
     </span>
   </a>
@@ -722,10 +722,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-bang-anh-xa-cong-ports-container-gioi-han-tai-nguyen" class="md-nav__link">
+  <a href="#3-bang-anh-xa-cong-container-gioi-han-tai-nguyen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Bảng Ánh xạ Cổng (Ports), Container &amp; Giới hạn Tài nguyên
+        3. Bảng Ánh xạ Cổng, Container &amp; Giới hạn Tài nguyên
       
     </span>
   </a>
@@ -733,10 +733,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-kien-truc-ngan-xep-du-lieu-named-volumes" class="md-nav__link">
+  <a href="#4-mo-hinh-du-lieu-quan-he-postgresql-schema-public" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Kiến trúc Ngăn xếp Dữ liệu &amp; Named Volumes
+        4. Mô hình Dữ liệu Quan hệ (PostgreSQL Schema public)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-kien-truc-luu-tru-named-volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kiến trúc Lưu trữ &amp; Named Volumes
       
     </span>
   </a>
@@ -1114,10 +1125,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-phan-tach-3-lop-3-layer-modular-architecture" class="md-nav__link">
+  <a href="#1-phan-tach-3-tang-4-kho-luu-tru" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Phân tách 3 Lớp (3-Layer Modular Architecture)
+        1. Phân tách 3 Tầng &amp; 4 Kho lưu trữ
       
     </span>
   </a>
@@ -1136,10 +1147,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-bang-anh-xa-cong-ports-container-gioi-han-tai-nguyen" class="md-nav__link">
+  <a href="#3-bang-anh-xa-cong-container-gioi-han-tai-nguyen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Bảng Ánh xạ Cổng (Ports), Container &amp; Giới hạn Tài nguyên
+        3. Bảng Ánh xạ Cổng, Container &amp; Giới hạn Tài nguyên
       
     </span>
   </a>
@@ -1147,10 +1158,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-kien-truc-ngan-xep-du-lieu-named-volumes" class="md-nav__link">
+  <a href="#4-mo-hinh-du-lieu-quan-he-postgresql-schema-public" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Kiến trúc Ngăn xếp Dữ liệu &amp; Named Volumes
+        4. Mô hình Dữ liệu Quan hệ (PostgreSQL Schema public)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-kien-truc-luu-tru-named-volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kiến trúc Lưu trữ &amp; Named Volumes
       
     </span>
   </a>
@@ -1177,94 +1199,100 @@
   
 
 
-<h1 id="kien-truc-tong-the-3-kho-luu-tru-open-core">Kiến trúc Tổng thể 3 Kho Lưu trữ (Open-Core)<a class="headerlink" href="#kien-truc-tong-the-3-kho-luu-tru-open-core" title="Permanent link">&para;</a></h1>
-<p><strong>ITAsset &amp; FinOps DX-OS</strong> áp dụng kiến trúc <strong>Open-Core phân tầng thành 3 kho lưu trữ tách biệt</strong>, liên kết chặt chẽ với nhau qua mạng Docker bridge <strong><code>dxos-net</code></strong> và các hợp đồng giao tiếp chuẩn hóa (OIDC JWT, REST <code>/api/v1/*</code>, Internal Webhook <code>X-Internal-Token</code>).</p>
+<h1 id="kien-truc-tong-the-he-sinh-thai-open-core-3-tang">Kiến trúc Tổng thể Hệ sinh thái (Open-Core 3 Tầng)<a class="headerlink" href="#kien-truc-tong-the-he-sinh-thai-open-core-3-tang" title="Permanent link">&para;</a></h1>
+<p><strong>ITAsset &amp; FinOps DX-OS</strong> tách biệt kiến trúc thành <strong>3 tầng mã nguồn độc lập</strong> (kèm 1 kho tài liệu kỹ thuật), liên kết qua mạng Docker bridge <strong><code>dxos-net</code></strong> và các hợp đồng giao tiếp chuẩn hóa (OIDC JWT PKCE S256, REST <code>/api/v1/*</code>, Internal Webhook <code>X-Internal-Token</code>).</p>
 <hr />
-<h2 id="1-phan-tach-3-lop-3-layer-modular-architecture">1. Phân tách 3 Lớp (3-Layer Modular Architecture)<a class="headerlink" href="#1-phan-tach-3-lop-3-layer-modular-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="1-phan-tach-3-tang-4-kho-luu-tru">1. Phân tách 3 Tầng &amp; 4 Kho lưu trữ<a class="headerlink" href="#1-phan-tach-3-tang-4-kho-luu-tru" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Lớp</th>
 <th style="text-align: left;">Kho lưu trữ</th>
 <th style="text-align: left;">Vai trò kiến trúc</th>
-<th style="text-align: left;">Công nghệ chính</th>
+<th style="text-align: left;">Công nghệ chính (nhánh <code>main</code>)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Lớp 1 — Hạ tầng Lõi</strong></td>
-<td style="text-align: left;"><code>itasset-dxos-core</code></td>
-<td style="text-align: left;">Cung cấp hạ tầng danh tính, cổng bảo mật API Gateway, lưu trữ quan hệ kèm RLS &amp; Ledger SHA-256, lưu trữ đối tượng và bộ định tuyến sự kiện</td>
-<td style="text-align: left;">PostgreSQL 16 (<code>pgcrypto</code>), Keycloak 25, Apache APISIX 3.9, MinIO (<code>pgsty/*</code>), n8n</td>
+<td style="text-align: left;"><a href="https://github.com/Olympic-OpenSource/itasset-dxos-core"><code>itasset-dxos-core</code></a></td>
+<td style="text-align: left;">Định danh tập trung (IAM), cổng bảo mật API Gateway, CSDL quan hệ kèm RLS &amp; sổ cái SHA-256, lưu trữ đối tượng và điều phối sự kiện</td>
+<td style="text-align: left;">PostgreSQL 16 (<code>pgcrypto</code>), Keycloak 25, Apache APISIX 3.9, MinIO (<code>pgsty/*</code>), n8n 2.49.7</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Lớp 2 — Giao diện &amp; BI</strong></td>
-<td style="text-align: left;"><code>itasset-dxos-frontend</code></td>
-<td style="text-align: left;">Cung cấp cổng Web nghiệp vụ theo 4 không gian H-P-D-I và Dashboard phân tích chi phí BI đọc trực tiếp bằng tài khoản <code>readonly_user</code></td>
-<td style="text-align: left;">React 19, TypeScript, Vite, Tailwind CSS v4, <code>keycloak-js</code> (PKCE S256), Metabase</td>
+<td style="text-align: left;"><a href="https://github.com/Olympic-OpenSource/itasset-dxos-frontend"><code>itasset-dxos-frontend</code></a></td>
+<td style="text-align: left;">Cổng Web nghiệp vụ theo 4 không gian H-P-D-I (Vite dev hoặc Nginx container), Dashboard Metabase BI (<code>readonly_user</code>) và mẫu Telegram Bot</td>
+<td style="text-align: left;">React 19.3, TypeScript 7, Vite 8, Tailwind CSS v4, <code>keycloak-js</code> 26, Nginx 1.27, Metabase <code>v0.50.33</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Lớp 3 — Domain API &amp; Plugins</strong></td>
-<td style="text-align: left;"><code>itasset-dxos-backend</code></td>
-<td style="text-align: left;">Cài đặt toàn bộ logic nghiệp vụ Poka-yoke, xác minh Audit SHA-256, Chatbot RBAC, và 3 plugin cắm/rút nóng giao tiếp Docker/Keycloak/Ollama/Qdrant</td>
-<td style="text-align: left;">FastAPI (<code>0.115.6</code>), <code>psycopg</code> v3, Docker SDK, FastEmbed, Qdrant, Ollama (<code>qwen2.5:1.5b</code>)</td>
+<td style="text-align: left;"><a href="https://github.com/Olympic-OpenSource/itasset-dxos-backend"><code>itasset-dxos-backend</code></a></td>
+<td style="text-align: left;">Logic nghiệp vụ ITAM, kiểm soát Poka-yoke, báo giá sandbox, xác minh Audit SHA-256, Chatbot RBAC và 3 plugin cắm/rút nóng</td>
+<td style="text-align: left;">Python 3.12, FastAPI <code>0.115.6</code>, <code>psycopg</code> <code>3.2.3</code>, Docker SDK <code>7.1.0</code>, FastEmbed <code>0.6.0</code>, Qdrant <code>v1.13.4</code>, Ollama <code>0.5.13</code> (<code>qwen2.5:1.5b</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tài liệu</strong></td>
+<td style="text-align: left;"><a href="https://github.com/Olympic-OpenSource/itasset-document"><code>itasset-document</code></a></td>
+<td style="text-align: left;">Hồ sơ kỹ thuật, sơ đồ kiến trúc và kịch bản kiểm chứng</td>
+<td style="text-align: left;">Material for MkDocs, GitHub Pages, GitHub Actions CI/CD</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
-<p class="admonition-title">Khẳng định kiến trúc Backend thuần FastAPI</p>
-<p>Hệ thống <strong>KHÔNG sử dụng Hasura</strong> hay GraphQL engine tự sinh. Toàn bộ API nghiệp vụ, nạp ngữ cảnh PostgreSQL RLS (<code>app.current_role</code>, <code>app.current_department_id</code>) và xác minh chuỗi băm <strong>SHA-256</strong> trên <code>asset_audit_trail</code> được viết trực tiếp bằng <strong>FastAPI</strong> và <strong>PL/pgSQL</strong>.</p>
+<p class="admonition-title">Kiến trúc Backend thuần FastAPI + PL/pgSQL</p>
+<p>Hệ thống <strong>không sử dụng Hasura</strong> hay tầng GraphQL tự sinh. Toàn bộ API nghiệp vụ, nạp ngữ cảnh PostgreSQL RLS (<code>app.current_role</code>, <code>app.current_department_id</code>) và xác minh chuỗi băm <strong>SHA-256</strong> trên <code>asset_audit_trail</code> được viết trực tiếp bằng <strong>FastAPI</strong> và <strong>PL/pgSQL</strong>.</p>
 </div>
 <hr />
 <h2 id="2-so-o-ket-noi-dich-vu-tren-mang-dxos-net">2. Sơ đồ Kết nối Dịch vụ trên Mạng <code>dxos-net</code><a class="headerlink" href="#2-so-o-ket-noi-dich-vu-tren-mang-dxos-net" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TB
-    subgraph ClientLayer["Lớp Trình duyệt &amp; BI (Host)"]
+    subgraph ClientLayer["Lớp 2: itasset-dxos-frontend (Host / dxos-net)"]
         Browser["Trình duyệt người dùng"]
-        FE["React SPA (:5173)"]
-        MB["Metabase BI (:3002 -&gt; :3000)"]
+        FE["itasset-frontend (Nginx :3000 -&gt; :80 / Vite :5173)"]
+        MB["itasset-metabase (:3002 -&gt; :3000)"]
     end
 
     subgraph CoreNet["Lớp 1: itasset-dxos-core [dxos-net]"]
-        KC["keycloak (:8080)"]
-        AP["apisix (:9080)"]
-        PG[("postgres (:5432)\nRLS + SHA-256 Ledger")]
-        MN[("minio (:9000 / :9001)\nbuckets: policies, finops-reports")]
-        N8N["n8n (:5678)\n01_event_router &amp; 02_alert_dispatcher"]
+        KC["itasset-keycloak (:8080)"]
+        AP["itasset-apisix (:9080)"]
+        PG[("itasset-postgres (:5432)\nRLS + SHA-256 Ledger")]
+        MN[("itasset-minio (:9000 / :9001)\npolicies, finops-reports")]
+        N8N["itasset-n8n (:5678)\n01_event_router &amp; 02_alert_dispatcher"]
     end
 
     subgraph BackendNet["Lớp 3: itasset-dxos-backend [dxos-net]"]
         BE["itasset-backend (:8000)"]
-        IAM["plugin-iam-lifecycle (:8001)"]
-        INF["plugin-infra-provisioner (:8002)"]
-        FIN["plugin-finops-ai (:8003) [profile: plugin-finops]"]
-        QD[("qdrant (:6333) [profile: plugin-finops]")]
-        OL["ollama (:11434) [profile: plugin-finops]"]
+        IAM["itasset-plugin-iam-lifecycle (:8001)"]
+        INF["itasset-plugin-infra-provisioner (:8002)"]
+        FIN["itasset-plugin-finops-ai (:8003) [profile: plugin-finops]"]
+        QD[("itasset-qdrant (:6333) [profile: plugin-finops]")]
+        OL["itasset-ollama (:11434) [profile: plugin-finops]"]
     end
 
     Browser --&gt; FE
-    FE --&gt;|OIDC PKCE S256| KC
-    FE --&gt;|REST + Bearer JWT| AP
-    AP --&gt;|JWKS Verify| KC
-    AP --&gt;|Proxy /api/v1/*| BE
+    FE --&gt;|"OIDC PKCE S256"| KC
+    FE --&gt;|"REST + Bearer JWT"| AP
+    AP --&gt;|"JWKS Verify"| KC
+    AP --&gt;|"Proxy /api/v1/*"| BE
 
-    BE --&gt;|app_user + SET LOCAL| PG
-    BE --&gt;|POST webhook| N8N
-    N8N --&gt;|hr.employee.offboarded| IAM
-    N8N --&gt;|asset.provision.approved| INF
-    IAM --&gt;|Admin API Disable &amp; Logout| KC
-    IAM --&gt;|X-Internal-Token| BE
+    BE --&gt;|"app_user + SET LOCAL"| PG
+    BE --&gt;|"POST webhook"| N8N
+    N8N --&gt;|"hr.employee.offboarded"| IAM
+    N8N --&gt;|"asset.provision.approved"| INF
+    IAM --&gt;|"Admin API Disable &amp; Logout"| KC
+    IAM --&gt;|"X-Internal-Token"| BE
     INF --&gt;|"/var/run/docker.sock"| DK["Docker Host (dxos-sb-*)"]
-    INF --&gt;|X-Internal-Token| BE
+    INF --&gt;|"X-Internal-Token"| BE
 
-    BE --&gt;|GET /health, POST /analyze| FIN
-    FIN --&gt;|app_user| PG
-    FIN --&gt;|Query Top-2 Policy| QD
-    FIN --&gt;|Generate Rationale| OL
-    MB --&gt;|readonly_user SELECT| PG
-    MN -.-&gt;|Lưu tài liệu quy chế| FIN</code></pre>
+    BE -.-&gt;|"GET /health, POST /analyze"| FIN
+    FIN --&gt;|"app_user"| PG
+    FIN --&gt;|"Query Top-2 Policy"| QD
+    FIN --&gt;|"Generate Rationale"| OL
+    MB --&gt;|"readonly_user SELECT"| PG
+    MN -.-&gt;|"Lưu tài liệu quy chế"| FIN</code></pre>
 <hr />
-<h2 id="3-bang-anh-xa-cong-ports-container-gioi-han-tai-nguyen">3. Bảng Ánh xạ Cổng (Ports), Container &amp; Giới hạn Tài nguyên<a class="headerlink" href="#3-bang-anh-xa-cong-ports-container-gioi-han-tai-nguyen" title="Permanent link">&para;</a></h2>
-<p>Tất cả các container đều giao tiếp nội bộ bằng tên service DNS trong mạng bridge <code>dxos-net</code> và được giới hạn bộ nhớ (<code>deploy.resources.limits.memory</code>) để chạy ổn định trên máy cá nhân:</p>
+<h2 id="3-bang-anh-xa-cong-container-gioi-han-tai-nguyen">3. Bảng Ánh xạ Cổng, Container &amp; Giới hạn Tài nguyên<a class="headerlink" href="#3-bang-anh-xa-cong-container-gioi-han-tai-nguyen" title="Permanent link">&para;</a></h2>
+<p>Tất cả container giao tiếp nội bộ qua DNS service trên mạng <code>dxos-net</code> và giới hạn bộ nhớ qua <code>deploy.resources.limits.memory</code>:</p>
 <table>
 <thead>
 <tr>
@@ -1330,14 +1358,14 @@
 <td style="text-align: left;"><code>itasset-plugin-iam-lifecycle</code></td>
 <td style="text-align: left;"><code>8001</code> → <code>8001</code></td>
 <td style="text-align: left;"><code>256M</code></td>
-<td style="text-align: left;">Offboarding kill-switch</td>
+<td style="text-align: left;">Offboarding kill-switch (Keycloak Admin REST)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>plugin-infra-provisioner</code></td>
 <td style="text-align: left;"><code>itasset-plugin-infra-provisioner</code></td>
 <td style="text-align: left;"><code>8002</code> → <code>8002</code></td>
 <td style="text-align: left;"><code>256M</code></td>
-<td style="text-align: left;">Mount <code>/var/run/docker.sock</code></td>
+<td style="text-align: left;">Mount <code>/var/run/docker.sock</code>, quét TTL <code>60s</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>qdrant</code></td>
@@ -1358,20 +1386,113 @@
 <td style="text-align: left;"><code>itasset-plugin-finops-ai</code></td>
 <td style="text-align: left;"><code>8003</code> → <code>8003</code></td>
 <td style="text-align: left;"><code>1024M</code></td>
-<td style="text-align: left;">Profile <code>plugin-finops</code></td>
+<td style="text-align: left;">Profile <code>plugin-finops</code>, FastEmbed + Qdrant + Ollama</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>itasset-frontend</code></td>
+<td style="text-align: left;"><code>itasset-frontend</code></td>
+<td style="text-align: left;"><code>${FRONTEND_PORT:-3000}</code> → <code>80</code></td>
+<td style="text-align: left;"><code>128M</code></td>
+<td style="text-align: left;">Nginx SPA (<code>frontend/Dockerfile</code>, gắn <code>dxos-net</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>metabase</code> <em>(Frontend BI)</em></td>
 <td style="text-align: left;"><code>itasset-metabase</code></td>
-<td style="text-align: left;"><code>3002</code> → <code>3000</code></td>
+<td style="text-align: left;"><code>${METABASE_PORT:-3002}</code> → <code>3000</code></td>
 <td style="text-align: left;"><code>768M</code></td>
 <td style="text-align: left;">Volume <code>metabase_data</code> (<code>JAVA_TOOL_OPTIONS="-Xmx512m"</code>)</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="4-kien-truc-ngan-xep-du-lieu-named-volumes">4. Kiến trúc Ngăn xếp Dữ liệu &amp; Named Volumes<a class="headerlink" href="#4-kien-truc-ngan-xep-du-lieu-named-volumes" title="Permanent link">&para;</a></h2>
-<p>Để bảo đảm tính ổn định khi chạy trên Windows (NTFS) cũng như Linux/macOS, hệ thống áp dụng <strong>Docker Named Volumes</strong> cho toàn bộ dữ liệu có trạng thái (<code>pg_data</code>, <code>minio_data</code>, <code>n8n_data</code>, <code>qdrant_data</code>, <code>ollama_data</code>, <code>metabase_data</code>), chỉ dùng bind-mount chỉ đọc (<code>:ro</code>) cho các tệp cấu hình nguồn (<code>postgres/*.sql</code>, <code>apisix/*.yaml</code>, <code>keycloak/realm-export.json</code>, <code>n8n/workflows/</code>).</p>
+<h2 id="4-mo-hinh-du-lieu-quan-he-postgresql-schema-public">4. Mô hình Dữ liệu Quan hệ (PostgreSQL Schema <code>public</code>)<a class="headerlink" href="#4-mo-hinh-du-lieu-quan-he-postgresql-schema-public" title="Permanent link">&para;</a></h2>
+<p>8 bảng nghiệp vụ được khởi tạo trong <code>itasset-dxos-core/postgres/01_schema.sql</code> (tách biệt với schema <code>keycloak</code>):</p>
+<pre class="mermaid"><code>erDiagram
+    departments ||--o{ users : "belongs_to"
+    departments ||--o{ assets : "owns"
+    departments ||--o{ asset_requests : "budget_scope"
+    users ||--o{ assets : "assigned_to"
+    users ||--o{ asset_requests : "requester_id"
+    users ||--o{ asset_requests : "approver_id"
+    assets ||--o{ asset_requests : "asset_id"
+    assets ||--o{ telemetry_metrics : "recorded_for"
+    assets ||--o{ finops_recommendations : "targets"
+    assets ||--o{ asset_audit_trail : "audited_asset"
+    users ||--o{ asset_audit_trail : "actor_id"
+
+    departments {
+        uuid id PK
+        varchar code UK
+        varchar name
+        numeric budget_limit
+    }
+    users {
+        uuid id PK
+        varchar keycloak_sub UK
+        varchar username UK
+        varchar email UK
+        varchar role
+        uuid department_id FK
+        boolean is_active
+    }
+    assets {
+        uuid id PK
+        varchar asset_tag UK
+        varchar asset_type
+        varchar status
+        uuid department_id FK
+        uuid assigned_to FK
+        jsonb specs
+        numeric monthly_cost
+        varchar currency
+    }
+    asset_requests {
+        uuid id PK
+        uuid requester_id FK
+        uuid department_id FK
+        uuid asset_id FK
+        varchar request_type
+        jsonb requested_specs
+        varchar status
+        uuid approver_id FK
+    }
+    telemetry_metrics {
+        bigserial id PK
+        uuid asset_id FK
+        varchar metric_name
+        double metric_value
+        timestamptz recorded_at
+    }
+    cloud_pricing {
+        uuid id PK
+        varchar provider
+        varchar region
+        varchar instance_type
+        integer vcpu
+        numeric memory_gb
+        numeric monthly_price
+    }
+    finops_recommendations {
+        uuid id PK
+        uuid asset_id FK
+        varchar recommendation_type
+        numeric estimated_monthly_savings
+        varchar status
+        timestamptz resolved_at
+    }
+    asset_audit_trail {
+        bigserial id PK
+        uuid event_id
+        uuid asset_id FK
+        uuid actor_id FK
+        varchar action
+        varchar prev_hash
+        varchar current_hash UK
+        timestamptz created_at
+    }</code></pre>
+<hr />
+<h2 id="5-kien-truc-luu-tru-named-volumes">5. Kiến trúc Lưu trữ &amp; Named Volumes<a class="headerlink" href="#5-kien-truc-luu-tru-named-volumes" title="Permanent link">&para;</a></h2>
+<p>Để tránh lỗi quyền tệp NTFS trên Windows và bảo đảm PostgreSQL <code>initdb</code> hoạt động nhất quán trên Linux/macOS/Windows, hệ thống dùng <strong>Docker Named Volumes</strong> cho toàn bộ dữ liệu có trạng thái (<code>pg_data</code>, <code>minio_data</code>, <code>n8n_data</code>, <code>qdrant_data</code>, <code>ollama_data</code>, <code>metabase_data</code>), chỉ dùng bind-mount chỉ đọc (<code>:ro</code>) cho tệp cấu hình nguồn (<code>postgres/*.sql</code>, <code>apisix/*.yaml</code>, <code>keycloak/realm-export.json</code>, <code>n8n/workflows/</code>).</p>
 
 
 

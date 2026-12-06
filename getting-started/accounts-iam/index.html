@@ -1317,7 +1317,7 @@
 </tr>
 </tbody>
 </table>
-<p>Ngoài 4 tài khoản trên, <code>seed_data.py</code> còn khởi tạo 46 nhân sự bổ sung thuộc 5 phòng ban (<code>ENG</code>, <code>MKT</code>, <code>SALES</code>, <code>HR</code>, <code>FIN</code>), trong đó có tài khoản ở trạng thái đã nghỉ việc (<code>staff_offboard_01</code>, <code>is_active = FALSE</code>) nắm giữ tài sản <code>ORPHANED</code> để phục vụ kiểm thử phát hiện lãng phí và Shadow IT.</p>
+<p>Ngoài 4 tài khoản trên, <code>seed_data.py</code> còn khởi tạo 46 nhân sự tổng hợp (<code>Faker(seed=2026)</code>) thuộc 5 phòng ban (<code>ENG</code> — ngân sách <code>$20,000</code>, <code>MKT</code> — <code>$12,000</code>, <code>SALES</code> — <code>$12,000</code>, <code>HR</code> — <code>$11,000</code>, <code>FIN</code> — <code>$12,000</code>), trong đó có 2 tài khoản ở trạng thái đã nghỉ việc (<code>staff_offboard_01</code> và <code>staff_offboard_02</code>, <code>is_active = FALSE</code>) nắm giữ tài sản <code>ORPHANED</code> để phục vụ kiểm thử phát hiện lãng phí và Shadow IT.</p>
 <div class="admonition danger">
 <p class="admonition-title">Cảnh báo khi đưa vào môi trường vận hành thật</p>
 <p>Tuyệt đối thay đổi toàn bộ mật khẩu mẫu <code>123456</code>, mật khẩu quản trị Keycloak (<code>changeme_keycloak_admin_password</code>) và <code>client_secret</code> của <code>backend-service</code> (<code>changeme_keycloak_client_secret</code>) trước khi công bố hệ thống ra mạng ngoài localhost.</p>

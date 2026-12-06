@@ -851,22 +851,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-kien-truc-fastapi-core-app" class="md-nav__link">
+  <a href="#1-cau-truc-fastapi-core-app" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Kiến trúc FastAPI Core (app/)
+        1. Cấu trúc FastAPI Core (app/)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Kiến trúc FastAPI Core (app/)">
+    <nav class="md-nav" aria-label="1. Cấu trúc FastAPI Core (app/)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#danh-muc-api-endpoints-cong-khai-apiv1" class="md-nav__link">
+  <a href="#danh-muc-api-endpoints-cong-khai-nhanh-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Danh mục API Endpoints Công khai (/api/v1/*)
+        Danh mục API Endpoints Công khai (nhánh main)
       
     </span>
   </a>
@@ -890,10 +890,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-luong-onboarding-cap-phat-sandbox-offboarding-kill-switch" class="md-nav__link">
+  <a href="#3-luong-cap-phat-sandbox-thu-hoi-ttl-offboarding-kill-switch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Luồng Onboarding Cấp phát Sandbox &amp; Offboarding Kill-Switch
+        3. Luồng Cấp phát Sandbox, Thu hồi TTL &amp; Offboarding Kill-Switch
       
     </span>
   </a>
@@ -1120,22 +1120,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-kien-truc-fastapi-core-app" class="md-nav__link">
+  <a href="#1-cau-truc-fastapi-core-app" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Kiến trúc FastAPI Core (app/)
+        1. Cấu trúc FastAPI Core (app/)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Kiến trúc FastAPI Core (app/)">
+    <nav class="md-nav" aria-label="1. Cấu trúc FastAPI Core (app/)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#danh-muc-api-endpoints-cong-khai-apiv1" class="md-nav__link">
+  <a href="#danh-muc-api-endpoints-cong-khai-nhanh-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Danh mục API Endpoints Công khai (/api/v1/*)
+        Danh mục API Endpoints Công khai (nhánh main)
       
     </span>
   </a>
@@ -1159,10 +1159,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-luong-onboarding-cap-phat-sandbox-offboarding-kill-switch" class="md-nav__link">
+  <a href="#3-luong-cap-phat-sandbox-thu-hoi-ttl-offboarding-kill-switch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Luồng Onboarding Cấp phát Sandbox &amp; Offboarding Kill-Switch
+        3. Luồng Cấp phát Sandbox, Thu hồi TTL &amp; Offboarding Kill-Switch
       
     </span>
   </a>
@@ -1190,17 +1190,49 @@
 
 
 <h1 id="backend-api-provisioning-plugins-itasset-dxos-backend">Backend API &amp; Provisioning Plugins (<code>itasset-dxos-backend</code>)<a class="headerlink" href="#backend-api-provisioning-plugins-itasset-dxos-backend" title="Permanent link">&para;</a></h1>
-<p><code>itasset-dxos-backend</code> đảm nhiệm <strong>Lớp 3 (Domain API &amp; Event Plugins)</strong> — cài đặt toàn bộ logic nghiệp vụ <strong>H-P-D-I</strong>, kiểm tra giới hạn <strong>Poka-yoke</strong>, nạp ngữ cảnh PostgreSQL RLS, xác minh sổ cái <strong>SHA-256</strong>, và điều phối 3 plugin chuyên trách.</p>
+<p><code>itasset-dxos-backend</code> đảm nhiệm <strong>Lớp 3 (Domain API, Plugins &amp; Open Datasets)</strong> — cài đặt toàn bộ logic nghiệp vụ <strong>ITAM / H-P-D-I</strong>, kiểm tra giới hạn <strong>Poka-yoke</strong>, nạp ngữ cảnh PostgreSQL RLS, xác minh sổ cái <strong>SHA-256</strong> và điều phối 3 microservice plugin chuyên trách.</p>
 <hr />
-<h2 id="1-kien-truc-fastapi-core-app">1. Kiến trúc FastAPI Core (<code>app/</code>)<a class="headerlink" href="#1-kien-truc-fastapi-core-app" title="Permanent link">&para;</a></h2>
-<p>Backend được phát triển thuần bằng <strong>FastAPI (<code>0.115.6</code>) + <code>psycopg</code> v3</strong> (kết nối PostgreSQL bằng <code>app_user</code> có kiểm soát RLS, <strong>không dùng Hasura</strong>):</p>
-<ul>
-<li><code>app/auth.py</code>: Giải mã &amp; xác thực JWT từ Keycloak, ánh xạ <code>AuthContext</code> (<code>user_id</code>, <code>username</code>, <code>role</code>, <code>department_id</code>), và thực thi <code>apply_rls_context(cur, auth)</code>.</li>
-<li><code>app/main.py</code>: Tập hợp các nhóm endpoint nghiệp vụ <code>/api/v1/*</code>, validate Poka-yoke, phát sự kiện webhook sang <code>n8n</code> (hoặc gọi thẳng plugin khi bật <code>DIRECT_PLUGIN_DISPATCH=true</code>) và cung cấp các endpoint nội bộ <code>/api/v1/internal/*</code> bảo vệ bằng <code>X-Internal-Token</code>.</li>
-<li><code>app/analytics.py</code>: Tổng hợp chi phí đa tiền tệ, phát hiện tài nguyên nhàn rỗi (<code>avg cpu_utilization_percent &lt; 5.0</code>), Shadow IT (<code>assigned_to IS NULL</code> và <code>status != 'AVAILABLE'</code>), và ký JWT HS256 phía server cho <strong>Metabase Signed Embedding</strong> (<code>GET /api/v1/analytics/metabase/embed</code>).</li>
-<li><code>app/chatbot.py</code>: Bộ máy hỏi đáp nội bộ có kiểm soát phân quyền <strong>RBAC PDP</strong> 3 lớp (<code>GET /api/v1/chatbot/capabilities</code>, <code>POST /api/v1/chatbot/ask</code>) — chặn truy vấn PII, chặn tiết lộ URL repository và khử thông tin nhạy cảm trước khi trả lời.</li>
-</ul>
-<h3 id="danh-muc-api-endpoints-cong-khai-apiv1">Danh mục API Endpoints Công khai (<code>/api/v1/*</code>)<a class="headerlink" href="#danh-muc-api-endpoints-cong-khai-apiv1" title="Permanent link">&para;</a></h3>
+<h2 id="1-cau-truc-fastapi-core-app">1. Cấu trúc FastAPI Core (<code>app/</code>)<a class="headerlink" href="#1-cau-truc-fastapi-core-app" title="Permanent link">&para;</a></h2>
+<p>Backend được phát triển thuần bằng <strong>Python 3.12 + FastAPI (<code>0.115.6</code>) + <code>psycopg</code> (<code>3.2.3</code>)</strong> (kết nối PostgreSQL bằng <code>app_user</code> có kiểm soát RLS, <strong>không dùng Hasura</strong>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mô-đun (<code>app/</code>)</th>
+<th style="text-align: left;">Trách nhiệm kỹ thuật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/auth.py</code></td>
+<td style="text-align: left;">Giải mã JWT Bearer từ Keycloak, ánh xạ <code>AuthContext</code> (<code>user_id</code>, <code>username</code>, <code>role</code>, <code>department_id</code>), chặn tài khoản <code>is_active = FALSE</code> và thực thi <code>apply_rls_context(cur, auth)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/main.py</code></td>
+<td style="text-align: left;">Khai báo các nhóm endpoint <code>/api/v1/*</code>, kiểm tra giới hạn Poka-yoke (<code>HTTP 422</code>), ghi sổ cái SHA-256, phát webhook sang <code>n8n</code> (hoặc gọi thẳng plugin khi <code>DIRECT_PLUGIN_DISPATCH=true</code>) và cung cấp API nội bộ <code>/api/v1/internal/*</code> bảo vệ bằng <code>X-Internal-Token</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/pricing.py</code></td>
+<td style="text-align: left;">Tính báo giá sandbox thời gian thực từ bảng <code>cloud_pricing</code> (<code>GET /api/v1/sandbox/quote</code>) và kiểm tra vượt hạn mức ngân sách phòng ban</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/ttl.py</code></td>
+<td style="text-align: left;">Tính trạng thái hạn dùng TTL (<code>NONE</code>, <code>ACTIVE</code>, <code>EXPIRING</code> &lt; 2 ngày, <code>EXPIRED</code>) từ timestamp thực lưu trên tài sản</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/analytics.py</code></td>
+<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban, nhận diện Shadow IT / tài sản vô chủ và ký JWT HS256 phía server cho Metabase Signed Embedding (<code>GET /api/v1/analytics/metabase/embed</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/finops_csv.py</code></td>
+<td style="text-align: left;">Định dạng luồng xuất CSV các khuyến nghị FinOps đang ở trạng thái <code>OPEN</code> (<code>GET /api/v1/finops/recommendations/export</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/chatbot.py</code></td>
+<td style="text-align: left;">Trợ lý hỏi đáp quy chế &amp; FinOps (<code>GET /api/v1/chatbot/capabilities</code>, <code>POST /api/v1/chatbot/ask</code>, <code>POST /api/v1/finops/chat</code>) với phân quyền RBAC 3 lớp, hỗ trợ Groq API (<code>GROQ_API_KEY</code>) / Ollama cục bộ / fallback xác định và bộ lọc PII (<code>sanitize_output</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="danh-muc-api-endpoints-cong-khai-nhanh-main">Danh mục API Endpoints Công khai (nhánh <code>main</code>)<a class="headerlink" href="#danh-muc-api-endpoints-cong-khai-nhanh-main" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1218,90 +1250,102 @@
 <td style="text-align: left;">Kiểm tra trạng thái Backend và kết nối PostgreSQL (<code>database_connected</code>)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Tổng quan</strong></td>
+<td style="text-align: left;"><code>GET /api/v1/dashboard/summary</code></td>
+<td style="text-align: left;">Đã đăng nhập (có bản ghi <code>users</code>)</td>
+<td style="text-align: left;">Số liệu tổng quan theo vai trò (tài sản, đơn chờ duyệt, ngân sách, tiết kiệm)</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Tài sản (<code>[H]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/assets</code></td>
 <td style="text-align: left;"><code>Staff</code>, <code>Lead</code>, <code>IT_Admin</code>, <code>FinOps</code></td>
-<td style="text-align: left;">Liệt kê tài sản theo RLS; <code>Staff</code> chỉ thấy tài sản của mình hoặc phòng ban</td>
+<td style="text-align: left;">Liệt kê tài sản kèm nhãn TTL theo RLS; <code>Staff</code> lọc theo cá nhân/phòng ban</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Tài sản (<code>[P]</code>)</strong></td>
 <td style="text-align: left;"><code>POST /api/v1/assets</code></td>
 <td style="text-align: left;"><code>IT_Admin</code></td>
-<td style="text-align: left;">Khởi tạo trực tiếp tài sản mới, kiểm tra trùng <code>asset_tag</code> và ghi <code>ASSET_CREATED</code></td>
+<td style="text-align: left;">Khởi tạo trực tiếp tài sản mới, kiểm tra trùng <code>asset_tag</code> và ghi sổ cái SHA-256</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Nhân sự (<code>[P]</code>/<code>[D]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/users</code></td>
-<td style="text-align: left;">Tất cả (theo scope)</td>
-<td style="text-align: left;">Danh bạ nhân sự kèm <code>department_name</code>, <code>is_active</code>, <code>active_asset_count</code></td>
+<td style="text-align: left;">Đã đăng nhập (theo scope)</td>
+<td style="text-align: left;">Danh bạ nhân sự kèm <code>department_name</code>, <code>is_active</code>, số tài sản đang giữ</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Báo giá (<code>[H]</code>)</strong></td>
+<td style="text-align: left;"><code>GET /api/v1/sandbox/quote</code></td>
+<td style="text-align: left;">Đã đăng nhập</td>
+<td style="text-align: left;">Trả báo giá sandbox (<code>cpu</code>, <code>memory_mb</code>, <code>ttl_days</code>) từ bảng <code>cloud_pricing</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Yêu cầu (<code>[H]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/requests</code><br><code>POST /api/v1/requests</code></td>
-<td style="text-align: left;"><code>Staff</code>, <code>Lead</code>, <code>IT_Admin</code></td>
-<td style="text-align: left;">Gửi đơn xin Sandbox/SaaS, kiểm tra <strong>Poka-yoke</strong> (<code>ttl_days &lt;= 14</code>, <code>cpu &lt;= 4</code>, <code>memory_mb &lt;= 4096</code>, <code>reason &gt;= 5</code> ký tự) và kiểm tra trần <code>budget_limit</code> phòng ban (<code>HTTP 422</code>)</td>
+<td style="text-align: left;">Đã đăng nhập (có bản ghi <code>users</code>)</td>
+<td style="text-align: left;">Xem đơn và gửi yêu cầu cấp phát/gia hạn Sandbox hoặc SaaS; chặn <strong>Poka-yoke</strong> (<code>ttl_days</code> ∈ <code>(0,14]</code>, <code>cpu</code> ∈ <code>(0,4]</code>, <code>memory_mb</code> ∈ <code>(0,4096]</code>, <code>reason &gt;= 5</code> ký tự) và chặn vượt <code>budget_limit</code> (<code>HTTP 422</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Phê duyệt (<code>[P]</code>)</strong></td>
 <td style="text-align: left;"><code>POST /api/v1/requests/{request_id}/decision</code></td>
 <td style="text-align: left;"><code>Lead</code>, <code>IT_Admin</code></td>
-<td style="text-align: left;">Duyệt (<code>APPROVE</code>) hoặc Từ chối (<code>REJECT</code>) đơn; phát sự kiện <code>asset.provision.approved</code></td>
+<td style="text-align: left;">Phê duyệt (<code>APPROVE</code>) hoặc Từ chối (<code>REJECT</code>); phát sự kiện <code>asset.provision.approved</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Offboarding (<code>[P]</code>)</strong></td>
 <td style="text-align: left;"><code>POST /api/v1/hr/offboard/{user_id}</code></td>
 <td style="text-align: left;"><code>IT_Admin</code></td>
-<td style="text-align: left;">Kích hoạt Kill-Switch thu hồi danh tính &amp; tài sản khi nhân sự nghỉ việc</td>
+<td style="text-align: left;">Khởi tạo quy trình khóa định danh &amp; đánh dấu tài sản <code>ORPHANED</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Kiểm toán (<code>[P]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/audit/trail</code><br><code>GET /api/v1/audit/verify</code></td>
-<td style="text-align: left;">Đã xác thực</td>
-<td style="text-align: left;">Đọc nhật ký <code>asset_audit_trail</code> và xác minh tính toàn vẹn chuỗi băm <strong>SHA-256</strong></td>
+<td style="text-align: left;">Đã đăng nhập</td>
+<td style="text-align: left;">Tra cứu <code>asset_audit_trail</code> và xác minh chuỗi băm <strong>SHA-256</strong> trực tiếp bằng SQL</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Analytics (<code>[D]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/analytics/costs/summary</code><br><code>GET /api/v1/analytics/metabase/embed</code></td>
-<td style="text-align: left;"><code>FinOps</code>, <code>IT_Admin</code>, <code>Lead</code></td>
-<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban &amp; cấp URL nhúng Metabase có chữ ký</td>
+<td style="text-align: left;">Theo kiểm soát <code>analytics.py</code></td>
+<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban &amp; cấp URL nhúng Metabase ký HS256</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>FinOps AI (<code>[I]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/finops/status</code><br><code>GET /api/v1/finops/recommendations</code></td>
-<td style="text-align: left;">Đã xác thực</td>
-<td style="text-align: left;">Kiểm tra plugin FinOps (trả <code>online: false</code> an toàn khi rút plugin) &amp; đọc đề xuất</td>
+<td style="text-align: left;">Đã đăng nhập</td>
+<td style="text-align: left;">Kiểm tra trạng thái plugin FinOps (trả <code>online: false</code> khi rút plugin) &amp; đọc đề xuất</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>FinOps Action (<code>[I]</code>)</strong></td>
-<td style="text-align: left;"><code>POST /api/v1/finops/scan</code><br><code>POST /api/v1/finops/execute/{rec_id}</code></td>
+<td style="text-align: left;"><code>GET /api/v1/finops/recommendations/export</code><br><code>POST /api/v1/finops/scan</code><br><code>POST /api/v1/finops/execute/{rec_id}</code></td>
 <td style="text-align: left;"><code>FinOps</code>, <code>IT_Admin</code></td>
-<td style="text-align: left;">Kích hoạt quét RAG (<code>timeout=180s</code>) và thực thi thu hồi 1 chạm (<code>REVOKED</code> + audit SHA-256)</td>
+<td style="text-align: left;">Xuất CSV đề xuất <code>OPEN</code>; kích hoạt quét RAG (<code>timeout=180s</code>, trả <code>503</code> nếu offline); thực thi thu hồi 1 chạm (<code>REVOKED</code> + audit SHA-256)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Chatbot RBAC (<code>[I]</code>)</strong></td>
-<td style="text-align: left;"><code>GET /api/v1/chatbot/capabilities</code><br><code>POST /api/v1/chatbot/ask</code></td>
-<td style="text-align: left;">Tất cả (theo intent RBAC)</td>
+<td style="text-align: left;"><code>GET /api/v1/chatbot/capabilities</code><br><code>POST /api/v1/chatbot/ask</code><br><code>POST /api/v1/finops/chat</code></td>
+<td style="text-align: left;">Theo RBAC trong <code>chatbot.py</code></td>
 <td style="text-align: left;">Đánh giá intent → RBAC PDP → RLS/Policy QA → lọc PII (<code>sanitize_output</code>)</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>Các endpoint nội bộ <code>POST /api/v1/internal/requests/{request_id}/decision</code>, <code>POST /api/v1/internal/users/{user_id}/orphan-assets</code>, <code>PATCH /api/v1/internal/assets/{asset_id}/provisioned</code> và <code>PATCH /api/v1/internal/assets/{asset_id}/revoked</code> chỉ phục vụ giao tiếp container nội bộ qua header <code>X-Internal-Token</code> và bị APISIX chặn hoàn toàn từ bên ngoài (<code>HTTP 403</code>).</p>
+<p>Các endpoint nội bộ <code>POST /api/v1/internal/requests/{request_id}/decision</code>, <code>POST /api/v1/internal/users/{user_id}/orphan-assets</code>, <code>PATCH /api/v1/internal/assets/{asset_id}/provisioned</code> và <code>PATCH /api/v1/internal/assets/{asset_id}/revoked</code> yêu cầu header <code>X-Internal-Token</code> và bị APISIX chặn <code>HTTP 403</code> từ bên ngoài.</p>
 </blockquote>
 <hr />
 <h2 id="2-co-che-plugin-infra-provisioner-docker-socket-varrundockersock">2. Cơ chế <code>plugin-infra-provisioner</code> &amp; Docker Socket (<code>/var/run/docker.sock</code>)<a class="headerlink" href="#2-co-che-plugin-infra-provisioner-docker-socket-varrundockersock" title="Permanent link">&para;</a></h2>
-<p><code>plugin-infra-provisioner</code> (<code>:8002</code>) biến quy trình phê duyệt cấp phát trên giấy thành <strong>hạ tầng container Docker thực tế</strong>:</p>
+<p><code>plugin-infra-provisioner</code> (<code>:8002</code>) thực thi vòng đời hạ tầng sandbox bằng container Docker thật:</p>
 <ol>
-<li>Mount <code>/var/run/docker.sock</code> để sử dụng <strong>Docker SDK for Python</strong> khởi tạo container thật từ image <code>nginx:alpine</code> trên mạng <code>dxos-net</code> (tên dạng <code>dxos-sb-&lt;8hex&gt;</code>).</li>
-<li>Áp đặt cứng giới hạn CPU và bộ nhớ (<code>nano_cpus = cpu_limit * 1e9</code>, <code>mem_limit = &lt;memory_mb&gt;m</code>) và <strong>không bind port ra host</strong> nhằm loại bỏ xung đột cổng.</li>
-<li>Gắn đủ <strong>5 nhãn quản trị bắt buộc</strong> trên mỗi container: <code>managed-by=itasset-dxos</code>, <code>owner</code>, <code>expires_at</code> (ISO-8601 UTC), <code>asset_id</code>, <code>request_id</code>.</li>
-<li>Vòng lặp nền (<code>SWEEP_INTERVAL_SECONDS=60</code>) và endpoint <code>POST /jobs/sweep-expired</code> tự động dừng, xóa các container quá hạn TTL (<code>now &gt;= expires_at</code>) và gọi <code>PATCH /api/v1/internal/assets/{asset_id}/revoked</code> để cập nhật PostgreSQL + sổ cái SHA-256.</li>
+<li>Mount <code>/var/run/docker.sock</code> và dùng <strong>Docker SDK for Python (<code>docker==7.1.0</code>)</strong> tạo container từ image <code>SANDBOX_IMAGE</code> (<code>nginx:alpine</code>) trên mạng <code>dxos-net</code> (tên dạng <code>dxos-sb-&lt;8hex&gt;</code>).</li>
+<li>Áp đặt cứng giới hạn CPU và bộ nhớ (<code>nano_cpus = cpu_limit * 1e9</code>, <code>mem_limit = &lt;memory_mb&gt;m</code>) và <strong>không bind cổng ra host</strong> để tránh xung đột cổng.</li>
+<li>Gắn đủ <strong>5 nhãn quản trị bắt buộc</strong>: <code>managed-by=itasset-dxos</code>, <code>owner</code>, <code>expires_at</code> (ISO-8601 UTC), <code>asset_id</code>, <code>request_id</code>.</li>
+<li>Vòng lặp nền (<code>SWEEP_INTERVAL_SECONDS=60</code>) cùng endpoint <code>POST /jobs/sweep-expired</code> tự động dừng, xóa container hết hạn TTL (<code>now &gt;= expires_at</code>) và gọi <code>PATCH /api/v1/internal/assets/{asset_id}/revoked</code> để cập nhật PostgreSQL và ghi sổ cái SHA-256.</li>
 </ol>
 <hr />
-<h2 id="3-luong-onboarding-cap-phat-sandbox-offboarding-kill-switch">3. Luồng Onboarding Cấp phát Sandbox &amp; Offboarding Kill-Switch<a class="headerlink" href="#3-luong-onboarding-cap-phat-sandbox-offboarding-kill-switch" title="Permanent link">&para;</a></h2>
+<h2 id="3-luong-cap-phat-sandbox-thu-hoi-ttl-offboarding-kill-switch">3. Luồng Cấp phát Sandbox, Thu hồi TTL &amp; Offboarding Kill-Switch<a class="headerlink" href="#3-luong-cap-phat-sandbox-thu-hoi-ttl-offboarding-kill-switch" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
     autonumber
-    actor Staff as Staff / Lead / IT_Admin
+    actor Actor as Staff / Lead / IT_Admin
     participant BE as FastAPI Backend (:8000)
     participant N8N as n8n Router (:5678)
     participant INF as plugin-infra-provisioner (:8002)
@@ -1311,25 +1355,28 @@
     participant PG as PostgreSQL (RLS + SHA-256)
 
     rect rgb(235, 245, 255)
-        Note over Staff,PG: Luồng 1: Cấp phát Sandbox thật sau khi duyệt đơn (Onboarding / Self-Service)
-        Staff-&gt;&gt;BE: POST /api/v1/requests/{id}/decision (APPROVE)
-        BE-&gt;&gt;PG: Cập nhật APPROVED + INSERT ASSET_REQUEST_APPROVED
+        Note over Actor,PG: Luồng 1 — Cấp phát Sandbox &amp; Tự động thu hồi khi hết hạn TTL
+        Actor-&gt;&gt;BE: POST /api/v1/requests/{id}/decision (APPROVE)
+        BE-&gt;&gt;PG: Cập nhật APPROVED + ghi asset_audit_trail
         BE-&gt;&gt;N8N: Webhook asset.provision.approved
         N8N-&gt;&gt;INF: POST /webhooks/provision-approved
-        INF-&gt;&gt;DK: Tạo container dxos-sb-* (nginx:alpine, nano_cpus, mem_limit, 5 labels)
+        INF-&gt;&gt;DK: Tạo container dxos-sb-* (nginx:alpine, CPU/RAM limit, 5 labels)
         INF-&gt;&gt;BE: PATCH /api/v1/internal/assets/{asset_id}/provisioned (X-Internal-Token)
-        BE-&gt;&gt;PG: Cập nhật PROVISIONED + INSERT ASSET_PROVISIONED (SHA-256)
+        BE-&gt;&gt;PG: Cập nhật PROVISIONED + ghi sổ cái SHA-256
+        INF-&gt;&gt;DK: Quét định kỳ 60s -&gt; xóa container quá hạn expires_at
+        INF-&gt;&gt;BE: PATCH /api/v1/internal/assets/{asset_id}/revoked (X-Internal-Token)
+        BE-&gt;&gt;PG: Cập nhật REVOKED + ghi sổ cái SHA-256
     end
 
     rect rgb(255, 240, 240)
-        Note over Staff,PG: Luồng 2: HR Offboarding Kill-Switch tức thì (ISO 27001 A.9.2.6)
-        Staff-&gt;&gt;BE: POST /api/v1/hr/offboard/{user_id}
-        BE-&gt;&gt;PG: INSERT HR_OFFBOARD_INITIATED (SHA-256)
+        Note over Actor,PG: Luồng 2 — HR Offboarding Kill-Switch (ISO/IEC 27001 A.9.2.6)
+        Actor-&gt;&gt;BE: POST /api/v1/hr/offboard/{user_id}
+        BE-&gt;&gt;PG: Ghi HR_OFFBOARD_INITIATED (SHA-256)
         BE-&gt;&gt;N8N: Webhook hr.employee.offboarded
         N8N-&gt;&gt;IAM: POST /webhooks/hr-offboard
-        IAM-&gt;&gt;KC: Disable user (enabled=false) &amp; Terminate all sessions
+        IAM-&gt;&gt;KC: PUT enabled=false &amp; POST /logout chấm dứt phiên OIDC
         IAM-&gt;&gt;BE: POST /api/v1/internal/users/{user_id}/orphan-assets (X-Internal-Token)
-        BE-&gt;&gt;PG: Đặt is_active=FALSE &amp; tài sản -&gt; ORPHANED (SHA-256)
+        BE-&gt;&gt;PG: Đặt is_active=FALSE &amp; chuyển tài sản -&gt; ORPHANED (SHA-256)
     end</code></pre>
 
 

@@ -1000,10 +1000,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-tong-quan-he-thong-github-actions-cicd" class="md-nav__link">
+  <a href="#1-tong-quan-he-thong-github-actions-cicd-4-kho" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Tổng quan Hệ thống GitHub Actions CI/CD
+        1. Tổng quan Hệ thống GitHub Actions CI/CD (4 Kho)
       
     </span>
   </a>
@@ -1056,10 +1056,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tc-04-kiem-chung-so-cai-bat-bien-phat-hien-gia-mao-chuoi-bam-sha-256" class="md-nav__link">
+  <a href="#tc-04-kiem-chung-so-cai-bat-bien-xac-minh-chuoi-bam-sha-256" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TC-04: Kiểm chứng Sổ cái Bất biến &amp; Phát hiện Giả mạo Chuỗi băm SHA-256
+        TC-04: Kiểm chứng Sổ cái Bất biến &amp; Xác minh Chuỗi băm SHA-256
       
     </span>
   </a>
@@ -1153,10 +1153,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-tong-quan-he-thong-github-actions-cicd" class="md-nav__link">
+  <a href="#1-tong-quan-he-thong-github-actions-cicd-4-kho" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Tổng quan Hệ thống GitHub Actions CI/CD
+        1. Tổng quan Hệ thống GitHub Actions CI/CD (4 Kho)
       
     </span>
   </a>
@@ -1209,10 +1209,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tc-04-kiem-chung-so-cai-bat-bien-phat-hien-gia-mao-chuoi-bam-sha-256" class="md-nav__link">
+  <a href="#tc-04-kiem-chung-so-cai-bat-bien-xac-minh-chuoi-bam-sha-256" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TC-04: Kiểm chứng Sổ cái Bất biến &amp; Phát hiện Giả mạo Chuỗi băm SHA-256
+        TC-04: Kiểm chứng Sổ cái Bất biến &amp; Xác minh Chuỗi băm SHA-256
       
     </span>
   </a>
@@ -1256,37 +1256,43 @@
 
 
 <h1 id="kiem-thu-cicd-bo-kich-ban-kiem-chung-ban-giam-khao">Kiểm thử, CI/CD &amp; Bộ Kịch bản Kiểm chứng Ban Giám khảo<a class="headerlink" href="#kiem-thu-cicd-bo-kich-ban-kiem-chung-ban-giam-khao" title="Permanent link">&para;</a></h1>
-<p>Trang này tổng hợp hệ thống kiểm định tự động (<strong>GitHub Actions CI</strong>) trên cả 4 kho lưu trữ và <strong>5 kịch bản kiểm chứng thực tế (TC-01 → TC-05)</strong> giúp Ban Giám khảo xác thực trực tiếp toàn bộ cam kết kỹ thuật của <strong>ITAsset &amp; FinOps DX-OS</strong> trong 5–10 phút.</p>
+<p>Trang này tổng hợp hệ thống kiểm định tự động (<strong>GitHub Actions CI/CD</strong>) trên cả 4 kho lưu trữ và <strong>5 kịch bản kiểm chứng thực tế (TC-01 → TC-05)</strong> giúp Ban Giám khảo xác thực trực tiếp các cơ chế kỹ thuật của <strong>ITAsset &amp; FinOps DX-OS</strong> trên nhánh <code>main</code>.</p>
 <hr />
-<h2 id="1-tong-quan-he-thong-github-actions-cicd">1. Tổng quan Hệ thống GitHub Actions CI/CD<a class="headerlink" href="#1-tong-quan-he-thong-github-actions-cicd" title="Permanent link">&para;</a></h2>
+<h2 id="1-tong-quan-he-thong-github-actions-cicd-4-kho">1. Tổng quan Hệ thống GitHub Actions CI/CD (4 Kho)<a class="headerlink" href="#1-tong-quan-he-thong-github-actions-cicd-4-kho" title="Permanent link">&para;</a></h2>
+<p>Toàn bộ workflow áp dụng quyền tối thiểu (<code>permissions: contents: read</code> ở cấp workflow, chỉ cấp quyền ghi hẹp cho riêng job deploy), khối <code>concurrency</code> chống chạy chồng chéo trên PR/nhánh phụ và bước quét bí mật <strong>Gitleaks</strong>.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Kho lưu trữ</th>
-<th style="text-align: left;">Workflow CI</th>
-<th style="text-align: left;">Các cổng kiểm định tự động (Quality Gates)</th>
+<th style="text-align: left;">Workflow</th>
+<th style="text-align: left;">Tên Status Check Jobs (Branch Protection)</th>
+<th style="text-align: left;">Cổng kiểm định tự động (Quality Gates)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong><code>itasset-dxos-core</code></strong></td>
 <td style="text-align: left;"><code>.github/workflows/ci.yml</code></td>
-<td style="text-align: left;"><code>scripts/check_spdx.sh</code> → <code>docker compose config -q</code> → kiểm tra JSON (<code>realm-export.json</code>) &amp; YAML (<code>apisix.yaml</code>, <code>config.yaml</code>) → kiểm tra đủ tệp SQL + <code>bash -n scripts/start-all.sh</code></td>
+<td style="text-align: left;"><code>Secret Scan (Gitleaks)</code><br><code>Validate Core Infrastructure</code></td>
+<td style="text-align: left;">Gitleaks → <code>scripts/check_spdx.sh</code> → <code>docker compose config -q</code> → kiểm tra JSON (<code>realm-export.json</code>, <code>n8n/workflows/*.json</code>) &amp; YAML (<code>apisix/*.yaml</code>, <code>docker-compose.yml</code>) → đủ tệp SQL/script + <code>bash -n</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>itasset-dxos-backend</code></strong></td>
 <td style="text-align: left;"><code>.github/workflows/ci.yml</code></td>
-<td style="text-align: left;"><code>scripts/check_spdx.sh</code> → Python 3.12 <code>pytest -v</code> (Poka-yoke, Analytics API, Chatbot RBAC &amp; PII sanitization) → <code>docker compose config -q</code> → <code>docker build</code> cho Backend &amp; 3 Plugins</td>
+<td style="text-align: left;"><code>Secret Scan (Gitleaks)</code><br><code>Validate Backend &amp; Open Data</code><br><code>Docker Build Smoke Check</code></td>
+<td style="text-align: left;">Gitleaks (<code>.gitleaks.toml</code>) → <code>scripts/check_spdx.sh</code> → <code>scripts/audit_nv18_csv.py</code> → <code>pytest -v</code> (4 bộ test) → <code>docker compose config -q</code> → Buildx build (no push, cache <code>type=gha</code>) cho Backend &amp; 3 Plugins</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>itasset-dxos-frontend</code></strong></td>
 <td style="text-align: left;"><code>.github/workflows/ci.yml</code></td>
-<td style="text-align: left;"><code>scripts/check_spdx.sh</code> → Node.js <code>npm ci</code>, <code>oxlint</code>, <code>tsc --noEmit</code>, <code>vitest run</code>, <code>vite build</code> → kiểm thử Python <code>bi/metabase/test_*.py</code></td>
+<td style="text-align: left;"><code>Secret Scan (Gitleaks)</code><br><code>Lint, Typecheck, Test &amp; Build</code><br><code>Docker Build Smoke Check</code></td>
+<td style="text-align: left;">Gitleaks → <code>scripts/check_spdx.sh</code> → Node 24 (<code>npm ci</code>, <code>oxlint</code>, <code>tsc --noEmit</code>, <code>vitest run</code>, <code>vite build</code>) → <code>unittest</code> cho <code>bi/metabase/</code> → Buildx build <code>frontend/Dockerfile</code> (<code>push: false</code>). Job CD <code>Deploy Frontend to Vercel</code> chỉ chạy trên <code>main</code> khi có <code>VERCEL_TOKEN</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>itasset-document</code></strong></td>
 <td style="text-align: left;"><code>.github/workflows/deploy-docs.yml</code></td>
-<td style="text-align: left;">Python 3.12 + <code>mkdocs build --strict</code> trên mọi PR/<code>dev</code>/<code>main</code> → tự động xuất bản <code>gh-pages</code> khi merge vào <code>main</code></td>
+<td style="text-align: left;"><code>Secret Scan (Gitleaks)</code><br><code>Validate MkDocs Strict Build</code></td>
+<td style="text-align: left;">Gitleaks → <code>scripts/check_spdx.sh</code> → <code>mkdocs build --strict</code>. Job CD <code>Deploy to GitHub Pages</code> tách riêng, chỉ chạy trên <code>main</code> sau khi CI đạt PASS.</td>
 </tr>
 </tbody>
 </table>
@@ -1294,7 +1300,7 @@
 <h2 id="2-bo-kich-ban-kiem-chung-thuc-te-cho-ban-giam-khao-tc-01-tc-05">2. Bộ Kịch bản Kiểm chứng Thực tế cho Ban Giám khảo (TC-01 → TC-05)<a class="headerlink" href="#2-bo-kich-ban-kiem-chung-thuc-te-cho-ban-giam-khao-tc-01-tc-05" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">Điều kiện chuẩn bị trước khi chạy kiểm chứng</p>
-<p>Hệ thống đã chạy qua <code>scripts/start-all.ps1 -WithFinOps</code> (hoặc <code>start-all.sh --with-finops</code>), đã chạy <code>python scripts/seed_data.py</code> và <code>python scripts/ingest_policies.py</code>. Xem chi tiết tại <a href="../../getting-started/local-setup/">Cài đặt &amp; Khởi chạy cục bộ</a>.</p>
+<p>Hệ thống đã chạy qua <code>scripts/start-all.ps1 -WithFinOps</code> (hoặc <code>start-all.sh --with-finops</code>), đã chạy <code>python scripts/seed_data.py</code> (nạp 5 phòng ban, 50 nhân sự, <strong>110 tài sản</strong> gồm 100 VM + 10 SaaS) và <code>python scripts/ingest_policies.py</code>. Xem chi tiết tại <a href="../../getting-started/local-setup/">Cài đặt &amp; Khởi chạy cục bộ</a>.</p>
 </div>
 <h3 id="tc-01-kiem-chung-cong-bao-mat-apisix-khong-cho-phep-tu-ang-ky-no-self-registration">TC-01: Kiểm chứng Cổng bảo mật APISIX &amp; Không cho phép Tự đăng ký (No Self-Registration)<a class="headerlink" href="#tc-01-kiem-chung-cong-bao-mat-apisix-khong-cho-phep-tu-ang-ky-no-self-registration" title="Permanent link">&para;</a></h3>
 <table>
@@ -1308,7 +1314,7 @@
 <tbody>
 <tr>
 <td style="text-align: center;"><strong>1</strong></td>
-<td style="text-align: left;">Truy cập màn hình đăng nhập Keycloak qua Web <code>http://localhost:5173</code> (bấm <em>Đăng nhập qua Keycloak SSO</em>)</td>
+<td style="text-align: left;">Truy cập cổng Web <code>http://localhost:3000</code> (Docker) hoặc <code>http://localhost:5173</code> (Vite dev) và bấm <em>Đăng nhập qua Keycloak SSO</em></td>
 <td style="text-align: left;">Trang đăng nhập Keycloak realm <code>itasset-core</code> <strong>không có liên kết Register / Forgot Password</strong> (<code>registrationAllowed: false</code>, <code>resetPasswordAllowed: false</code>).</td>
 </tr>
 <tr>
@@ -1335,13 +1341,13 @@
 <tbody>
 <tr>
 <td style="text-align: center;"><strong>1</strong></td>
-<td style="text-align: left;">Kết nối trực tiếp PostgreSQL bằng tài khoản ứng dụng <code>app_user</code> <strong>không nạp biến GUC</strong>:<br><code>docker exec itasset-postgres psql -U app_user -d itasset_dxos -c "SELECT COUNT(*) FROM assets;"</code></td>
-<td style="text-align: left;">Trả về <strong><code>count = 0</code></strong> (chế độ <strong>fail-closed</strong> của <code>FORCE ROW LEVEL SECURITY</code>, chặn rò rỉ dữ liệu dù không qua API).</td>
+<td style="text-align: left;">Kết nối trực tiếp PostgreSQL bằng <code>app_user</code> <strong>không nạp biến GUC</strong>:<br><code>docker exec itasset-postgres psql -U app_user -d itasset_dxos -c "SELECT COUNT(*) FROM assets;"</code></td>
+<td style="text-align: left;">Trả về <strong><code>count = 0</code></strong> (chế độ <strong>fail-closed</strong> của <code>FORCE ROW LEVEL SECURITY</code>, chặn rò rỉ dữ liệu dù truy vấn trực tiếp không qua API).</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>2</strong></td>
 <td style="text-align: left;">Chạy truy vấn có nạp GUC của <code>Lead</code> phòng <code>ENG</code> và đối chiếu với <code>IT_Admin</code>:<br><code>docker exec itasset-postgres psql -U app_user -d itasset_dxos -c "BEGIN; SELECT set_config('app.current_role','Lead',true); SELECT set_config('app.current_department_id', (SELECT id::text FROM departments WHERE code='ENG'), true); SELECT COUNT(*) FROM assets; COMMIT;"</code></td>
-<td style="text-align: left;">Tài khoản <code>Lead</code> chỉ thấy số tài sản thuộc phòng <code>ENG</code>, nhỏ hơn tổng <code>120</code> tài sản toàn hệ thống khi chạy với <code>app.current_role = 'IT_Admin'</code>.</td>
+<td style="text-align: left;">Tài khoản <code>Lead</code> chỉ thấy tài sản thuộc phòng <code>ENG</code> (32 tài sản theo dữ liệu seed mặc định), nhỏ hơn tổng <strong>110</strong> tài sản toàn hệ thống khi chạy với <code>app.current_role = 'IT_Admin'</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1358,21 +1364,21 @@
 <tr>
 <td style="text-align: center;"><strong>1</strong></td>
 <td style="text-align: left;">Đăng nhập Web bằng <code>staff01</code> (<code>123456</code>) → <code>[H] Cổng Cá nhân</code> → <em>Xin cấp tài nguyên</em>, thử nhập <code>TTL = 30</code> hoặc <code>CPU = 8</code></td>
-<td style="text-align: left;">Form client chặn ngay theo quy chế (<code>&lt;= 4 vCPU</code>, <code>&lt;= 4096 MB</code>, <code>&lt;= 14 ngày</code>), giữ lại dữ liệu nhập; gửi đơn hợp lệ (<code>1 vCPU</code>, <code>512 MB</code>, <code>7 ngày</code>) nhận trạng thái <code>PENDING</code>.</td>
+<td style="text-align: left;">Giao diện chặn theo quy chế (<code>&lt;= 4 vCPU</code>, <code>&lt;= 4096 MB</code>, <code>&lt;= 14 ngày</code>) và hiển thị báo giá từ <code>cloud_pricing</code>; gửi đơn hợp lệ (<code>1 vCPU</code>, <code>512 MB</code>, <code>7 ngày</code>) nhận trạng thái <code>PENDING</code>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>2</strong></td>
 <td style="text-align: left;">Đăng xuất, đăng nhập bằng <code>lead01</code> (<code>123456</code>) → <code>[P] Quy trình &amp; Nhân sự</code> → bấm <strong>Phê duyệt</strong> đơn vừa tạo</td>
-<td style="text-align: left;">Chạy <code>docker ps --filter "label=managed-by=itasset-dxos"</code> thấy container thật <strong><code>dxos-sb-...</code> (<code>nginx:alpine</code>)</strong> đang chạy trên mạng <code>dxos-net</code> với giới hạn CPU/RAM và <code>expires_at</code>.</td>
+<td style="text-align: left;">Chạy <code>docker ps --filter "label=managed-by=itasset-dxos"</code> thấy container thật <strong><code>dxos-sb-...</code> (<code>nginx:alpine</code>)</strong> đang chạy trên mạng <code>dxos-net</code> với giới hạn CPU/RAM và nhãn <code>expires_at</code>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>3</strong></td>
 <td style="text-align: left;">Đăng nhập bằng <code>admin01</code> (<code>123456</code>) → tab <em>Nhân sự &amp; Offboard</em> → thực thi Offboard <code>staff01</code></td>
-<td style="text-align: left;">Keycloak vô hiệu hóa tài khoản <code>staff01</code> (<code>enabled: false</code>) và ngắt phiên ngay lập tức; tài sản của <code>staff01</code> chuyển sang <code>ORPHANED</code>. <em>(Có thể bật lại <code>staff01</code> trong Keycloak Admin <code>:8080</code> nếu muốn test lại nhiều lần).</em></td>
+<td style="text-align: left;">Keycloak vô hiệu hóa tài khoản <code>staff01</code> (<code>enabled: false</code>) và chấm dứt phiên ngay lập tức; tài sản của <code>staff01</code> chuyển sang <code>ORPHANED</code>. <em>(Có thể bật lại <code>staff01</code> trong Keycloak Admin <code>:8080</code> khi cần kiểm thử lặp lại).</em></td>
 </tr>
 </tbody>
 </table>
-<h3 id="tc-04-kiem-chung-so-cai-bat-bien-phat-hien-gia-mao-chuoi-bam-sha-256">TC-04: Kiểm chứng Sổ cái Bất biến &amp; Phát hiện Giả mạo Chuỗi băm SHA-256<a class="headerlink" href="#tc-04-kiem-chung-so-cai-bat-bien-phat-hien-gia-mao-chuoi-bam-sha-256" title="Permanent link">&para;</a></h3>
+<h3 id="tc-04-kiem-chung-so-cai-bat-bien-xac-minh-chuoi-bam-sha-256">TC-04: Kiểm chứng Sổ cái Bất biến &amp; Xác minh Chuỗi băm SHA-256<a class="headerlink" href="#tc-04-kiem-chung-so-cai-bat-bien-xac-minh-chuoi-bam-sha-256" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1385,12 +1391,12 @@
 <tr>
 <td style="text-align: center;"><strong>1</strong></td>
 <td style="text-align: left;">Thử chạy lệnh xóa nhật ký trong PostgreSQL:<br><code>docker exec itasset-postgres psql -U itasset_admin -d itasset_dxos -c "DELETE FROM asset_audit_trail;"</code></td>
-<td style="text-align: left;">Bị từ chối ngay bởi trigger <code>trg_audit_trail_immutable</code> với thông báo <strong><code>asset_audit_trail is append-only and immutable: DELETE operations are forbidden</code></strong>.</td>
+<td style="text-align: left;">Bị từ chối ngay bởi trigger <code>trg_audit_trail_immutable</code> với lỗi <strong><code>asset_audit_trail is append-only and immutable: DELETE operations are forbidden</code></strong>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>2</strong></td>
 <td style="text-align: left;">Trên giao diện <code>[P]</code> → tab <em>Sổ cái Kiểm toán SHA-256</em>, bấm <strong>Xác minh chuỗi băm</strong> (hoặc gọi <code>GET /api/v1/audit/verify</code> kèm JWT)</td>
-<td style="text-align: left;">Trả về <code>"valid": true</code>, <code>"broken_ids": []</code>, xác nhận chuỗi nối từ <code>'GENESIS'</code> tới <code>last_hash</code> hoàn toàn khớp <code>ENCODE(DIGEST(..., 'sha256'), 'hex')</code>.</td>
+<td style="text-align: left;">Trả về <code>"valid": true</code>, <code>"broken_ids": []</code>, xác nhận toàn bộ chuỗi nối từ <code>'GENESIS'</code> tới <code>last_hash</code> khớp <code>ENCODE(DIGEST(..., 'sha256'), 'hex')</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1406,18 +1412,18 @@
 <tbody>
 <tr>
 <td style="text-align: center;"><strong>1</strong></td>
-<td style="text-align: left;">Đăng nhập bằng <code>finops01</code> (<code>123456</code>) → <code>[I] Trợ lý FinOps AI</code> (khi bật <code>--with-finops</code>), ngắt kết nối Internet trên máy hoặc chặn ra ngoài</td>
-<td style="text-align: left;">Banner hiển thị <strong><code>ONLINE • Đang hoạt động</code></strong>; bấm <strong>Quét ngay (Scan Now)</strong> gọi <code>plugin-finops-ai</code> dùng FastEmbed + Qdrant + Ollama <code>qwen2.5:1.5b</code> tạo khuyến nghị có trích dẫn quy chế (<code>FINOPS-IDLE-RESOURCES</code>, <code>NIST-SP800-53-AC2</code>).</td>
+<td style="text-align: left;">Đăng nhập bằng <code>finops01</code> (<code>123456</code>) → <code>[I] Trợ lý FinOps AI</code> (khi bật <code>--with-finops</code>)</td>
+<td style="text-align: left;">Banner hiển thị <strong><code>ONLINE • Đang hoạt động</code></strong>; bấm <strong>Quét ngay (Scan Now)</strong> gọi <code>plugin-finops-ai</code> dùng FastEmbed + Qdrant + Ollama <code>qwen2.5:1.5b</code> tạo khuyến nghị có trích dẫn quy chế; nút <strong>Xuất CSV</strong> tải về danh sách khuyến nghị <code>OPEN</code>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>2</strong></td>
-<td style="text-align: left;">Bấm chọn một khuyến nghị <code>OPEN</code> → <strong>Thực thi thu hồi 1 chạm</strong> → Xác nhận</td>
-<td style="text-align: left;">Trạng thái khuyến nghị chuyển ngay sang <code>EXECUTED</code>, tài sản chuyển <code>REVOKED</code> và trả về mã băm <code>audit_hash</code> SHA-256.</td>
+<td style="text-align: left;">Chọn một khuyến nghị <code>OPEN</code> → <strong>Thực thi thu hồi 1 chạm</strong> → Xác nhận</td>
+<td style="text-align: left;">Trạng thái khuyến nghị chuyển sang <code>EXECUTED</code>, tài sản chuyển <code>REVOKED</code> và trả về mã băm <code>audit_hash</code> SHA-256.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>3</strong></td>
-<td style="text-align: left;">Thử rút nóng plugin FinOps (<code>docker stop itasset-plugin-finops-ai</code>) rồi F5 trang</td>
-<td style="text-align: left;">Trang FinOps AI chuyển mượt sang <strong><code>OFFLINE • Chưa gắn Plugin</code></strong>, khóa nút Scan mà không sập web; các tab <code>[H]</code>, <code>[P]</code>, <code>[D]</code> vẫn hoạt động bình thường.</td>
+<td style="text-align: left;">Rút nóng plugin FinOps (<code>docker stop itasset-plugin-finops-ai</code>) rồi tải lại trang</td>
+<td style="text-align: left;">Trang FinOps AI chuyển sang <strong><code>OFFLINE • Chưa gắn Plugin</code></strong>, khóa nút Scan mà không gây lỗi hệ thống; các không gian <code>[H]</code>, <code>[P]</code>, <code>[D]</code> vẫn hoạt động bình thường.</td>
 </tr>
 </tbody>
 </table>

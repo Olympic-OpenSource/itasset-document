@@ -756,10 +756,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-cau-truc-thu-muc-itasset-dxos-core" class="md-nav__link">
+  <a href="#1-cau-truc-thu-muc-itasset-dxos-core-nhanh-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Cấu trúc Thư mục itasset-dxos-core
+        1. Cấu trúc Thư mục itasset-dxos-core (nhánh main)
       
     </span>
   </a>
@@ -767,15 +767,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-chi-tiet-6-thanh-phan-dich-vu-loi" class="md-nav__link">
+  <a href="#2-chi-tiet-6-dich-vu-loi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Chi tiết 6 Thành phần Dịch vụ Lõi
+        2. Chi tiết 6 Dịch vụ Lõi
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Chi tiết 6 Thành phần Dịch vụ Lõi">
+    <nav class="md-nav" aria-label="2. Chi tiết 6 Dịch vụ Lõi">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1164,10 +1164,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-cau-truc-thu-muc-itasset-dxos-core" class="md-nav__link">
+  <a href="#1-cau-truc-thu-muc-itasset-dxos-core-nhanh-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Cấu trúc Thư mục itasset-dxos-core
+        1. Cấu trúc Thư mục itasset-dxos-core (nhánh main)
       
     </span>
   </a>
@@ -1175,15 +1175,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-chi-tiet-6-thanh-phan-dich-vu-loi" class="md-nav__link">
+  <a href="#2-chi-tiet-6-dich-vu-loi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Chi tiết 6 Thành phần Dịch vụ Lõi
+        2. Chi tiết 6 Dịch vụ Lõi
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Chi tiết 6 Thành phần Dịch vụ Lõi">
+    <nav class="md-nav" aria-label="2. Chi tiết 6 Dịch vụ Lõi">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1278,80 +1278,91 @@
 
 
 <h1 id="ha-tang-loi-itasset-dxos-core-lop-1">Hạ tầng Lõi (<code>itasset-dxos-core</code> — Lớp 1)<a class="headerlink" href="#ha-tang-loi-itasset-dxos-core-lop-1" title="Permanent link">&para;</a></h1>
-<p><code>itasset-dxos-core</code> là <strong>Lớp 1 (Headless Open-Core)</strong> cung cấp toàn bộ hạ tầng nền tảng về cơ sở dữ liệu, quản lý danh tính, API Gateway, lưu trữ đối tượng và điều phối sự kiện bất đồng bộ cho toàn bộ hệ thống <strong>ITAsset &amp; FinOps DX-OS</strong>.</p>
+<p><code>itasset-dxos-core</code> là <strong>Lớp 1 (Headless Open-Core)</strong> cung cấp hạ tầng cơ sở dữ liệu, định danh tập trung, API Gateway, lưu trữ đối tượng và điều phối sự kiện cho hệ thống <strong>ITAsset &amp; FinOps DX-OS</strong>.</p>
 <hr />
-<h2 id="1-cau-truc-thu-muc-itasset-dxos-core">1. Cấu trúc Thư mục <code>itasset-dxos-core</code><a class="headerlink" href="#1-cau-truc-thu-muc-itasset-dxos-core" title="Permanent link">&para;</a></h2>
+<h2 id="1-cau-truc-thu-muc-itasset-dxos-core-nhanh-main">1. Cấu trúc Thư mục <code>itasset-dxos-core</code> (nhánh <code>main</code>)<a class="headerlink" href="#1-cau-truc-thu-muc-itasset-dxos-core-nhanh-main" title="Permanent link">&para;</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>itasset-dxos-core/
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── .github/workflows/ci.yml             # Core CI: SPDX, Compose config, JSON/YAML &amp; SQL checks
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── apisix/
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── config.yaml                      # Chế độ standalone (enable_admin: false)
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   └── apisix.yaml                      # Route /health, chặn /api/v1/internal/*, JWT JWKS, limit-count
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── keycloak/
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   └── realm-export.json                # Realm itasset-core (4 roles, 4 seed users, PKCE S256)
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── n8n/
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── import-workflows.sh              # Tự động import workflow khi container n8n khởi động
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── workflows/
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│       ├── 01_dxos_event_router.json    # Router sự kiện Backend -&gt; Plugins / Telegram
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│       └── 02_dxos_alert_dispatcher.json# Điều phối cảnh báo bảo mật &amp; FinOps
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── postgres/
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── 01_schema.sql                    # pgcrypto, schema keycloak, 8 bảng domain + index
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── 02_audit_trail.sql               # Khóa tuần tự + trigger SHA-256 append-only
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   └── 03_rls_and_roles.sql             # Roles itasset_admin, app_user, readonly_user + FORCE RLS
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>├── scripts/
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   ├── check_spdx.sh                    # Kiểm tra header SPDX-License-Identifier: Apache-2.0
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── start-all.ps1                    # Điều phối khởi động/dừng 3 lớp (Windows PowerShell)
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── start-all.sh                     # Điều phối khởi động/dừng 3 lớp (Linux/macOS Bash)
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   └── verify_core.ps1                  # Kịch bản kiểm chứng nhanh E2E-01
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>├── .env.example
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>└── docker-compose.yml                   # 6 services + 3 Named Volumes + bridge dxos-net
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── .github/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── CODEOWNERS
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   └── workflows/ci.yml                 # Core CI: Gitleaks, SPDX, Compose config, JSON/YAML &amp; SQL checks
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── apisix/
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── config.yaml                      # Chế độ standalone (enable_admin: false)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   └── apisix.yaml                      # Route /health, chặn /api/v1/internal/*, JWT JWKS, limit-count
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── docs/
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── ARCHITECTURE.md                  # Kiến trúc chi tiết Lớp 1
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── screenshots/                     # Ảnh chụp 4 không gian H-P-D-I
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── keycloak/
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── realm-export.json                # Realm itasset-core (4 roles, 2 clients, 4 user mẫu, PKCE S256)
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── n8n/
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── import-workflows.sh              # Entrypoint import &amp; publish workflow trước khi chạy n8n start
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── workflows/
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       ├── 01_dxos_event_router.json    # Router sự kiện Backend -&gt; Plugins / Telegram
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│       └── 02_dxos_alert_dispatcher.json# Điều phối cảnh báo bảo mật &amp; FinOps
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── postgres/
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── 01_schema.sql                    # pgcrypto, schema keycloak, 8 bảng nghiệp vụ + index
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── 02_audit_trail.sql               # Khóa tuần tự + trigger SHA-256 append-only
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   └── 03_rls_and_roles.sql             # Roles itasset_admin, app_user, readonly_user + FORCE RLS
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>├── qa/spdx_audit_report.md              # Báo cáo kiểm tra SPDX
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>├── scripts/
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   ├── check_spdx.sh                    # Kiểm tra header SPDX-License-Identifier: Apache-2.0
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│   ├── start-all.ps1                    # Điều phối khởi động/dừng 3 lớp (Windows PowerShell)
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│   ├── start-all.sh                     # Điều phối khởi động/dừng 3 lớp (Linux/macOS Bash)
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│   └── verify_core.ps1                  # Kịch bản kiểm chứng nhanh Core (Windows)
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>├── .env.example
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>├── .gitattributes
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>├── CHANGELOG.md
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>├── CONTRIBUTING.md
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── THIRD_PARTY_LICENSES.md
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>├── docker-compose.yml                   # 6 services + 3 Named Volumes + bridge dxos-net
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>├── LICENSE
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>└── README.md
 </span></code></pre></div>
 <hr />
-<h2 id="2-chi-tiet-6-thanh-phan-dich-vu-loi">2. Chi tiết 6 Thành phần Dịch vụ Lõi<a class="headerlink" href="#2-chi-tiet-6-thanh-phan-dich-vu-loi" title="Permanent link">&para;</a></h2>
+<h2 id="2-chi-tiet-6-dich-vu-loi">2. Chi tiết 6 Dịch vụ Lõi<a class="headerlink" href="#2-chi-tiet-6-dich-vu-loi" title="Permanent link">&para;</a></h2>
 <h3 id="postgresql-16-postgres16-alpine">PostgreSQL 16 (<code>postgres:16-alpine</code>)<a class="headerlink" href="#postgresql-16-postgres16-alpine" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Kích hoạt extension <code>pgcrypto</code> và tách riêng schema <code>keycloak</code> khỏi schema nghiệp vụ <code>public</code>.</li>
-<li>Quản lý <strong>8 bảng nghiệp vụ</strong> trong <code>postgres/01_schema.sql</code>:
-  <code>departments</code>, <code>users</code>, <code>assets</code>, <code>asset_requests</code>, <code>telemetry_metrics</code>, <code>cloud_pricing</code>, <code>finops_recommendations</code>, và <code>asset_audit_trail</code>.</li>
-<li>Khởi tạo dữ liệu trên Named Volume <code>itasset_dxos_pg_data</code> và gắn 3 tệp SQL theo chế độ chỉ đọc (<code>:ro</code>) vào <code>/docker-entrypoint-initdb.d/</code>.</li>
+<li>Kích hoạt extension <code>pgcrypto</code> và tách schema <code>keycloak</code> khỏi schema nghiệp vụ <code>public</code>.</li>
+<li>Khởi tạo <strong>8 bảng nghiệp vụ</strong> trong <code>postgres/01_schema.sql</code>: <code>departments</code>, <code>users</code>, <code>assets</code>, <code>asset_requests</code>, <code>telemetry_metrics</code>, <code>cloud_pricing</code>, <code>finops_recommendations</code> và <code>asset_audit_trail</code>.</li>
+<li>Lưu dữ liệu trên Named Volume <code>itasset_dxos_pg_data</code> và mount 3 tệp SQL chỉ đọc (<code>:ro</code>) vào <code>/docker-entrypoint-initdb.d/</code>.</li>
 </ul>
 <h3 id="keycloak-25-quayiokeycloakkeycloak250">Keycloak 25 (<code>quay.io/keycloak/keycloak:25.0</code>)<a class="headerlink" href="#keycloak-25-quayiokeycloakkeycloak250" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Chạy <code>start-dev --import-realm</code>, lưu dữ liệu vào schema <code>keycloak</code> của PostgreSQL.</li>
-<li>Nạp tự động <code>keycloak/realm-export.json</code> tạo realm <code>itasset-core</code>, bật <code>KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true</code> để trình duyệt gọi <code>http://localhost:8080</code> trong khi APISIX inside Docker lấy JWKS qua <code>http://keycloak:8080</code>.</li>
-<li>Khóa cứng <code>registrationAllowed: false</code> (chỉ <code>IT_Admin</code> hoặc onboarding nội bộ mới được cấp tài khoản).</li>
+<li>Nạp <code>keycloak/realm-export.json</code> tạo realm <code>itasset-core</code>, bật <code>KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true</code> để trình duyệt truy cập <code>http://localhost:8080</code> trong khi APISIX trong Docker lấy JWKS qua <code>http://keycloak:8080</code>.</li>
+<li>Khóa tự đăng ký công khai (<code>registrationAllowed: false</code>, <code>resetPasswordAllowed: false</code>).</li>
 </ul>
 <h3 id="apache-apisix-39-apacheapisix391-debian">Apache APISIX 3.9 (<code>apache/apisix:3.9.1-debian</code>)<a class="headerlink" href="#apache-apisix-39-apacheapisix391-debian" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Vận hành theo chế độ <strong>Declarative Standalone</strong> (<code>apisix/config.yaml</code>, tắt Admin API <code>enable_admin: false</code>, không mở cổng <code>9180</code> ra host).</li>
+<li>Vận hành theo chế độ <strong>Declarative Standalone</strong> (<code>apisix/config.yaml</code>, <code>enable_admin: false</code>, không mở cổng Admin <code>9180</code> ra host).</li>
 <li>Cấu hình 3 tuyến chính trong <code>apisix/apisix.yaml</code>:</li>
 <li><code>health-check</code> (<code>GET /health</code>): trả <code>200 {"status": "ok", "service": "itasset-apisix"}</code>.</li>
 <li><code>block-internal-api</code> (<code>/api/v1/internal/*</code>, <code>priority: 100</code>): chặn ở pha <code>access</code>, trả <code>HTTP 403</code>.</li>
-<li><code>backend-api-v1</code> (<code>/api/v1/*</code>): gắn lần lượt plugin <code>cors</code>, <code>limit-count</code> (<code>100</code> req/<code>60s</code> → <code>429</code>), và <code>openid-connect</code> (<code>bearer_only: true</code>, <code>use_jwks: true</code>).</li>
+<li><code>backend-api-v1</code> (<code>/api/v1/*</code>): áp dụng <code>cors</code> (<code>http://localhost:5173,http://localhost:3000</code>), <code>limit-count</code> (<code>100</code> req/<code>60s</code> → <code>429</code>), và <code>openid-connect</code> (<code>bearer_only: true</code>, <code>use_jwks: true</code>).</li>
 </ul>
 <h3 id="minio-object-storage-pgstyminio-pgstymc">MinIO Object Storage (<code>pgsty/minio</code> &amp; <code>pgsty/mc</code>)<a class="headerlink" href="#minio-object-storage-pgstyminio-pgstymc" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Lưu trữ tài liệu quy chế nội bộ (bucket <code>policies</code>) và báo cáo FinOps (bucket <code>finops-reports</code>), khởi tạo tự động qua service <code>minio-init</code> rồi thoát (<code>Exit 0</code>).</li>
-<li><strong>Ghi chú minh bạch image:</strong> Sử dụng image build cộng đồng <code>pgsty/minio:RELEASE.2026-08-04T00-00-00Z</code> và <code>pgsty/mc:RELEASE.2026-11-12T00-00-00Z</code> do kho công khai <code>minio/minio</code> trên Docker Hub đã ngừng phân phối. MinIO chạy hoàn toàn qua S3 API / CLI ở container riêng, không nhúng mã nguồn vào sản phẩm Apache-2.0.</li>
+<li>Lưu trữ tài liệu quy chế (bucket <code>policies</code>) và báo cáo FinOps (bucket <code>finops-reports</code>), khởi tạo tự động qua service <code>minio-init</code> rồi thoát (<code>Exit 0</code>).</li>
+<li><strong>Minh bạch image:</strong> Dùng image build cộng đồng <code>pgsty/minio:RELEASE.2026-08-04T00-00-00Z</code> và <code>pgsty/mc:RELEASE.2026-11-12T00-00-00Z</code> sau khi kho <code>minio/minio</code> trên Docker Hub ngừng phân phối công khai. MinIO chạy ở container độc lập và giao tiếp qua S3 API / CLI.</li>
 </ul>
 <h3 id="n8n-workflow-engine-n8nion8n2497">n8n Workflow Engine (<code>n8nio/n8n:2.49.7</code>)<a class="headerlink" href="#n8n-workflow-engine-n8nion8n2497" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Tự động import 2 workflow từ <code>n8n/workflows/</code> qua <code>n8n/import-workflows.sh</code> khi khởi động:</li>
-<li><code>01_dxos_event_router.json</code> (<code>POST /webhook/itasset-events</code>): định tuyến sự kiện <code>asset.provision.approved</code> sang <code>plugin-infra-provisioner:8002</code>, <code>hr.employee.offboarded</code> sang <code>plugin-iam-lifecycle:8001</code> và sự kiện tạo đơn sang Telegram (tùy chọn).</li>
-<li><code>02_dxos_alert_dispatcher.json</code> (<code>POST /webhook/itasset-alerts</code>): gửi cảnh báo bảo mật/FinOps sang Telegram nếu có <code>TELEGRAM_BOT_TOKEN</code> &amp; <code>TELEGRAM_CHAT_ID</code>, hoặc log sạch khi chạy offline (<code>NoOp Alert Logged</code>).</li>
+<li>Entrypoint <code>n8n/import-workflows.sh</code> tự động nhập và kích hoạt 2 workflow trước khi chạy <code>n8n start</code>:</li>
+<li><code>01_dxos_event_router.json</code> (<code>POST /webhook/itasset-events</code>): định tuyến <code>asset.provision.approved</code> sang <code>plugin-infra-provisioner:8002</code>, <code>hr.employee.offboarded</code> sang <code>plugin-iam-lifecycle:8001</code> và sự kiện tạo đơn sang Telegram (tùy chọn).</li>
+<li><code>02_dxos_alert_dispatcher.json</code> (<code>POST /webhook/itasset-alerts</code>): chuyển cảnh báo tới Telegram khi có <code>TELEGRAM_BOT_TOKEN</code> &amp; <code>TELEGRAM_CHAT_ID</code>, hoặc ghi nhận qua nhánh <code>NoOp Alert Logged</code> khi chạy offline.</li>
 </ul>
 <hr />
 <h2 id="3-quy-trinh-ong-bo-cau-hinh-khoi-tao-lai-an-toan">3. Quy trình Đồng bộ Cấu hình &amp; Khởi tạo lại An toàn<a class="headerlink" href="#3-quy-trinh-ong-bo-cau-hinh-khoi-tao-lai-an-toan" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Khi thay đổi mật khẩu hoặc <code>client_secret</code>:</strong></li>
-<li>Cập nhật đồng bộ trong <code>itasset-dxos-core/.env</code>, <code>itasset-dxos-core/apisix/apisix.yaml</code> (<code>client_secret</code> của <code>backend-service</code>), và <code>itasset-dxos-backend/.env</code>.</li>
+<li>Cập nhật đồng bộ trong <code>itasset-dxos-core/.env</code>, <code>itasset-dxos-core/apisix/apisix.yaml</code> (<code>client_secret</code> của <code>backend-service</code>) và <code>itasset-dxos-backend/.env</code>.</li>
 <li><strong>Khi cập nhật cấu trúc SQL InitDB (<code>postgres/*.sql</code>):</strong></li>
-<li>Vì PostgreSQL bỏ qua <code>/docker-entrypoint-initdb.d/</code> nếu volume <code>itasset_dxos_pg_data</code> đã tồn tại, hãy chạy lệnh dựng lại sạch hoàn toàn:</li>
+<li>PostgreSQL bỏ qua <code>/docker-entrypoint-initdb.d/</code> nếu volume <code>itasset_dxos_pg_data</code> đã tồn tại. Để chạy lại sạch:</li>
 </ol>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>itasset-dxos-core
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </span></code></pre></div>
 <ol>
-<li><strong>Kiểm tra hợp lệ cấu hình trước khi commit (<code>itasset-dxos-core</code>):</strong></li>
+<li><strong>Kiểm tra cấu hình cục bộ trước khi commit:</strong></li>
 </ol>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bash<span class="w"> </span>scripts/check_spdx.sh
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>config<span class="w"> </span>-q

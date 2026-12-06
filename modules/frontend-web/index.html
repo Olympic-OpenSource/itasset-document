@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#giao-dien-web-h-p-d-i-metabase-bi-itasset-dxos-frontend" class="md-skip">
+        <a href="#giao-dien-web-h-p-d-i-dockervercel-metabase-bi-itasset-dxos-frontend" class="md-skip">
           Bỏ qua
         </a>
       
@@ -918,16 +918,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-huong-dan-su-dung-theo-4-khong-gian-nghiep-vu-h-p-d-i" class="md-nav__link">
+  <a href="#2-chuc-nang-theo-khong-gian-nghiep-vu-h-p-d-i" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Hướng dẫn Sử dụng theo 4 Không gian Nghiệp vụ (H-P-D-I)
+        2. Chức năng theo Không gian Nghiệp vụ (H-P-D-I)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Hướng dẫn Sử dụng theo 4 Không gian Nghiệp vụ (H-P-D-I)">
+    <nav class="md-nav" aria-label="2. Chức năng theo Không gian Nghiệp vụ (H-P-D-I)">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trang-chu-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trang chủ Tổng quan (/)
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#h-cong-ca-nhan-self-service-self-service" class="md-nav__link">
@@ -975,6 +986,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tich-hop-kenh-phe-duyet-chat-bot-integrationschat-bot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tích hợp Kênh Phê duyệt Chat-Bot (integrations/chat-bot/)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1153,16 +1175,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-huong-dan-su-dung-theo-4-khong-gian-nghiep-vu-h-p-d-i" class="md-nav__link">
+  <a href="#2-chuc-nang-theo-khong-gian-nghiep-vu-h-p-d-i" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Hướng dẫn Sử dụng theo 4 Không gian Nghiệp vụ (H-P-D-I)
+        2. Chức năng theo Không gian Nghiệp vụ (H-P-D-I)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Hướng dẫn Sử dụng theo 4 Không gian Nghiệp vụ (H-P-D-I)">
+    <nav class="md-nav" aria-label="2. Chức năng theo Không gian Nghiệp vụ (H-P-D-I)">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trang-chu-tong-quan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trang chủ Tổng quan (/)
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#h-cong-ca-nhan-self-service-self-service" class="md-nav__link">
@@ -1213,6 +1246,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3-tich-hop-kenh-phe-duyet-chat-bot-integrationschat-bot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tích hợp Kênh Phê duyệt Chat-Bot (integrations/chat-bot/)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1233,48 +1277,51 @@
   
 
 
-<h1 id="giao-dien-web-h-p-d-i-metabase-bi-itasset-dxos-frontend">Giao diện Web H-P-D-I &amp; Metabase BI (<code>itasset-dxos-frontend</code>)<a class="headerlink" href="#giao-dien-web-h-p-d-i-metabase-bi-itasset-dxos-frontend" title="Permanent link">&para;</a></h1>
-<p>Lớp 2 của hệ sinh thái gồm <strong>Cổng web React 19 + TypeScript + Vite</strong> thiết kế theo kiến trúc 4 không gian <strong>H-P-D-I</strong> và <strong>Metabase BI Open Source</strong> phục vụ phân tích chi phí chuyên sâu.</p>
+<h1 id="giao-dien-web-h-p-d-i-dockervercel-metabase-bi-itasset-dxos-frontend">Giao diện Web H-P-D-I, Docker/Vercel &amp; Metabase BI (<code>itasset-dxos-frontend</code>)<a class="headerlink" href="#giao-dien-web-h-p-d-i-dockervercel-metabase-bi-itasset-dxos-frontend" title="Permanent link">&para;</a></h1>
+<p>Lớp 2 của hệ sinh thái gồm <strong>Cổng web React 19 + TypeScript + Vite 8</strong> thiết kế theo 4 không gian nghiệp vụ <strong>H-P-D-I</strong>, container Nginx gắn mạng <code>dxos-net</code>, <strong>Metabase BI Open Source</strong> chỉ đọc và bộ mẫu tích hợp <strong>Telegram Bot</strong> qua n8n.</p>
 <hr />
 <h2 id="1-kien-truc-frontend-bao-mat-phia-trinh-duyet">1. Kiến trúc Frontend &amp; Bảo mật Phía Trình duyệt<a class="headerlink" href="#1-kien-truc-frontend-bao-mat-phia-trinh-duyet" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Công nghệ:</strong> React 19, TypeScript (strict), Tailwind CSS v4, React Router v7, Axios, <code>keycloak-js</code> (<code>PKCE S256</code>), Lucide React, Vitest + React Testing Library + Oxlint.</li>
-<li><strong>Xác thực không lưu Web Storage:</strong> <code>frontend/src/auth/keycloak.ts</code> khởi tạo singleton <code>keycloak-js</code> với <code>pkceMethod: 'S256'</code>. Token nằm trong bộ nhớ runtime, tự động làm mới trước khi hết hạn <code>30s</code> (<code>ensureFreshToken</code>) và đính kèm qua Axios interceptor (<code>frontend/src/api/client.ts</code>).</li>
-<li><strong>Chuẩn hóa ngoại lệ API (<code>normalizeApiError</code>):</strong> Bóc tách lỗi <code>401</code> (refresh/đăng nhập lại), <code>403</code> (vượt quyền), <code>422</code> (mảng lỗi FastAPI/Pydantic + quy luật Poka-yoke), <code>429</code> (rate-limit APISIX), timeout (<code>TIMEOUT</code>) và mất kết nối mạng (<code>NETWORK_ERROR</code>).</li>
+<li><strong>Công nghệ (<code>frontend/package.json</code>):</strong> React <code>19.3</code>, TypeScript <code>~7.0</code>, Vite <code>8.4</code>, Tailwind CSS <code>v4</code>, React Router <code>v7</code>, Axios, <code>keycloak-js</code> <code>26.2</code> (<code>PKCE S256</code>), Lucide React, Vitest <code>5.1</code> + React Testing Library + Oxlint.</li>
+<li><strong>Xác thực không lưu Web Storage:</strong> <code>frontend/src/auth/keycloak.ts</code> khởi tạo singleton <code>keycloak-js</code> (chống gọi <code>init()</code> hai lần trong React StrictMode, kiểm tra kết nối OIDC trước khi chuyển hướng) với <code>pkceMethod: 'S256'</code>. Token nằm trong bộ nhớ runtime, tự làm mới trước khi hết hạn <code>30s</code> (<code>ensureFreshToken</code>) và đính kèm tự động qua Axios interceptor (<code>frontend/src/api/client.ts</code>).</li>
+<li><strong>Chuẩn hóa lỗi API (<code>normalizeApiError</code>):</strong> Phân loại rõ <code>401</code> (hết phiên), <code>403</code> (vượt quyền), <code>422</code> (ràng buộc Poka-yoke / ngân sách từ FastAPI), <code>429</code> (rate-limit APISIX), timeout và lỗi mạng.</li>
+<li><strong>Đóng gói &amp; Triển khai:</strong></li>
+<li><strong>Docker (<code>docker-compose.yml</code> + <code>frontend/Dockerfile</code>):</strong> Multi-stage <code>node:22-alpine</code> → <code>nginx:1.27-alpine</code>, cổng <code>${FRONTEND_PORT:-3000}:80</code>, gắn mạng <code>dxos-net</code>, <code>nginx.conf</code> bật SPA fallback <code>try_files $uri $uri/ /index.html</code>.</li>
+<li><strong>Vercel (<code>vercel.json</code> &amp; <code>frontend/vercel.json</code>):</strong> Cấu hình SPA rewrite <code>/(.*) -&gt; /index.html</code> và security headers (<code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>X-Frame-Options: SAMEORIGIN</code>).</li>
 </ul>
 <hr />
-<h2 id="2-huong-dan-su-dung-theo-4-khong-gian-nghiep-vu-h-p-d-i">2. Hướng dẫn Sử dụng theo 4 Không gian Nghiệp vụ (H-P-D-I)<a class="headerlink" href="#2-huong-dan-su-dung-theo-4-khong-gian-nghiep-vu-h-p-d-i" title="Permanent link">&para;</a></h2>
+<h2 id="2-chuc-nang-theo-khong-gian-nghiep-vu-h-p-d-i">2. Chức năng theo Không gian Nghiệp vụ (H-P-D-I)<a class="headerlink" href="#2-chuc-nang-theo-khong-gian-nghiep-vu-h-p-d-i" title="Permanent link">&para;</a></h2>
+<h3 id="trang-chu-tong-quan">Trang chủ Tổng quan (<code>/</code>)<a class="headerlink" href="#trang-chu-tong-quan" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Đối tượng:</strong> Tất cả vai trò đã đăng nhập.</li>
+<li><strong><code>HomePage.tsx</code>:</strong> Hiển thị thông tin phiên đăng nhập, số liệu thực theo vai trò từ <code>GET /api/v1/dashboard/summary</code> (tài sản, đơn chờ duyệt, ngân sách phòng ban, tiết kiệm) và thẻ điều hướng vào các phân hệ được cấp quyền.</li>
+</ul>
 <h3 id="h-cong-ca-nhan-self-service-self-service"><code>[H]</code> Cổng Cá nhân — Self-Service (<code>/self-service</code>)<a class="headerlink" href="#h-cong-ca-nhan-self-service-self-service" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Đối tượng:</strong> <code>Staff</code>, <code>Lead</code>, <code>IT_Admin</code>.</li>
-<li><strong>Tài sản của tôi (<code>MyAssets.tsx</code>):</strong> Bảng hiển thị Sandbox/VM và SaaS License đang nắm giữ trong khung cuộn cố định chiều cao (<code>max-h-[440px]</code>) với cột <strong>Trạng thái</strong> giữ cố định (<code>sticky right-0</code>), hỗ trợ tìm kiếm theo tên/mã và lọc loại tài sản.</li>
-<li><strong>Biểu mẫu Xin cấp tài nguyên (<code>RequestForm.tsx</code> trong Modal):</strong> Bấm <strong>Xin cấp tài nguyên</strong> để mở hộp thoại gửi yêu cầu mới (hỗ trợ đóng bằng <code>ESC</code>, nút <code>X</code> hoặc click nền). Hệ thống kiểm tra tức thì quy chuẩn Poka-yoke phía Client trước khi gọi <code>POST /api/v1/requests</code>:</li>
-<li>Số vCPU: <code>&gt; 0</code> và <code>&lt;= 4 vCPU</code></li>
-<li>RAM: <code>&gt; 0</code> và <code>&lt;= 4096 MB</code></li>
-<li>Thời hạn TTL: số nguyên dương <code>&lt;= 14 ngày</code></li>
-<li>Lý do nghiệp vụ: tối thiểu <code>5 ký tự</code></li>
-<li>Nếu vi phạm ngân sách phòng ban (<code>HTTP 422</code>), khung cảnh báo đỏ hiển thị nguyên văn lý do từ Backend và <strong>giữ nguyên dữ liệu đã nhập</strong> để người dùng điều chỉnh.</li>
+<li><strong>Tài sản của tôi (<code>MyAssets.tsx</code> &amp; <code>ttl.ts</code>):</strong> Bảng hiển thị Sandbox/VM và SaaS License kèm nhãn trạng thái hạn dùng TTL (<code>EXPIRING</code> &lt; 2 ngày, <code>EXPIRED</code>), hỗ trợ tìm kiếm, lọc loại tài sản và gửi <strong>yêu cầu gia hạn TTL</strong> trực tiếp từ tài sản đang giữ.</li>
+<li><strong>Biểu mẫu Xin cấp tài nguyên (<code>RequestForm.tsx</code>):</strong></li>
+<li>Tự động gọi <code>GET /api/v1/sandbox/quote</code> để hiển thị báo giá theo <code>vCPU</code>, <code>RAM</code>, <code>TTL</code> từ bảng <code>cloud_pricing</code> và kiểm tra ngưỡng ngân sách trước khi gửi.</li>
+<li>Kiểm tra quy chuẩn Poka-yoke (<code>&lt;= 4 vCPU</code>, <code>&lt;= 4096 MB RAM</code>, <code>&lt;= 14 ngày TTL</code>, lý do <code>&gt;= 5</code> ký tự); nếu vi phạm (<code>HTTP 422</code>), hiển thị cảnh báo đỏ và giữ nguyên dữ liệu đã nhập.</li>
 </ul>
 <h3 id="p-quy-trinh-nhan-su-process-people-process"><code>[P]</code> Quy trình &amp; Nhân sự — Process &amp; People (<code>/process</code>)<a class="headerlink" href="#p-quy-trinh-nhan-su-process-people-process" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Đối tượng:</strong> <code>Lead</code>, <code>IT_Admin</code> (riêng thao tác Offboard chỉ hiện/cho phép <code>IT_Admin</code>).</li>
-<li><strong>Phê duyệt đơn (<code>Approvals.tsx</code>):</strong> Xem các đơn <code>PENDING</code> trong phạm vi RLS, bấm <strong>Phê duyệt</strong> hoặc <strong>Từ chối</strong> kèm ghi chú (<code>POST /api/v1/requests/{id}/decision</code>).</li>
-<li><strong>HR Offboarding (<code>StaffOffboard.tsx</code>):</strong> <code>IT_Admin</code> chọn nhân sự từ <code>GET /api/v1/users</code>, nhập lý do nghỉ việc và kích hoạt Kill-Switch (<code>POST /api/v1/hr/offboard/{user_id}</code>) để khóa tài khoản Keycloak và đưa tài sản sang <code>ORPHANED</code>.</li>
-<li><strong>Sổ cái Kiểm toán SHA-256 (<code>AuditLedger.tsx</code>):</strong> Tra cứu nhật ký bất biến và bấm nút <strong>Xác minh chuỗi băm SHA-256</strong> (<code>GET /api/v1/audit/verify</code>).</li>
+<li><strong>Đối tượng:</strong> <code>Lead</code>, <code>IT_Admin</code> (riêng thao tác Offboard chỉ cho phép <code>IT_Admin</code>).</li>
+<li><strong>Phê duyệt đơn (<code>Approvals.tsx</code>):</strong> Xem các đơn <code>PENDING</code> trong phạm vi RLS, phê duyệt hoặc từ chối kèm ghi chú (<code>POST /api/v1/requests/{id}/decision</code>).</li>
+<li><strong>HR Offboarding (<code>StaffOffboard.tsx</code>):</strong> <code>IT_Admin</code> chọn nhân sự từ <code>GET /api/v1/users</code> và kích hoạt thu hồi định danh/tài sản (<code>POST /api/v1/hr/offboard/{user_id}</code>).</li>
+<li><strong>Sổ cái Kiểm toán SHA-256 (<code>AuditLedger.tsx</code>):</strong> Tra cứu nhật ký <code>asset_audit_trail</code> và xác minh chuỗi băm trực tiếp qua <code>GET /api/v1/audit/verify</code>.</li>
 </ul>
 <h3 id="d-phan-tich-chi-phi-finops-analytics-analytics-metabase-bi"><code>[D]</code> Phân tích Chi phí — FinOps Analytics (<code>/analytics</code>) &amp; Metabase BI<a class="headerlink" href="#d-phan-tich-chi-phi-finops-analytics-analytics-metabase-bi" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Đối tượng:</strong> <code>FinOps</code>.</li>
 <li><strong>Tổng quan thực chứng từ API (<code>AnalyticsPage.tsx</code> &amp; <code>analyticsMetrics.ts</code>):</strong></li>
-<li>Tải song song <code>/assets</code>, <code>/users</code>, <code>/finops/recommendations</code> qua <code>Promise.allSettled</code>.</li>
-<li><strong>Không tự quy đổi tỷ giá giả:</strong> Tách bạch rõ <code>USD</code>, <code>VND</code> hoặc các loại tiền tệ khác.</li>
-<li>Tự động loại bỏ tài sản <code>REVOKED</code>/<code>EXPIRED</code> khỏi chi phí vận hành hiện hành.</li>
-<li>Phân nhóm tài sản bất thường: <code>Orphaned (Offboarded owner)</code>, <code>Orphaned</code>, <code>Offboarded owner</code>, <code>Unassigned (Shadow IT)</code>, <code>Unassigned (Available Pool)</code>.</li>
-<li>Hiển thị trung thực <strong>Projected Savings (<code>OPEN</code>)</strong> và chỉ ghi nhận <strong>Actual Savings (<code>EXECUTED</code>)</strong> khi đã thực sự xác nhận thu hồi trên hệ thống.</li>
-<li><strong>Metabase BI (cổng <code>:3002</code>, tài khoản chỉ đọc <code>readonly_user</code>):</strong></li>
-<li>Khởi động Metabase từ <code>itasset-dxos-frontend/bi/metabase/docker-compose.metabase.yml</code> và nạp tự động 4 nhóm biểu đồ (8 cards) bằng <code>bi/metabase/provision_metabase.py</code> đọc từ <code>bi/metabase/queries.sql</code>:<ol>
-<li><strong>Chart 1 &amp; 1B:</strong> Tổng chi phí Cloud/SaaS theo phòng ban &amp; toàn hệ thống (không nhân bản dòng khi join telemetry).</li>
-<li><strong>Chart 2 &amp; 2B:</strong> Tỷ lệ tài nguyên nhàn rỗi (<code>AVG(cpu_utilization_percent) &lt; 5%</code>) &amp; bảng chi tiết máy ảo tiêu thụ thấp.</li>
+<li>Không tự quy đổi tỷ giá giả; tách bạch rõ theo từng đơn vị tiền tệ gốc (<code>USD</code>, <code>VND</code>, ...).</li>
+<li>Loại bỏ tài sản <code>REVOKED</code>/<code>EXPIRED</code> khỏi chi phí vận hành hiện hành; phân loại tài sản bất thường (<code>Orphaned</code>, <code>Offboarded owner</code>, <code>Shadow IT</code>).</li>
+<li>Phân biệt rõ <strong>Projected Savings (<code>OPEN</code>)</strong> và <strong>Actual Savings (<code>EXECUTED</code>)</strong>.</li>
+<li><strong>Metabase BI (<code>bi/metabase/</code>, cổng <code>:3002</code>, tài khoản chỉ đọc <code>readonly_user</code>):</strong></li>
+<li>Khởi động bằng <code>bi/metabase/docker-compose.metabase.yml</code> (<code>metabase/metabase:v0.50.33</code>) và nạp tự động 4 nhóm biểu đồ (8 truy vấn trong <code>queries.sql</code>) qua <code>provision_metabase.py</code>:<ol>
+<li><strong>Chart 1 &amp; 1B:</strong> Tổng chi phí Cloud/SaaS theo phòng ban và toàn hệ thống.</li>
+<li><strong>Chart 2 &amp; 2B:</strong> Tỷ lệ tài nguyên nhàn rỗi (<code>AVG(cpu_utilization_percent) &lt; 5%</code>) và danh sách chi tiết.</li>
 <li><strong>Chart 3 &amp; 3B:</strong> Phân rã tài sản vô chủ / Shadow IT / Offboarded.</li>
 <li><strong>Chart 4 &amp; 4B:</strong> Đối chiếu tiết kiệm dự kiến (<code>OPEN</code>) và thực tế đã xác nhận (<code>EXECUTED</code>).</li>
 </ol>
@@ -1283,9 +1330,12 @@
 <h3 id="i-trung-tam-finops-ai-finops-intelligence-finops-ai"><code>[I]</code> Trung tâm FinOps AI — FinOps Intelligence (<code>/finops-ai</code>)<a class="headerlink" href="#i-trung-tam-finops-ai-finops-intelligence-finops-ai" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Đối tượng:</strong> <code>FinOps</code>, <code>IT_Admin</code>.</li>
-<li><strong>Giám sát &amp; Thu hồi (<code>FinOpsDashboard.tsx</code>, <code>RecommendationDetailPanel.tsx</code>):</strong> Polling mỗi <code>3s</code> trạng thái plugin (<code>ONLINE</code> / <code>OFFLINE</code>), nút <strong>Quét ngay (Scan Now)</strong> với <code>timeout: 180_000ms</code>, bộ lọc theo trạng thái/mức ưu tiên/loại đề xuất, khung chi tiết 4 phần (<code>Summary</code>, <code>Impact</code>, <code>Evidence + Policy RAG</code>, <code>Suggested Action</code>) và hộp thoại xác nhận trước khi <strong>Thực thi thu hồi 1 chạm</strong> (<code>POST /api/v1/finops/execute/{rec_id}</code>).</li>
-<li><strong>Trợ lý Hội thoại (<code>FinOpsChatbot.tsx</code>):</strong> Giao diện hỏi đáp hỗ trợ Markdown bảng biểu, 6 câu hỏi gợi ý nhanh, giữ ngữ cảnh đề xuất đang chọn, sao chép/đánh giá câu trả lời và hiển thị <code>Nguồn</code> + <code>Công cụ</code> trả về từ Backend.</li>
+<li><strong>Giám sát, Xuất CSV &amp; Thu hồi (<code>FinOpsDashboard.tsx</code>, <code>RecommendationDetailPanel.tsx</code>, <code>recommendationsCsv.ts</code>):</strong> Polling mỗi <code>3s</code> trạng thái plugin (<code>ONLINE</code> / <code>OFFLINE</code>), nút <strong>Quét ngay (Scan Now)</strong> (<code>timeout: 180_000ms</code>), bộ lọc cục bộ, nút <strong>Xuất CSV</strong> khuyến nghị <code>OPEN</code> (<code>GET /api/v1/finops/recommendations/export</code>) và hộp thoại xác nhận trước khi thực thi thu hồi 1 chạm (<code>POST /api/v1/finops/execute/{rec_id}</code>).</li>
+<li><strong>Trợ lý Hội thoại (<code>FinOpsChatbot.tsx</code>):</strong> Hỏi đáp kèm lịch sử hội thoại và ngữ cảnh khuyến nghị đang chọn (<code>POST /api/v1/chatbot/ask</code>, <code>timeout: 45_000ms</code>), hiển thị Markdown, nguồn trích dẫn và công cụ sử dụng.</li>
 </ul>
+<hr />
+<h2 id="3-tich-hop-kenh-phe-duyet-chat-bot-integrationschat-bot">3. Tích hợp Kênh Phê duyệt Chat-Bot (<code>integrations/chat-bot/</code>)<a class="headerlink" href="#3-tich-hop-kenh-phe-duyet-chat-bot-integrationschat-bot" title="Permanent link">&para;</a></h2>
+<p>Thư mục <code>integrations/chat-bot/</code> cung cấp hướng dẫn thiết lập (<code>bot_setup_guide.md</code>) và mẫu thẻ Inline Keyboard (<code>message_templates.json</code>) để kết nối Telegram Bot với n8n webhook (<code>01_dxos_event_router.json</code> và <code>02_dxos_alert_dispatcher.json</code>) khi cấu hình <code>TELEGRAM_BOT_TOKEN</code> &amp; <code>TELEGRAM_CHAT_ID</code>.</p>
 
 
 
