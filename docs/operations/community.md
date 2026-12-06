@@ -50,6 +50,6 @@ Dự án được phát triển bởi đội thi **Olympic Tin học Sinh viên 
 
 | Thành viên | Phụ trách chính | GitHub |
 | :--- | :--- | :--- |
-| **Bùi Minh THuận** | Kiến trúc Lõi (`dxos-core`), Backend API, Plugins & CI/CD | [Matthew-dz](https://github.com/Matthew-dz) |
+| **Bùi Minh Thuận** | Kiến trúc Lõi (`dxos-core`), Backend API, Plugins & CI/CD | [Matthew-dz](https://github.com/Matthew-dz) |
 | **Nguyễn Hải Khoa** | Giao diện Web H-P-D-I (`dxos-frontend`) & Metabase BI | [khoacuoiia](https://github.com/khoacuoiia) |
-| **Vũ Quốc Trung** | Dữ liệu Mở (`DATA_LICENSES.md`), Chatbot RBAC, RAG & Tài liệu | [Palaleatac](https://github.com/Palaleatac) |    
+| **Vũ Quốc Trung** | Backend, Dữ liệu Mở (`DATA_LICENSES.md`), Chatbot RBAC, RAG & Tài liệu | [Palaleatac](https://github.com/Palaleatac) |    
