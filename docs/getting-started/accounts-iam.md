@@ -48,7 +48,7 @@ Sau khi khởi động Keycloak (`realm-export.json`) và chạy `python scripts
 | **`admin01`** | `123456` | `admin01@itasset.local` | `IT Admin` | `IT_Admin` | `ENG` (Engineering) |
 | **`finops01`** | `123456` | `finops01@itasset.local` | `FinOps Analyst` | `FinOps` | `FIN` (Finance) |
 
-Ngoài 4 tài khoản trên, `seed_data.py` còn khởi tạo 46 nhân sự bổ sung thuộc 5 phòng ban (`ENG`, `MKT`, `SALES`, `HR`, `FIN`), trong đó có tài khoản ở trạng thái đã nghỉ việc (`staff_offboard_01`, `is_active = FALSE`) nắm giữ tài sản `ORPHANED` để phục vụ kiểm thử phát hiện lãng phí và Shadow IT.
+Ngoài 4 tài khoản trên, `seed_data.py` còn khởi tạo 46 nhân sự tổng hợp (`Faker(seed=2026)`) thuộc 5 phòng ban (`ENG` — ngân sách `$20,000`, `MKT` — `$12,000`, `SALES` — `$12,000`, `HR` — `$11,000`, `FIN` — `$12,000`), trong đó có 2 tài khoản ở trạng thái đã nghỉ việc (`staff_offboard_01` và `staff_offboard_02`, `is_active = FALSE`) nắm giữ tài sản `ORPHANED` để phục vụ kiểm thử phát hiện lãng phí và Shadow IT.
 
 !!! danger "Cảnh báo khi đưa vào môi trường vận hành thật"
     Tuyệt đối thay đổi toàn bộ mật khẩu mẫu `123456`, mật khẩu quản trị Keycloak (`changeme_keycloak_admin_password`) và `client_secret` của `backend-service` (`changeme_keycloak_client_secret`) trước khi công bố hệ thống ra mạng ngoài localhost.

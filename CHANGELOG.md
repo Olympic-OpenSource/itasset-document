@@ -2,6 +2,14 @@
 
 Tất cả các thay đổi đáng chú ý của kho tài liệu kỹ thuật **ITAsset & FinOps DX-OS (`itasset-document`)** được ghi nhận theo chuẩn [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) và đánh số phiên bản theo [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-06
+
+### Changed
+- Đối chiếu và chuẩn hóa toàn bộ tài liệu theo mã nguồn thực tế trên nhánh `main` của 4 kho (`itasset-dxos-core`, `itasset-dxos-backend`, `itasset-dxos-frontend`, `itasset-document`).
+- Cập nhật kiến trúc tổng thể (`docs/architecture/overview.md`): bổ sung dịch vụ container `itasset-frontend` (`:3000 -> :80`) trên mạng `dxos-net` và sơ đồ ERD 8 bảng PostgreSQL bằng Mermaid.
+- Đồng bộ danh mục API Backend (`docs/modules/backend-api.md`), ngưỡng FinOps AI & Chatbot RBAC (`docs/modules/finops-ai.md`), tính năng Frontend mới nhất (`docs/modules/frontend-web.md`), số liệu seed thực tế (`110` tài sản gồm 100 VM + 10 SaaS) và hệ thống CI/CD 4 kho kèm Gitleaks/Buildx (`docs/operations/testing-cicd.md`).
+- Chuẩn hóa mô tả hình ảnh (`docs/assets/images/README.md`), hướng dẫn đóng góp (`CONTRIBUTING.md`) và kênh báo cáo (`CODE_OF_CONDUCT.md`).
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
