@@ -28,7 +28,8 @@ Mọi đóng góp vào dự án phải tuân thủ **Apache License 2.0**:
 
 ```bash
 pip install -r requirements.txt
+bash scripts/check_spdx.sh
 mkdocs build --strict
 ```
 
-Pull Request chỉ được chấp nhận khi `mkdocs build --strict` chạy thành công với **0 lỗi** và **0 cảnh báo** (bao gồm kiểm tra liên kết nội bộ, cấu trúc điều hướng và file tài nguyên).
+Pull Request chỉ được chấp nhận khi `scripts/check_spdx.sh` và `mkdocs build --strict` chạy thành công với **0 lỗi** và **0 cảnh báo** (bao gồm kiểm tra header SPDX, liên kết nội bộ, cấu trúc điều hướng và file tài nguyên).

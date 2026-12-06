@@ -1,15 +1,23 @@
-# Danh mục Tài nguyên Hình ảnh Minh họa (`docs/assets/images/`)
+# Danh mục Tài nguyên Hình ảnh (`docs/assets/images/`)
 
-Thư mục này lưu trữ các tệp ảnh chụp màn hình và nhận diện trực quan phục vụ cho bộ tài liệu **ITAsset & FinOps DX-OS**. Hiện tại biểu tượng thanh tiêu đề trên `mkdocs.yml` sử dụng icon chuẩn Material (`material/shield-check-outline`) để đảm bảo kiểm tra `mkdocs build --strict` luôn sạch sẽ trước khi bổ sung ảnh thực tế.
+Thư mục này lưu trữ các tài nguyên nhận diện và ảnh chụp màn hình phục vụ cho cổng tài liệu **ITAsset & FinOps DX-OS**.
 
-## Danh sách tệp ảnh quy chuẩn khi bổ sung
+## Tệp hiện có trên nhánh `main`
 
-| Tên tệp dự kiến | Kích thước / Định dạng gợi ý | Trang tài liệu sử dụng | Nội dung minh họa |
-| :--- | :--- | :--- | :--- |
-| `logo.png` | PNG trong suốt, `256x256` px | `mkdocs.yml` (`theme.logo`) | Biểu trưng chính thức của dự án ITAsset & FinOps DX-OS |
-| `dashboard.png` | PNG, `1440x900` px | `docs/index.md`, `docs/modules/frontend-web.md` | Màn hình Tổng quan & Cổng điều hướng H-P-D-I sau khi đăng nhập Keycloak |
-| `selfservice-modal.png` | PNG, `1440x900` px | `docs/modules/frontend-web.md` | Bảng `MyAssets` và hộp thoại xin cấp phát Sandbox tuân thủ Poka-yoke |
-| `rls-demo.png` | PNG, `1440x900` px | `docs/architecture/security-rls-audit.md` | Minh họa cô lập dữ liệu PostgreSQL RLS (`app_user`) và sổ cái SHA-256 |
-| `metabase-bi.png` | PNG, `1440x900` px | `docs/modules/frontend-web.md` | Dashboard `ITAsset & FinOps — Cost Analytics` với 4 biểu đồ đọc bằng `readonly_user` |
-| `finops-ai.png` | PNG, `1440x900` px | `docs/modules/finops-ai.md` | Màn hình FinOps AI Center với plugin `ONLINE`, khuyến nghị RAG và thu hồi 1 chạm |
-| `offboard-flow.png` | PNG, `1440x900` px | `docs/modules/backend-api.md` | Màn hình Quy trình Offboarding (`[P]`) khóa phiên Keycloak & thu hồi sandbox tức thì |
+| Tên tệp | Sử dụng tại | Mô tả |
+| :--- | :--- | :--- |
+| `logo.png` | `mkdocs.yml` (`theme.logo`, `theme.favicon`) | Biểu trưng chính thức của dự án ITAsset & FinOps DX-OS |
+| `hero-bg.png` | `docs/stylesheets/extra.css` | Ảnh nền phần Hero trên trang chủ tài liệu |
+
+## Danh sách ảnh chụp màn hình mở rộng (tùy chọn bổ sung)
+
+Ảnh chụp 4 không gian giao diện hiện đã được lưu tại `itasset-dxos-core/docs/screenshots/` (`space-h-selfservice.png`, `space-p-process.png`, `space-d-analytics.png`, `space-i-finops-ai.png`). Khi bổ sung ảnh trực tiếp vào thư mục này cho từng trang tài liệu, sử dụng quy ước đặt tên sau:
+
+| Tên tệp gợi ý | Trang tài liệu | Nội dung minh họa |
+| :--- | :--- | :--- |
+| `dashboard.png` | `docs/modules/frontend-web.md` | Trang chủ tổng quan & điều hướng H-P-D-I sau khi đăng nhập Keycloak |
+| `selfservice-modal.png` | `docs/modules/frontend-web.md` | Bảng `MyAssets` (TTL) và hộp thoại xin cấp phát Sandbox tuân thủ Poka-yoke |
+| `rls-demo.png` | `docs/architecture/security-rls-audit.md` | Minh họa cô lập dữ liệu PostgreSQL RLS (`app_user`) và sổ cái SHA-256 |
+| `metabase-bi.png` | `docs/modules/frontend-web.md` | Dashboard `ITAsset & FinOps — Cost Analytics` với 4 nhóm biểu đồ (`readonly_user`) |
+| `finops-ai.png` | `docs/modules/finops-ai.md` | Màn hình FinOps AI Center với plugin `ONLINE`, khuyến nghị RAG và thu hồi 1 chạm |
+| `offboard-flow.png` | `docs/modules/backend-api.md` | Màn hình Quy trình Offboarding (`[P]`) khóa phiên Keycloak & đánh dấu `ORPHANED` |

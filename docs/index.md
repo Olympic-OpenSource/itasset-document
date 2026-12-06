@@ -28,8 +28,8 @@ hide:
           <span class="dxos-stat__label">Tách lớp Core, Web, Backend &amp; Docs</span>
         </div>
         <div class="dxos-stat">
-          <span class="dxos-stat__value">100% Offline AI</span>
-          <span class="dxos-stat__label">Ollama &amp; Qdrant nội bộ, không gửi cloud</span>
+          <span class="dxos-stat__value">Offline RAG</span>
+          <span class="dxos-stat__label">FinOps AI chạy nội bộ bằng Ollama &amp; Qdrant</span>
         </div>
         <div class="dxos-stat">
           <span class="dxos-stat__value">Zero-Trust RLS</span>
@@ -123,8 +123,8 @@ hide:
           </span>
           <span class="dxos-card__pill">H-P-D-I ARCHITECTURE</span>
         </div>
-        <h3 class="dxos-card__title">Open-Core 3 Kho &amp; Cổng Web H-P-D-I</h3>
-        <p class="dxos-card__desc">Tách biệt hoàn toàn Lớp Core, Backend và Frontend React 19 theo 4 vai trò (Staff, Lead, IT_Admin, FinOps) kết hợp Metabase BI chỉ đọc bằng <code>readonly_user</code>.</p>
+        <h3 class="dxos-card__title">Kiến trúc 3 Tầng &amp; Cổng Web H-P-D-I</h3>
+        <p class="dxos-card__desc">Tách biệt Lớp Core, Backend và Frontend React 19 theo 4 vai trò (Staff, Lead, IT_Admin, FinOps), kết hợp Metabase BI chỉ đọc qua <code>readonly_user</code>.</p>
       </div>
       <div>
         <div class="dxos-chips">
@@ -133,7 +133,7 @@ hide:
           <span class="dxos-chip">Metabase BI</span>
           <span class="dxos-chip">n8n</span>
         </div>
-        <a class="dxos-card__link" href="architecture/overview/">Xem tổng quan 3 Repo &rarr;</a>
+        <a class="dxos-card__link" href="architecture/overview/">Xem kiến trúc tổng thể &rarr;</a>
       </div>
     </div>
   </div>
@@ -185,22 +185,33 @@ hide:
 
 ```mermaid
 flowchart TB
-    subgraph T1["Tầng 1 — Client & Cổng Bảo mật"]
-        FE["React Web H-P-D-I (:5173)"] -->|OIDC PKCE S256| KC["Keycloak 25 (:8080)"]
-        FE -->|Bearer JWT| AP["Apache APISIX Gateway (:9080)"]
+    subgraph L2["Lớp 2 — Cổng giao diện H-P-D-I & BI (itasset-dxos-frontend)"]
+        FE["React 19 Web Portal (:5173 dev / :3000 Docker)"]
+        MB["Metabase BI (:3002)"]
     end
 
-    subgraph T2["Tầng 2 — Domain API & Lưu trữ Lõi"]
-        AP -->|Proxy /api/v1/*| BE["FastAPI Backend Core (:8000)"]
-        BE -->|app_user + RLS & SHA-256| PG[("PostgreSQL 16 (:5432)")]
-        BE -->|S3 & Webhook| MN["MinIO (:9000) / n8n (:5678)"]
+    subgraph L1["Lớp 1 — Hạ tầng lõi Open-Core (itasset-dxos-core)"]
+        KC["Keycloak 25 (:8080)"]
+        AP["Apache APISIX Gateway (:9080)"]
+        PG[("PostgreSQL 16 (:5432)")]
+        MN["MinIO (:9000) & n8n (:5678)"]
     end
 
-    subgraph T3["Tầng 3 — Plugins Thực thi, Offline AI & BI"]
-        BE -->|Offboard / Sandbox| PL["IAM (:8001) & Docker Provisioner (:8002)"]
-        BE -->|Cắm/rút nóng| FIN["FinOps AI (:8003) -> Qdrant (:6333) + Ollama (:11434)"]
-        MB["Metabase BI (:3002)"] -->|readonly_user SELECT| PG
+    subgraph L3["Lớp 3 — Domain API & Plugins (itasset-dxos-backend)"]
+        BE["FastAPI Backend (:8000)"]
+        PL["IAM (:8001) & Infra Provisioner (:8002)"]
+        FIN["FinOps AI (:8003) -> Qdrant (:6333) + Ollama (:11434)"]
     end
+
+    FE -->|"OIDC PKCE S256"| KC
+    FE -->|"Bearer JWT"| AP
+    AP -->|"JWKS Verify"| KC
+    AP -->|"/api/v1/*"| BE
+    BE -->|"app_user + RLS & SHA-256"| PG
+    BE -->|"S3 & Webhook"| MN
+    MN -->|"Event Router"| PL
+    BE -.->|"Profile plugin-finops"| FIN
+    MB -->|"readonly_user SELECT"| PG
 ```
 
 <div class="dxos-steps">

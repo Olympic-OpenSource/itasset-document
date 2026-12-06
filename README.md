@@ -6,37 +6,41 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Material for MkDocs](https://img.shields.io/badge/Docs-Material%20for%20MkDocs-526CFE.svg)](https://olympic-opensource.github.io/itasset-document/)
 
-Kho tài liệu kỹ thuật chính thức cho hệ sinh thái **ITAsset & FinOps DX-OS** (dự thi **Olympic Tin học Sinh viên Việt Nam – Hạng mục Phần mềm Nguồn mở / VFOSSA 2026**), biên soạn bằng **Material for MkDocs** và đối chiếu trực tiếp từ mã nguồn 3 kho lưu trữ cốt lõi thuộc tổ chức `Olympic-OpenSource`.
+Kho tài liệu kỹ thuật chính thức của hệ sinh thái **ITAsset & FinOps DX-OS** (Olympic Tin học Sinh viên Việt Nam – Hạng mục Phần mềm Nguồn mở / VFOSSA 2026), xây dựng bằng **Material for MkDocs** và đối chiếu trực tiếp từ nhánh `main` của 3 kho mã nguồn thuộc tổ chức `Olympic-OpenSource`.
 
 - **Trang tài liệu trực tuyến (GitHub Pages):** https://olympic-opensource.github.io/itasset-document/
-- **Các kho mã nguồn hệ thống:**
-  - `itasset-dxos-core` (Lớp 1 — Headless Open-Core: PostgreSQL 16, Keycloak 25, Apache APISIX 3.9, MinIO, n8n)
-  - `itasset-dxos-backend` (Lớp 3 — FastAPI Core API, Plugins IAM/Infra/FinOps AI, Offline RAG Ollama + Qdrant)
-  - `itasset-dxos-frontend` (Lớp 2 — React 19 H-P-D-I Portal & Metabase BI)
+- **Hệ sinh thái 4 kho lưu trữ:**
+  - [`itasset-dxos-core`](https://github.com/Olympic-OpenSource/itasset-dxos-core) — Lớp 1 (Headless Open-Core: PostgreSQL 16, Keycloak 25, Apache APISIX 3.9, MinIO, n8n)
+  - [`itasset-dxos-frontend`](https://github.com/Olympic-OpenSource/itasset-dxos-frontend) — Lớp 2 (React 19 H-P-D-I Portal, Nginx Docker, Metabase BI & Telegram Bot templates)
+  - [`itasset-dxos-backend`](https://github.com/Olympic-OpenSource/itasset-dxos-backend) — Lớp 3 (FastAPI Domain API, Plugins IAM/Infra/FinOps AI, Qdrant + Ollama, bộ dữ liệu mở)
+  - [`itasset-document`](https://github.com/Olympic-OpenSource/itasset-document) — Kho tài liệu kỹ thuật MkDocs (kho này)
 
 ## Cấu trúc thư mục
 
 ```text
 itasset-document/
-├── .github/workflows/deploy-docs.yml  # CI kiểm tra mkdocs build --strict & deploy gh-pages
+├── .github/workflows/deploy-docs.yml  # CI: Gitleaks, SPDX, mkdocs build --strict | CD: gh-pages (main)
 ├── docs/
-│   ├── index.md                       # Trang chủ hệ sinh thái & 4 trụ cột giá trị
+│   ├── index.md                       # Trang chủ hệ sinh thái, 4 trụ cột & sơ đồ 3 tầng
 │   ├── getting-started/
-│   │   ├── local-setup.md             # Dựng 1 chạm trên Windows & Linux/macOS
-│   │   └── accounts-iam.md            # Chính sách No Self-Registration & tài khoản RBAC
+│   │   ├── local-setup.md             # Cài đặt cục bộ trên Windows & Linux/macOS
+│   │   └── accounts-iam.md            # Chính sách No Self-Registration, RBAC & tài khoản mẫu
 │   ├── architecture/
-│   │   ├── overview.md                # Kiến trúc 3 repo, cổng & mạng dxos-net
-│   │   └── security-rls-audit.md      # OIDC PKCE S256, PostgreSQL RLS & SHA-256 Ledger
+│   │   ├── overview.md                # Kiến trúc 3 tầng, mạng dxos-net, cổng & ERD 8 bảng
+│   │   └── security-rls-audit.md      # OIDC PKCE S256, APISIX, PostgreSQL RLS & SHA-256 Ledger
 │   ├── core/dxos-core.md              # Chi tiết Lớp 1 Open-Core
 │   ├── modules/
-│   │   ├── backend-api.md             # FastAPI APIs, plugin-infra-provisioner & plugin-iam-lifecycle
-│   │   ├── finops-ai.md               # Offline RAG (Ollama qwen2.5:1.5b, Qdrant, FastEmbed)
-│   │   └── frontend-web.md            # Giao diện H-P-D-I & Metabase BI
+│   │   ├── backend-api.md             # FastAPI APIs, Poka-yoke, plugin IAM & Infra Provisioner
+│   │   ├── finops-ai.md               # Offline RAG (Qdrant, FastEmbed, Ollama) & Chatbot RBAC
+│   │   └── frontend-web.md            # Giao diện H-P-D-I, Docker/Vercel & Metabase BI
 │   ├── operations/
-│   │   ├── testing-cicd.md            # GitHub Actions CI & Kịch bản kiểm chứng Ban Giám khảo
-│   │   └── community.md               # Đóng góp, chuẩn SPDX/Commit & thông tin nhóm
-│   ├── assets/images/README.md        # Danh mục ảnh chụp màn hình phục vụ tài liệu
+│   │   ├── testing-cicd.md            # GitHub Actions CI/CD 4 kho & Kịch bản kiểm chứng TC-01..TC-05
+│   │   └── community.md               # Đóng góp, tuân thủ SPDX/PoF, bảo mật & nhóm phát triển
+│   ├── assets/images/                 # logo.png, hero-bg.png và danh mục ảnh (README.md)
+│   ├── javascripts/landing.js         # Tương tác trang chủ
 │   └── stylesheets/extra.css          # Tùy biến giao diện bảng, card & Mermaid
+├── scripts/
+│   └── check_spdx.sh                  # Kiểm tra header SPDX-License-Identifier: Apache-2.0
 ├── mkdocs.yml                         # Cấu hình Material for MkDocs
 ├── requirements.txt                   # Thư viện Python cho MkDocs
 ├── CHANGELOG.md
@@ -52,13 +56,14 @@ itasset-document/
 ```bash
 # 1. Tạo môi trường ảo và cài đặt thư viện
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # Linux / macOS:      source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Chạy server xem trước trực tiếp tại http://127.0.0.1:8000
+# 2. Chạy máy chủ xem trước tại http://127.0.0.1:8000
 mkdocs serve
 
-# 3. Kiểm tra chặt chẽ không lỗi/cảnh báo (giống GitHub Actions)
+# 3. Kiểm tra SPDX & build chặt chẽ (khớp GitHub Actions CI)
+bash scripts/check_spdx.sh
 mkdocs build --strict
 ```
