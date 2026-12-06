@@ -23,7 +23,7 @@ Hệ sinh thái **ITAsset & FinOps DX-OS** được phát triển theo tinh th�
     - Các dịch vụ bên thứ ba (PostgreSQL, Keycloak, Apache APISIX, `pgsty/minio`, n8n, Qdrant, Ollama, Metabase) chạy độc lập dạng container chuẩn giao tiếp qua API/HTTP theo ghi chú pháp lý tại `NOTICE`.
 3. **Kiểm thử & Gửi Pull Request:**
     - Đối với **Core / Backend / Frontend:** chạy pass `bash scripts/check_spdx.sh`, test tự động (`pytest -v` hoặc `npm test -- --run`) và `docker compose config -q`.
-    - Đối với **Tài liệu (`itasset-document`):** chạy `mkdocs build --strict` đảm bảo 0 lỗi, 0 cảnh báo.
+    - Đối với **Tài liệu (`itasset-document`):** chạy `bash scripts/check_spdx.sh` và `mkdocs build --strict` đảm bảo 0 lỗi, 0 cảnh báo.
     - Viết commit theo chuẩn **Conventional Commits** và gửi Pull Request về nhánh `dev`.
 
 ## 3. Chính sách Bảo mật (Security Policy)

@@ -22,6 +22,6 @@ Nhóm duy trì (`Olympic-OpenSource`) có trách nhiệm làm rõ chuẩn mực 
 
 ## Liên hệ báo cáo
 
-Mọi hành vi vi phạm quy tắc ứng xử có thể báo cáo trực tiếp qua GitHub Issues riêng tư hoặc gửi email tới nhóm duy trì dự án được liệt kê trong `SECURITY.md`.
+Mọi hành vi vi phạm quy tắc ứng xử có thể báo cáo trực tiếp qua **GitHub Security Advisories** hoặc mở trao đổi riêng với nhóm duy trì tổ chức `Olympic-OpenSource` theo hướng dẫn trong [`SECURITY.md`](SECURITY.md).
 
 *Tài liệu này được điều chỉnh dựa trên [Contributor Covenant phiên bản 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).*
