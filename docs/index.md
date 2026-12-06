@@ -255,7 +255,7 @@ flowchart TB
     <img class="dxos-member__avatar" src="https://github.com/Palaleatac.png?size=120" alt="Palaleatac" />
     <div>
       <h3 class="dxos-member__name">Trung</h3>
-      <p class="dxos-member__role">Dữ liệu Mở, Chatbot RBAC, Kho RAG &amp; QA</p>
+      <p class="dxos-member__role">Backend, Dữ liệu Mở, Chatbot RBAC, Kho RAG &amp; QA</p>
       <span class="dxos-member__handle">@Palaleatac</span>
     </div>
   </a>
