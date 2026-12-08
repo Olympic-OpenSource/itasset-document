@@ -16,6 +16,7 @@ itasset-dxos-core/
 │   └── apisix.yaml                      # Route /health, chặn /api/v1/internal/*, JWT JWKS, limit-count
 ├── docs/
 │   ├── ARCHITECTURE.md                  # Kiến trúc chi tiết Lớp 1
+│   ├── METABASE_EMBED_SECURITY.md       # Bảo mật tuyến metabase-embed & CSP frame-ancestors
 │   └── screenshots/                     # Ảnh chụp 4 không gian H-P-D-I
 ├── keycloak/
 │   └── realm-export.json                # Realm itasset-core (4 roles, 2 clients, 4 user mẫu, PKCE S256)
@@ -60,13 +61,14 @@ itasset-dxos-core/
 
 ### Apache APISIX 3.9 (`apache/apisix:3.9.1-debian`)
 - Vận hành theo chế độ **Declarative Standalone** (`apisix/config.yaml`, `enable_admin: false`, không mở cổng Admin `9180` ra host).
-- Cấu hình 3 tuyến chính trong `apisix/apisix.yaml`:
+- Cấu hình **4 tuyến chính** trong `apisix/apisix.yaml`:
   1. `health-check` (`GET /health`): trả `200 {"status": "ok", "service": "itasset-apisix"}`.
   2. `block-internal-api` (`/api/v1/internal/*`, `priority: 100`): chặn ở pha `access`, trả `HTTP 403`.
-  3. `backend-api-v1` (`/api/v1/*`): áp dụng `cors` (`http://localhost:5173,http://localhost:3000`), `limit-count` (`100` req/`60s` → `429`), và `openid-connect` (`bearer_only: true`, `use_jwks: true`).
+  3. `backend-api-v1` (`/api/v1/*`): áp dụng `cors` (`http://localhost:5173`, `http://localhost:3000`, `https://103.82.27.179.nip.io`), `limit-count` (`100` req/`60s` → `429`), và `openid-connect` (`bearer_only: true`, `use_jwks: true`).
+  4. `metabase-embed` (`/embed/*`, `/app/*`, `/api/embed/*`, `/api/session/properties`, chỉ `GET`/`HEAD`): proxy tới `itasset-metabase:3000` và thu hẹp `Content-Security-Policy: frame-ancestors *` về đúng danh sách origin Frontend hợp lệ; không mở trang quản trị hay `/public/*`.
 
 ### MinIO Object Storage (`pgsty/minio` & `pgsty/mc`)
-- Lưu trữ tài liệu quy chế (bucket `policies`) và báo cáo FinOps (bucket `finops-reports`), khởi tạo tự động qua service `minio-init` rồi thoát (`Exit 0`).
+- Lưu trữ tài liệu quy chế (bucket `policies`), báo cáo FinOps (bucket `finops-reports`, khởi tạo tự động qua `minio-init`) và hóa đơn PDF QĐ 1450 (bucket `invoices` do Backend tự khởi tạo khi xuất hóa đơn kèm Presigned URL hạn 2 giờ).
 - **Minh bạch image:** Dùng image build cộng đồng `pgsty/minio:RELEASE.2026-08-04T00-00-00Z` và `pgsty/mc:RELEASE.2026-11-12T00-00-00Z` sau khi kho `minio/minio` trên Docker Hub ngừng phân phối công khai. MinIO chạy ở container độc lập và giao tiếp qua S3 API / CLI.
 
 ### n8n Workflow Engine (`n8nio/n8n:2.49.7`)

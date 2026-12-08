@@ -1,6 +1,6 @@
 # Kiểm thử, CI/CD & Bộ Kịch bản Kiểm chứng Ban Giám khảo
 
-Trang này tổng hợp hệ thống kiểm định tự động (**GitHub Actions CI/CD**) trên cả 4 kho lưu trữ và **5 kịch bản kiểm chứng thực tế (TC-01 → TC-05)** giúp Ban Giám khảo xác thực trực tiếp các cơ chế kỹ thuật của **ITAsset & FinOps DX-OS** trên nhánh `main`.
+Trang này tổng hợp hệ thống kiểm định tự động (**GitHub Actions CI/CD**) trên cả 4 kho lưu trữ và **7 kịch bản kiểm chứng thực tế (TC-01 → TC-07)** giúp Ban Giám khảo xác thực trực tiếp các cơ chế kỹ thuật của **ITAsset & FinOps DX-OS `v1.1.0`** trên nhánh `main`.
 
 ---
 
@@ -11,13 +11,13 @@ Toàn bộ workflow áp dụng quyền tối thiểu (`permissions: contents: re
 | Kho lưu trữ | Workflow | Tên Status Check Jobs (Branch Protection) | Cổng kiểm định tự động (Quality Gates) |
 | :--- | :--- | :--- | :--- |
 | **`itasset-dxos-core`** | `.github/workflows/ci.yml` | `Secret Scan (Gitleaks)`<br>`Validate Core Infrastructure` | Gitleaks → `scripts/check_spdx.sh` → `docker compose config -q` → kiểm tra JSON (`realm-export.json`, `n8n/workflows/*.json`) & YAML (`apisix/*.yaml`, `docker-compose.yml`) → đủ tệp SQL/script + `bash -n` |
-| **`itasset-dxos-backend`** | `.github/workflows/ci.yml` | `Secret Scan (Gitleaks)`<br>`Validate Backend & Open Data`<br>`Docker Build Smoke Check` | Gitleaks (`.gitleaks.toml`) → `scripts/check_spdx.sh` → `scripts/audit_nv18_csv.py` → `pytest -v` (4 bộ test) → `docker compose config -q` → Buildx build (no push, cache `type=gha`) cho Backend & 3 Plugins |
-| **`itasset-dxos-frontend`** | `.github/workflows/ci.yml` | `Secret Scan (Gitleaks)`<br>`Lint, Typecheck, Test & Build`<br>`Docker Build Smoke Check` | Gitleaks → `scripts/check_spdx.sh` → Node 24 (`npm ci`, `oxlint`, `tsc --noEmit`, `vitest run`, `vite build`) → `unittest` cho `bi/metabase/` → Buildx build `frontend/Dockerfile` (`push: false`). Job CD `Deploy Frontend to Vercel` chỉ chạy trên `main` khi có `VERCEL_TOKEN`. |
+| **`itasset-dxos-backend`** | `.github/workflows/ci.yml` | `Secret Scan (Gitleaks)`<br>`Validate Backend & Open Data`<br>`Docker Build Smoke Check` | Gitleaks (`.gitleaks.toml`) → `scripts/check_spdx.sh` (**44/44**) → `scripts/audit_nv18_csv.py` → cài `fonts-dejavu-core` → `pytest -v` (**9 bộ / 143 test**) → `docker compose config -q` → Buildx build (no push, cache `type=gha`) cho Backend & 3 Plugins |
+| **`itasset-dxos-frontend`** | `.github/workflows/ci.yml` | `Secret Scan (Gitleaks)`<br>`Lint, Typecheck, Test & Build`<br>`Docker Build Smoke Check` | Gitleaks → `scripts/check_spdx.sh` (**84/84**) → Node 24 (`npm ci`, `oxlint`, `tsc --noEmit`, `vitest run` **16 file / 105 test**, `vite build`) → `unittest` cho `bi/metabase/` → Buildx build `frontend/Dockerfile` (`push: false`). Job CD `Deploy Frontend to Vercel` chỉ chạy trên `main` khi có `VERCEL_TOKEN`. |
 | **`itasset-document`** | `.github/workflows/deploy-docs.yml` | `Secret Scan (Gitleaks)`<br>`Validate MkDocs Strict Build` | Gitleaks → `scripts/check_spdx.sh` → `mkdocs build --strict`. Job CD `Deploy to GitHub Pages` tách riêng, chỉ chạy trên `main` sau khi CI đạt PASS. |
 
 ---
 
-## 2. Bộ Kịch bản Kiểm chứng Thực tế cho Ban Giám khảo (TC-01 → TC-05)
+## 2. Bộ Kịch bản Kiểm chứng Thực tế cho Ban Giám khảo (TC-01 → TC-07)
 
 !!! info "Điều kiện chuẩn bị trước khi chạy kiểm chứng"
     Hệ thống đã chạy qua `scripts/start-all.ps1 -WithFinOps` (hoặc `start-all.sh --with-finops`), đã chạy `python scripts/seed_data.py` (nạp 5 phòng ban, 50 nhân sự, **110 tài sản** gồm 100 VM + 10 SaaS) và `python scripts/ingest_policies.py`. Xem chi tiết tại [Cài đặt & Khởi chạy cục bộ](../getting-started/local-setup.md).
@@ -59,3 +59,19 @@ Toàn bộ workflow áp dụng quyền tối thiểu (`permissions: contents: re
 | **1** | Đăng nhập bằng `finops01` (`123456`) → `[I] Trợ lý FinOps AI` (khi bật `--with-finops`) | Banner hiển thị **`ONLINE • Đang hoạt động`**; bấm **Quét ngay (Scan Now)** gọi `plugin-finops-ai` dùng FastEmbed + Qdrant + Ollama `qwen2.5:1.5b` tạo khuyến nghị có trích dẫn quy chế; nút **Xuất CSV** tải về danh sách khuyến nghị `OPEN`. |
 | **2** | Chọn một khuyến nghị `OPEN` → **Thực thi thu hồi 1 chạm** → Xác nhận | Trạng thái khuyến nghị chuyển sang `EXECUTED`, tài sản chuyển `REVOKED` và trả về mã băm `audit_hash` SHA-256. |
 | **3** | Rút nóng plugin FinOps (`docker stop itasset-plugin-finops-ai`) rồi tải lại trang | Trang FinOps AI chuyển sang **`OFFLINE • Chưa gắn Plugin`**, khóa nút Scan mà không gây lỗi hệ thống; các không gian `[H]`, `[P]`, `[D]` vẫn hoạt động bình thường. |
+
+### TC-06: Kiểm chứng Nhúng Metabase BI Signed Embedding (JWT HS256 & CSP) — `v1.1.0`
+
+| Bước | Thao tác / Câu lệnh | Kết quả kỳ vọng |
+| :---: | :--- | :--- |
+| **1** | Gọi `GET /api/v1/analytics/embedded-url` qua APISIX không có token, sau đó gọi bằng token `staff01` (`Staff`) | Không có token trả **`HTTP 401`**; vai trò `Staff` bị chặn **`HTTP 403`**. |
+| **2** | Đăng nhập Web bằng `finops01` (`123456`) → `[D] Phân tích Chi phí` (`/analytics`) | Backend trả `{ iframe_url, expires_in: 600, dashboard_id }` (không lộ `METABASE_EMBEDDING_SECRET` ra Frontend); iframe hiển thị đủ 4 nhóm biểu đồ Metabase qua tuyến `metabase-embed` với header `Content-Security-Policy: frame-ancestors` thu hẹp về origin hợp lệ. |
+| **3** | Bấm **Làm mới dữ liệu** và **Mở toàn màn hình** trên `EmbedToolbar` | Iframe tải lại dữ liệu mới mượt mà và phóng to toàn màn hình theo Fullscreen API. |
+
+### TC-07: Kiểm chứng Bộ lọc `?mine=true` & Hóa đơn FinOps chuẩn QĐ 1450 — `v1.1.0`
+
+| Bước | Thao tác / Câu lệnh | Kết quả kỳ vọng |
+| :---: | :--- | :--- |
+| **1** | Đăng nhập bằng `admin01` / `lead01` → `[H] Cổng Cá nhân`, chuyển nút Toggle **`[Tất cả | Tài sản của tôi]`**; sau đó đăng nhập bằng `staff01` | `admin01`/`lead01` chuyển tức thì giữa toàn bộ phạm vi và tài sản cá nhân (`?mine=true`) kèm badge đếm số lượng; với `staff01`, nút Toggle được ẩn hoàn toàn và RLS giữ nguyên. |
+| **2** | Đăng nhập bằng `finops01` → `[I] Trợ lý FinOps AI` → Tab **Hóa đơn & Bảng kê FinOps**, thử nhập MST sai định dạng rồi bấm **Kiểm tra Poka-yoke** | Backend chặn bằng **`HTTP 422`** (`POKA_YOKE_FAILED`); `PokaYokeAlertModal` hiển thị mã lỗi `INVALID_TAX_CODE` kèm hướng dẫn khắc phục và khóa cứng các nút xuất chứng từ. |
+| **3** | Nhập MST hợp lệ (`0100109106`), bấm **Kiểm tra Poka-yoke**, kiểm tra bản xem trước, bấm **In hóa đơn** và **Xuất PDF (MinIO)** | Bản xem trước & bản in A4 hiển thị trung thực **`CHƯA KÝ SỐ`** (`signature_status: "UNSIGNED"`), khớp với PDF Unicode (`fonts-dejavu-core`) tải trực tiếp **`HTTP 200`** qua Presigned URL hạn 2 giờ từ bucket `invoices` trên MinIO; endpoint `/api/v1/invoices/export-xml` trả XML `<HDon>` chuẩn QĐ 1450 kèm SHA-256. |
