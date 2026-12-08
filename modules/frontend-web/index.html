@@ -1299,7 +1299,7 @@
 <h3 id="h-cong-ca-nhan-self-service-self-service"><code>[H]</code> Cổng Cá nhân — Self-Service (<code>/self-service</code>)<a class="headerlink" href="#h-cong-ca-nhan-self-service-self-service" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Đối tượng:</strong> <code>Staff</code>, <code>Lead</code>, <code>IT_Admin</code>.</li>
-<li><strong>Tài sản của tôi (<code>MyAssets.tsx</code> &amp; <code>ttl.ts</code>):</strong> Bảng hiển thị Sandbox/VM và SaaS License kèm nhãn trạng thái hạn dùng TTL (<code>EXPIRING</code> &lt; 2 ngày, <code>EXPIRED</code>), hỗ trợ tìm kiếm, lọc loại tài sản và gửi <strong>yêu cầu gia hạn TTL</strong> trực tiếp từ tài sản đang giữ.</li>
+<li><strong>Tài sản của tôi (<code>MyAssets.tsx</code> &amp; <code>ttl.ts</code>):</strong> Bảng hiển thị Sandbox/VM và SaaS License kèm nhãn trạng thái hạn dùng TTL (<code>EXPIRING</code> &lt; 2 ngày, <code>EXPIRED</code>), <strong>nút Toggle tức thì <code>[Tất cả | Tài sản của tôi]</code></strong> (<code>?mine=true</code>) kèm badge đếm số lượng cho <code>Lead</code>, <code>IT_Admin</code>, <code>FinOps</code> (ẩn hoàn toàn với <code>Staff</code>), hỗ trợ tìm kiếm, lọc loại tài sản và gửi <strong>yêu cầu gia hạn TTL</strong> trực tiếp từ tài sản đang giữ.</li>
 <li><strong>Biểu mẫu Xin cấp tài nguyên (<code>RequestForm.tsx</code>):</strong></li>
 <li>Tự động gọi <code>GET /api/v1/sandbox/quote</code> để hiển thị báo giá theo <code>vCPU</code>, <code>RAM</code>, <code>TTL</code> từ bảng <code>cloud_pricing</code> và kiểm tra ngưỡng ngân sách trước khi gửi.</li>
 <li>Kiểm tra quy chuẩn Poka-yoke (<code>&lt;= 4 vCPU</code>, <code>&lt;= 4096 MB RAM</code>, <code>&lt;= 14 ngày TTL</code>, lý do <code>&gt;= 5</code> ký tự); nếu vi phạm (<code>HTTP 422</code>), hiển thị cảnh báo đỏ và giữ nguyên dữ liệu đã nhập.</li>
@@ -1318,8 +1318,9 @@
 <li>Không tự quy đổi tỷ giá giả; tách bạch rõ theo từng đơn vị tiền tệ gốc (<code>USD</code>, <code>VND</code>, ...).</li>
 <li>Loại bỏ tài sản <code>REVOKED</code>/<code>EXPIRED</code> khỏi chi phí vận hành hiện hành; phân loại tài sản bất thường (<code>Orphaned</code>, <code>Offboarded owner</code>, <code>Shadow IT</code>).</li>
 <li>Phân biệt rõ <strong>Projected Savings (<code>OPEN</code>)</strong> và <strong>Actual Savings (<code>EXECUTED</code>)</strong>.</li>
-<li><strong>Metabase BI (<code>bi/metabase/</code>, cổng <code>:3002</code>, tài khoản chỉ đọc <code>readonly_user</code>):</strong></li>
-<li>Khởi động bằng <code>bi/metabase/docker-compose.metabase.yml</code> (<code>metabase/metabase:v0.50.33</code>) và nạp tự động 4 nhóm biểu đồ (8 truy vấn trong <code>queries.sql</code>) qua <code>provision_metabase.py</code>:<ol>
+<li><strong>Metabase BI Signed Embedding (<code>bi/metabase/</code>, <code>analyticsService.ts</code>, <code>EmbedToolbar.tsx</code>):</strong></li>
+<li>Nhúng trực tiếp dashboard qua URL đã ký JWT HS256 từ <code>GET /api/v1/analytics/embedded-url</code> (tự gia hạn trước 10 phút, Skeleton Loading, thông báo lỗi thân thiện kèm nút <strong>Thử kết nối lại</strong>, thanh công cụ <strong>Làm mới dữ liệu</strong> &amp; <strong>Mở toàn màn hình</strong> qua Fullscreen API; không lộ secret key xuống trình duyệt).</li>
+<li>Khởi động bằng <code>bi/metabase/docker-compose.metabase.yml</code> (<code>metabase/metabase:v0.50.33</code>) và nạp tự động 4 nhóm biểu đồ (8 truy vấn chỉ đọc <code>readonly_user</code> trong <code>queries.sql</code>) kèm tự động bật Static Signed Embedding qua <code>provision_metabase.py</code>:<ol>
 <li><strong>Chart 1 &amp; 1B:</strong> Tổng chi phí Cloud/SaaS theo phòng ban và toàn hệ thống.</li>
 <li><strong>Chart 2 &amp; 2B:</strong> Tỷ lệ tài nguyên nhàn rỗi (<code>AVG(cpu_utilization_percent) &lt; 5%</code>) và danh sách chi tiết.</li>
 <li><strong>Chart 3 &amp; 3B:</strong> Phân rã tài sản vô chủ / Shadow IT / Offboarded.</li>
@@ -1331,6 +1332,7 @@
 <ul>
 <li><strong>Đối tượng:</strong> <code>FinOps</code>, <code>IT_Admin</code>.</li>
 <li><strong>Giám sát, Xuất CSV &amp; Thu hồi (<code>FinOpsDashboard.tsx</code>, <code>RecommendationDetailPanel.tsx</code>, <code>recommendationsCsv.ts</code>):</strong> Polling mỗi <code>3s</code> trạng thái plugin (<code>ONLINE</code> / <code>OFFLINE</code>), nút <strong>Quét ngay (Scan Now)</strong> (<code>timeout: 180_000ms</code>), bộ lọc cục bộ, nút <strong>Xuất CSV</strong> khuyến nghị <code>OPEN</code> (<code>GET /api/v1/finops/recommendations/export</code>) và hộp thoại xác nhận trước khi thực thi thu hồi 1 chạm (<code>POST /api/v1/finops/execute/{rec_id}</code>).</li>
+<li><strong>Tab Hóa đơn &amp; Bảng kê FinOps QĐ 1450 (<code>InvoiceBillingTab.tsx</code>, <code>PokaYokeAlertModal.tsx</code>, <code>printInvoice.ts</code>, <code>api/invoices.ts</code>):</strong> Chọn Kỳ tính cước / Phòng ban / MST, xem trước bảng kê khớp dữ liệu API với trạng thái trung thực <strong><code>CHƯA KÝ SỐ</code></strong> (<code>signature_status: "UNSIGNED"</code>), khóa cứng nút xuất khi chưa <code>POKA_YOKE_VERIFIED</code> hoặc khi dính lỗi <code>HTTP 422</code> (hiển thị chi tiết trong <code>PokaYokeAlertModal</code>), hỗ trợ <strong>In hóa đơn</strong> khổ A4 sạch và <strong>Xuất PDF (MinIO)</strong> mở trực tiếp Presigned URL hạn 2 giờ.</li>
 <li><strong>Trợ lý Hội thoại (<code>FinOpsChatbot.tsx</code>):</strong> Hỏi đáp kèm lịch sử hội thoại và ngữ cảnh khuyến nghị đang chọn (<code>POST /api/v1/chatbot/ask</code>, <code>timeout: 45_000ms</code>), hiển thị Markdown, nguồn trích dẫn và công cụ sử dụng.</li>
 </ul>
 <hr />

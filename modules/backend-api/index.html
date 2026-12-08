@@ -1220,7 +1220,15 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>app/analytics.py</code></td>
-<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban, nhận diện Shadow IT / tài sản vô chủ và ký JWT HS256 phía server cho Metabase Signed Embedding (<code>GET /api/v1/analytics/metabase/embed</code>)</td>
+<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban, nhận diện Shadow IT / tài sản vô chủ và hỗ trợ ký nhúng Metabase tương thích <code>v1.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/routers/analytics_embed.py</code></td>
+<td style="text-align: left;">Cung cấp endpoint chuẩn <code>v1.1.0</code> <code>GET /api/v1/analytics/embedded-url</code> ký JWT HS256 (<code>exp = 600s</code>) bằng <code>METABASE_EMBEDDING_SECRET</code>, khóa phạm vi phòng ban cho <code>Lead</code> và chặn <code>Staff</code> (<code>403</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>plugins/invoice_compliance/</code></td>
+<td style="text-align: left;">Plugin đóng gói độc lập cho Hóa đơn FinOps QĐ 1450/QĐ-TCT: rào chắn Poka-yoke (<code>HTTP 422</code>), xuất XML kèm SHA-256 &amp; đọc số tiền bằng chữ tiếng Việt, xuất PDF Unicode (<code>fonts-dejavu-core</code>) lên MinIO trả Presigned URL 2 giờ (<code>signature_status: "UNSIGNED"</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>app/finops_csv.py</code></td>
@@ -1228,7 +1236,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>app/chatbot.py</code></td>
-<td style="text-align: left;">Trợ lý hỏi đáp quy chế &amp; FinOps (<code>GET /api/v1/chatbot/capabilities</code>, <code>POST /api/v1/chatbot/ask</code>, <code>POST /api/v1/finops/chat</code>) với phân quyền RBAC 3 lớp, hỗ trợ Groq API (<code>GROQ_API_KEY</code>) / Ollama cục bộ / fallback xác định và bộ lọc PII (<code>sanitize_output</code>)</td>
+<td style="text-align: left;">Trợ lý hỏi đáp quy chế &amp; FinOps (<code>GET /api/v1/chatbot/capabilities</code>, <code>POST /api/v1/chatbot/ask</code>, <code>POST /api/v1/finops/chat</code>) với phân quyền RBAC 3 lớp, Groq tool-calling agent (<code>query_itasset_data</code>, <code>search_policies</code>, hỗ trợ tiếng Việt không dấu) / Ollama cục bộ / fallback xác định và bộ lọc PII (<code>sanitize_output</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1257,9 +1265,9 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Tài sản (<code>[H]</code>)</strong></td>
-<td style="text-align: left;"><code>GET /api/v1/assets</code></td>
+<td style="text-align: left;"><code>GET /api/v1/assets</code> <em>(hỗ trợ <code>?mine=true</code>)</em></td>
 <td style="text-align: left;"><code>Staff</code>, <code>Lead</code>, <code>IT_Admin</code>, <code>FinOps</code></td>
-<td style="text-align: left;">Liệt kê tài sản kèm nhãn TTL theo RLS; <code>Staff</code> lọc theo cá nhân/phòng ban</td>
+<td style="text-align: left;">Liệt kê tài sản kèm nhãn TTL theo RLS; tham số <code>mine=true</code> lọc riêng tài sản gán cho người gọi (<code>assigned_to == user_id</code>) mà vẫn giữ nguyên RLS cho <code>Staff</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Tài sản (<code>[P]</code>)</strong></td>
@@ -1305,9 +1313,9 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Analytics (<code>[D]</code>)</strong></td>
-<td style="text-align: left;"><code>GET /api/v1/analytics/costs/summary</code><br><code>GET /api/v1/analytics/metabase/embed</code></td>
-<td style="text-align: left;">Theo kiểm soát <code>analytics.py</code></td>
-<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban &amp; cấp URL nhúng Metabase ký HS256</td>
+<td style="text-align: left;"><code>GET /api/v1/analytics/costs/summary</code><br><code>GET /api/v1/analytics/embedded-url</code><br><code>GET /api/v1/analytics/metabase/embed</code></td>
+<td style="text-align: left;"><code>FinOps</code>, <code>IT_Admin</code>, <code>Lead</code> (có phạm vi phòng ban)</td>
+<td style="text-align: left;">Tổng hợp chi phí đa tiền tệ theo phòng ban &amp; cấp URL nhúng Metabase ký HS256 hạn <code>600s</code> (không lộ secret ra Frontend; <code>Staff</code> nhận <code>403</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>FinOps AI (<code>[I]</code>)</strong></td>
@@ -1322,10 +1330,16 @@
 <td style="text-align: left;">Xuất CSV đề xuất <code>OPEN</code>; kích hoạt quét RAG (<code>timeout=180s</code>, trả <code>503</code> nếu offline); thực thi thu hồi 1 chạm (<code>REVOKED</code> + audit SHA-256)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Hóa đơn QĐ 1450 (<code>[I]</code>)</strong></td>
+<td style="text-align: left;"><code>POST /api/v1/invoices/validate</code><br><code>POST /api/v1/invoices/export-xml</code><br><code>POST /api/v1/invoices/generate-pdf</code></td>
+<td style="text-align: left;"><code>FinOps</code>, <code>IT_Admin</code>, <code>Lead</code> (theo phòng ban)</td>
+<td style="text-align: left;">Kiểm soát Poka-yoke <code>HTTP 422</code> (MST 10/13 số, thuế suất <code>{10%,8%,5%,0%,KCT}</code>, chặn <code>ORPHANED</code>/<code>PENDING</code>), xuất XML QĐ 1450 kèm SHA-256 &amp; đọc số tiền bằng chữ tiếng Việt, xuất PDF Unicode (<code>fonts-dejavu-core</code>) lên MinIO bucket <code>invoices</code> trả Presigned URL 2 giờ (<code>signature_status: "UNSIGNED"</code>)</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Chatbot RBAC (<code>[I]</code>)</strong></td>
 <td style="text-align: left;"><code>GET /api/v1/chatbot/capabilities</code><br><code>POST /api/v1/chatbot/ask</code><br><code>POST /api/v1/finops/chat</code></td>
 <td style="text-align: left;">Theo RBAC trong <code>chatbot.py</code></td>
-<td style="text-align: left;">Đánh giá intent → RBAC PDP → RLS/Policy QA → lọc PII (<code>sanitize_output</code>)</td>
+<td style="text-align: left;">Đánh giá intent (có tiếng Việt không dấu &amp; câu hỏi nối tiếp) → RBAC PDP → Groq tool-calling agent / RLS / Policy QA → lọc PII (<code>sanitize_output</code>)</td>
 </tr>
 </tbody>
 </table>

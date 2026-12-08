@@ -2,50 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/architecture/overview/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/architecture/security-rls-audit/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/assets/images/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/core/dxos-core/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/getting-started/accounts-iam/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/getting-started/local-setup/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/modules/backend-api/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/modules/finops-ai/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/modules/frontend-web/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/operations/community/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://olympic-opensource.github.io/itasset-document/operations/testing-cicd/</loc>
-         <lastmod>2026-12-06</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>
