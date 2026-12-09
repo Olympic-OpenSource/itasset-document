@@ -1034,12 +1034,12 @@
 <section class="dxos-hero">
   <div class="dxos-hero__grid">
     <div class="dxos-hero__inner">
-      <span class="dxos-hero__badge">OLP PMNM 2026 &middot; APACHE LICENSE 2.0</span>
+      <span class="dxos-hero__badge">OLP PMNM 2026 &middot; v1.2.0 &middot; APACHE LICENSE 2.0</span>
       <h1>ITAsset &amp; FinOps DX-OS</h1>
-      <p class="dxos-hero__desc">Nền tảng quản trị tài sản CNTT, bảo mật đa tầng (<strong>Keycloak IAM, Apache APISIX, PostgreSQL RLS, sổ cái SHA-256</strong>) và tối ưu chi phí <strong>FinOps AI 100% cục bộ</strong> theo mô hình không gian <strong>H-P-D-I</strong>.</p>
+      <p class="dxos-hero__desc">Nền tảng quản trị tài sản CNTT, bảo mật đa tầng (<strong>Keycloak IAM, Apache APISIX WAF, RS256 JWKS, Docker Socket Proxy, PostgreSQL RLS, sổ cái SHA-256</strong>), đáp ứng trọn vẹn <strong>4 nguyên lý kỹ thuật DX-OS</strong> (Lakehouse, NGSI-LD, OpenLineage, Zero-Trust/GitOps) và <strong>FinOps AI 100% cục bộ</strong>.</p>
       <div class="dxos-hero__actions">
-        <a class="dxos-btn-primary" href="getting-started/local-setup/">Khởi chạy Local Stack</a>
-        <a class="dxos-btn-secondary" href="operations/testing-cicd/">Kịch bản Giám khảo &rarr;</a>
+        <a class="dxos-btn-primary" href="https://itasset.hou.edu.vn/" target="_blank" rel="noopener">Mở Demo Trực Tuyến</a>
+        <a class="dxos-btn-secondary" href="operations/testing-cicd/">Kịch bản Giám khảo (TC-01..TC-08) &rarr;</a>
       </div>
     </div>
 
@@ -1106,7 +1106,7 @@
           <span class="dxos-card__pill">DOCKER SANDBOX</span>
         </div>
         <h3 class="dxos-card__title">Cấp phát &amp; Thu hồi Hạ tầng Thật</h3>
-        <p class="dxos-card__desc"><code>plugin-infra-provisioner</code> gắn Docker socket tạo container sandbox thật với hạn mức vCPU/RAM và tự động quét thu hồi khi hết hạn TTL.</p>
+        <p class="dxos-card__desc"><code>plugin-infra-provisioner</code> kết nối qua <strong>Docker Socket Proxy</strong> (cách ly control-plane, <code>EXEC=0</code>) tạo container sandbox non-root bị cô lập trên <code>dxos-sandbox-net</code> và thu hồi đối soát theo Saga.</p>
       </div>
       <div>
         <div class="dxos-chips">

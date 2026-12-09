@@ -1099,6 +1099,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#tc-08-kiem-chung-bao-mat-a-tang-p0p1-4-nguyen-ly-ky-thuat-dx-os-v120" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TC-08 — Kiểm chứng Bảo mật Đa tầng (P0/P1) &amp; 4 Nguyên lý kỹ thuật DX-OS (v1.2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1268,6 +1279,17 @@
     <span class="md-ellipsis">
       
         TC-07: Kiểm chứng Bộ lọc ?mine=true &amp; Hóa đơn FinOps chuẩn QĐ 1450 — v1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-08-kiem-chung-bao-mat-a-tang-p0p1-4-nguyen-ly-ky-thuat-dx-os-v120" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TC-08 — Kiểm chứng Bảo mật Đa tầng (P0/P1) &amp; 4 Nguyên lý kỹ thuật DX-OS (v1.2.0)
       
     </span>
   </a>
@@ -1522,6 +1544,48 @@
 <td style="text-align: center;"><strong>3</strong></td>
 <td style="text-align: left;">Nhập MST hợp lệ (<code>0100109106</code>), bấm <strong>Kiểm tra Poka-yoke</strong>, kiểm tra bản xem trước, bấm <strong>In hóa đơn</strong> và <strong>Xuất PDF (MinIO)</strong></td>
 <td style="text-align: left;">Bản xem trước &amp; bản in A4 hiển thị trung thực <strong><code>CHƯA KÝ SỐ</code></strong> (<code>signature_status: "UNSIGNED"</code>), khớp với PDF Unicode (<code>fonts-dejavu-core</code>) tải trực tiếp <strong><code>HTTP 200</code></strong> qua Presigned URL hạn 2 giờ từ bucket <code>invoices</code> trên MinIO; endpoint <code>/api/v1/invoices/export-xml</code> trả XML <code>&lt;HDon&gt;</code> chuẩn QĐ 1450 kèm SHA-256.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tc-08-kiem-chung-bao-mat-a-tang-p0p1-4-nguyen-ly-ky-thuat-dx-os-v120">TC-08 — Kiểm chứng Bảo mật Đa tầng (P0/P1) &amp; 4 Nguyên lý kỹ thuật DX-OS (<code>v1.2.0</code>)<a class="headerlink" href="#tc-08-kiem-chung-bao-mat-a-tang-p0p1-4-nguyen-ly-ky-thuat-dx-os-v120" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Hành động kiểm định</th>
+<th>Kết quả mong đợi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Gửi JWT giả mạo (<code>alg: none</code> hoặc chữ ký sai) tới <code>/api/v1/assets</code></td>
+<td>Backend <code>app/auth.py</code> xác thực độc lập RS256 qua Keycloak JWKS và chặn <strong><code>HTTP 401</code></strong>.</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Gọi trực tiếp <code>POST :8001/webhooks/hr-offboard</code>, <code>:8002/webhooks/provision-approved</code>, <code>:8003/analyze</code> không kèm secret</td>
+<td>Toàn bộ plugin chặn <strong><code>HTTP 401</code></strong> (thiếu token riêng từng service); Provisioner chạy qua <code>docker-socket-proxy</code> (<code>EXEC=0, VOLUMES=0, SWARM=0</code>).</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Gửi payload chứa chữ ký virus chuẩn <strong>EICAR</strong> hoặc tệp <code>.exe</code> (<code>MZ</code>) đổi đuôi <code>.pdf</code> tới <code>POST /api/v1/security/scan-file</code></td>
+<td>Trạm kiểm dịch biên mạng chặn <strong><code>HTTP 422</code></strong> (<code>quarantined: true</code>, <code>signature: "EICAR-Test-Signature"</code>).</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Gọi <code>GET /ngsi-ld/v1/entities?type=ITAsset</code> qua APISIX kèm Bearer JWT</td>
+<td>Trả về danh sách Digital Twin chuẩn <strong><code>application/ld+json</code></strong> (ETSI NGSI-LD 1.8) hội tụ IT (<code>ownedBy</code>, <code>monthlyCost</code>) + OT (<code>cpuUtilization</code>, <code>observedAt</code>).</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Gọi <code>POST /api/v1/datalake/archive</code> (<code>IT_Admin</code>/<code>FinOps</code>) và <code>GET /api/v1/governance/lineage</code></td>
+<td>Đóng băng dữ liệu lạnh thành <code>.jsonl.gz</code> + <code>manifest.json</code> (SHA-256) vào bucket <strong><code>datalake-cold</code></strong> trên MinIO; API Lineage trả đồ thị OpenLineage 2.0 + <code>telemetry_fresh_ok: true</code>, <code>audit_chain_valid: true</code>.</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Kiểm tra bộ test tự động toàn hệ thống</td>
+<td>Backend <strong><code>162/162</code> pytest PASS</strong>, Frontend <strong><code>105/105</code> Vitest PASS</strong> (tổng <strong>267 tests</strong>), <code>check_spdx.sh</code> đạt <strong>100% Apache-2.0</strong>.</td>
 </tr>
 </tbody>
 </table>
