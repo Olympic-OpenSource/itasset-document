@@ -75,3 +75,14 @@ Toàn bộ workflow áp dụng quyền tối thiểu (`permissions: contents: re
 | **1** | Đăng nhập bằng `admin01` / `lead01` → `[H] Cổng Cá nhân`, chuyển nút Toggle **`[Tất cả | Tài sản của tôi]`**; sau đó đăng nhập bằng `staff01` | `admin01`/`lead01` chuyển tức thì giữa toàn bộ phạm vi và tài sản cá nhân (`?mine=true`) kèm badge đếm số lượng; với `staff01`, nút Toggle được ẩn hoàn toàn và RLS giữ nguyên. |
 | **2** | Đăng nhập bằng `finops01` → `[I] Trợ lý FinOps AI` → Tab **Hóa đơn & Bảng kê FinOps**, thử nhập MST sai định dạng rồi bấm **Kiểm tra Poka-yoke** | Backend chặn bằng **`HTTP 422`** (`POKA_YOKE_FAILED`); `PokaYokeAlertModal` hiển thị mã lỗi `INVALID_TAX_CODE` kèm hướng dẫn khắc phục và khóa cứng các nút xuất chứng từ. |
 | **3** | Nhập MST hợp lệ (`0100109106`), bấm **Kiểm tra Poka-yoke**, kiểm tra bản xem trước, bấm **In hóa đơn** và **Xuất PDF (MinIO)** | Bản xem trước & bản in A4 hiển thị trung thực **`CHƯA KÝ SỐ`** (`signature_status: "UNSIGNED"`), khớp với PDF Unicode (`fonts-dejavu-core`) tải trực tiếp **`HTTP 200`** qua Presigned URL hạn 2 giờ từ bucket `invoices` trên MinIO; endpoint `/api/v1/invoices/export-xml` trả XML `<HDon>` chuẩn QĐ 1450 kèm SHA-256. |
+
+### TC-08 — Kiểm chứng Bảo mật Đa tầng (P0/P1) & 4 Nguyên lý kỹ thuật DX-OS (`v1.2.0`)
+
+| Bước | Hành động kiểm định | Kết quả mong đợi |
+|---|---|---|
+| **1** | Gửi JWT giả mạo (`alg: none` hoặc chữ ký sai) tới `/api/v1/assets` | Backend `app/auth.py` xác thực độc lập RS256 qua Keycloak JWKS và chặn **`HTTP 401`**. |
+| **2** | Gọi trực tiếp `POST :8001/webhooks/hr-offboard`, `:8002/webhooks/provision-approved`, `:8003/analyze` không kèm secret | Toàn bộ plugin chặn **`HTTP 401`** (thiếu token riêng từng service); Provisioner chạy qua `docker-socket-proxy` (`EXEC=0, VOLUMES=0, SWARM=0`). |
+| **3** | Gửi payload chứa chữ ký virus chuẩn **EICAR** hoặc tệp `.exe` (`MZ`) đổi đuôi `.pdf` tới `POST /api/v1/security/scan-file` | Trạm kiểm dịch biên mạng chặn **`HTTP 422`** (`quarantined: true`, `signature: "EICAR-Test-Signature"`). |
+| **4** | Gọi `GET /ngsi-ld/v1/entities?type=ITAsset` qua APISIX kèm Bearer JWT | Trả về danh sách Digital Twin chuẩn **`application/ld+json`** (ETSI NGSI-LD 1.8) hội tụ IT (`ownedBy`, `monthlyCost`) + OT (`cpuUtilization`, `observedAt`). |
+| **5** | Gọi `POST /api/v1/datalake/archive` (`IT_Admin`/`FinOps`) và `GET /api/v1/governance/lineage` | Đóng băng dữ liệu lạnh thành `.jsonl.gz` + `manifest.json` (SHA-256) vào bucket **`datalake-cold`** trên MinIO; API Lineage trả đồ thị OpenLineage 2.0 + `telemetry_fresh_ok: true`, `audit_chain_valid: true`. |
+| **6** | Kiểm tra bộ test tự động toàn hệ thống | Backend **`162/162` pytest PASS**, Frontend **`105/105` Vitest PASS** (tổng **267 tests**), `check_spdx.sh` đạt **100% Apache-2.0**. |
